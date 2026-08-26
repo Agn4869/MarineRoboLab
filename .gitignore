@@ -1,0 +1,35 @@
+# ROS 2 generated output
+build/
+install/
+log/
+.colcon/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+__pycache__/
+.codex-backup*/
+
+# Generated demo output and plots
+**/output/
+*.log
+
+# Experiments and local data
+results/
+runs/
+marine_map_data/
+*.bag
+*.db
+*.sqlite*
+
+# Local IDE files
+.vscode/
+.idea/
+*.swp
+
+# Secrets and machine-local configuration
+.env
+*.secret.*

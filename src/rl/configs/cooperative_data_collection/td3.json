@@ -1,0 +1,26 @@
+{
+  "scenario": {
+    "vehicle_count": 2,
+    "sensor_count": 24,
+    "max_steps": 300,
+    "seed": 7
+  },
+  "algorithm": {
+    "learning_rate": 0.0008,
+    "discount": 0.995,
+    "tau": 0.001,
+    "hidden_sizes": [128, 128, 128],
+    "replay_capacity": 80000,
+    "batch_size": 64,
+    "policy_delay": 2,
+    "exploration_noise_std": 0.1,
+    "target_noise_std": 0.1,
+    "target_noise_clip": 0.5
+  },
+  "training": {
+    "episodes": 50,
+    "warmup_steps": 1000,
+    "updates_per_step": 1,
+    "checkpoint_interval": 10
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scenario": {
+    "vehicle_count": 2,
+    "sensor_count": 24,
+    "max_steps": 120,
+    "seed": 7
+  },
+  "algorithm": {
+    "learning_rate": 0.0008,
+    "discount": 0.995,
+    "tau": 0.001,
+    "hidden_sizes": [128, 128, 128],
+    "replay_capacity": 80000,
+    "batch_size": 64,
+    "policy_delay": 2,
+    "exploration_noise_std": 0.1,
+    "target_noise_std": 0.1,
+    "target_noise_clip": 0.5
+  },
+  "training": {
+    "episodes": 30,
+    "warmup_steps": 128,
+    "updates_per_step": 1,
+    "checkpoint_interval": 5
+  },
+  "execution": {
+    "mode": "pvs_remus100",
+    "pvs_step_s": 0.05,
+    "control_mode": "Ssurface_nref_nv",
+    "yaw_gains": [2.0, 1.0, 0.01],
+    "depth_gains": [1.0, 1.0, 0.01],
+    "minimum_rpm": 760.0,
+    "maximum_rpm": 1520.0,
+    "wave_amplitude": 0.25,
+    "wave_resolution_m": 5.0,
+    "use_usbl": true
+  }
+}

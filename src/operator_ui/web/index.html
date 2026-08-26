@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030b1b">
+  <title>无人艇集群控制 · ROS 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2324e1eb' d='M32 5 54 22 47 54H17L10 22z'/%3E%3Cpath fill='%23030b1b' d='m32 14 12 12-5 18H25l-5-18z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/operator.css?v=20260731c">
+</head>
+<body class="sidebar-collapsed">
+  <div class="app-shell">
+    <header class="command-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-kicker">MARINE AUTONOMY / ROS 2</div>
+          <h1>无人艇集群控制</h1>
+        </div>
+      </div>
+
+      <nav class="command-nav" aria-label="主功能">
+        <button class="nav-item active" type="button">实时态势</button>
+        <button class="nav-item" type="button" data-placeholder="任务规划模块将在 ROS 接口接入后开放">任务规划</button>
+        <button class="nav-item" type="button" data-placeholder="设备状态模块将在 ROS 接口接入后开放">设备状态</button>
+        <button class="nav-item" type="button" data-placeholder="历史回放模块将在记录接口接入后开放">历史回放</button>
+      </nav>
+
+      <div class="header-telemetry">
+        <div class="link-state" id="ros-link-state" data-state="waiting">
+          <span class="state-dot"></span>
+          <span>ROS LINK</span>
+          <strong>等待数据</strong>
+        </div>
+        <div class="header-clock" id="header-clock">--:--:--</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="operator-sidebar" class="tactical-panel fleet-console">
+        <div class="panel-cap">
+          <div>
+            <span class="panel-index">01</span>
+            <strong>舰队控制</strong>
+          </div>
+          <span class="panel-signal">FLEET CONTROL</span>
+        </div>
+
+        <section class="panel-section vessel-command">
+          <label for="vessel-select">当前控制平台</label>
+          <select id="vessel-select" aria-label="目标船舶"></select>
+          <div class="button-matrix">
+            <button class="command-button primary" id="publish-button" type="button">
+              <span class="button-code">TX</span>发布航点
+            </button>
+            <button class="command-button" id="clear-button" type="button">
+              <span class="button-code">CLR</span>清空航线
+            </button>
+          </div>
+          <button class="command-button full" id="center-button" type="button">
+            <span class="button-code">CTR</span>居中显示船队
+          </button>
+        </section>
+
+        <section class="panel-section mission-section">
+          <div class="section-heading"><span>任务状态</span><strong>MISSION</strong></div>
+          <div id="status">尚未添加航点。</div>
+        </section>
+
+        <div class="panel-foot">
+          <span>LOCAL OPERATOR NODE</span>
+          <span id="map-source-state">MAP / STANDBY</span>
+        </div>
+      </aside>
+
+      <main id="chart-wrap" class="situation-stage">
+        <canvas id="chart" aria-label="无人艇态势地图"></canvas>
+        <div class="map-vignette" aria-hidden="true"></div>
+        <div class="map-scanline" aria-hidden="true"></div>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button"
+          aria-controls="operator-sidebar" aria-expanded="true" title="收起舰队控制栏">‹</button>
+
+        <div class="map-coordinate-banner">
+          <span class="coordinate-label">OPERATION AREA</span>
+          <span>WGS84 / ENU</span>
+          <span class="coordinate-pulse"></span>
+        </div>
+
+        <div class="entity-search">
+          <div class="online-platform-count">
+            <span>在线</span>
+            <strong id="fleet-count">00</strong>
+          </div>
+          <label class="search-field" for="vessel-search">
+            <span>目标检索</span>
+            <select id="vessel-search" aria-label="在线平台目标检索"></select>
+          </label>
+          <button id="locate-vessel" type="button">定位</button>
+        </div>
+
+        <div class="map-tool-rail" id="map-tools" aria-label="地图工具">
+          <button class="map-tool active" data-tool="select" type="button" title="选择查看">
+            <span class="tool-glyph">⌖</span><span>选择</span>
+          </button>
+          <button class="map-tool" data-tool="target" type="button" title="单目标点">
+            <span class="tool-glyph">◎</span><span>目标</span>
+          </button>
+          <button class="map-tool" data-tool="route" type="button" title="连续航线">
+            <span class="tool-glyph">⌁</span><span>航线</span>
+          </button>
+          <button class="map-tool" data-tool="obstacle" type="button" title="手工障碍区">
+            <span class="tool-glyph">⬡</span><span>障碍</span>
+          </button>
+          <div class="obstacle-actions" id="obstacle-actions" hidden>
+            <button id="complete-obstacle" type="button" title="完成区域">✓</button>
+            <button id="clear-obstacles" type="button" title="清除区域">×</button>
+          </div>
+        </div>
+
+        <div class="map-legend" aria-label="图例">
+          <span><i class="legend-vessel"></i>无人艇</span>
+          <span><i class="legend-track"></i>实时轨迹</span>
+          <span><i class="legend-route"></i>规划航线</span>
+        </div>
+
+        <section class="map-popover tactical-window" id="waypoint-popover" hidden>
+          <div class="window-head">
+            <div><span class="window-code">WAYPOINT</span><strong id="waypoint-index">目标点</strong></div>
+            <button class="icon-button" id="close-waypoint" type="button" title="关闭">×</button>
+          </div>
+          <div class="coordinate-form">
+            <label for="waypoint-latitude">纬度 WGS84
+              <input id="waypoint-latitude" inputmode="decimal">
+            </label>
+            <label for="waypoint-longitude">经度 WGS84
+              <input id="waypoint-longitude" inputmode="decimal">
+            </label>
+          </div>
+          <div class="window-actions">
+            <button class="command-button primary" id="apply-waypoint" type="button">应用修正</button>
+            <button class="command-button danger" id="delete-waypoint" type="button">删除此点</button>
+          </div>
+        </section>
+
+        <section class="vessel-panel tactical-window" id="vessel-panel" hidden>
+          <div class="window-head">
+            <div>
+              <span class="window-code">PLATFORM DETAIL</span>
+              <strong id="focused-vessel-id">船舶</strong>
+              <div class="panel-age" id="vessel-age">--</div>
+            </div>
+            <button class="icon-button" id="close-vessel-panel" type="button" title="关闭">×</button>
+          </div>
+          <div class="platform-silhouette" aria-hidden="true">
+            <div class="silhouette-hull"></div>
+            <div class="silhouette-axis"></div>
+          </div>
+          <div class="panel-metrics">
+            <div class="panel-metric"><span>纬度</span><strong id="latitude">--</strong></div>
+            <div class="panel-metric"><span>经度</span><strong id="longitude">--</strong></div>
+            <div class="panel-metric"><span>航向</span><strong id="heading">--</strong></div>
+            <div class="panel-metric"><span>航速</span><strong id="speed">--</strong></div>
+          </div>
+          <div class="detail-tabs">
+            <button class="active" type="button">平台状态</button>
+            <button type="button" data-placeholder="载荷数据接口尚未接入">载荷信息</button>
+            <button type="button" data-placeholder="任务数据接口尚未接入">当前任务</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/js/operator.js?v=20260731c" defer></script>
+</body>
+</html>
