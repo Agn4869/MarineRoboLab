@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marinerobolab-offline-tasks"
+version = "0.3.0.dev0"
+description = "MiniASV course tracking and ArmsAUV depth benchmarks"
+requires-python = ">=3.10"
+dependencies = ["marinerobolab>=0.3.0.dev0", "simulation==0.0.0", "numpy>=1.23", "matplotlib>=3.6"]
+
+[project.entry-points."marinerobolab.tasks"]
+MiniASV-Course-v0 = "mini_asv_task:TASK"
+ArmsAUV-Depth-v0 = "armsauv_task:TASK"
+
+[tool.setuptools]
+packages = ["mini_asv_task", "armsauv_task"]

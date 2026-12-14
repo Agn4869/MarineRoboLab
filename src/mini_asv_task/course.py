@@ -10,6 +10,16 @@ STEPS = 900
 MODEL = MiniASV3DOF()
 
 
+def acceleration(model, velocity, command):
+    """Evaluate a stateless model without aliasing its inputs or output."""
+    if model is MODEL:
+        return MODEL.acceleration(velocity, command)
+    acc = np.array(model.acceleration(velocity.copy(), command), dtype=float, copy=True)
+    if acc.shape != (3,) or not np.isfinite(acc).all():
+        raise ValueError("Expected finite acceleration [du, dv, dr]")
+    return acc
+
+
 def route(north):
     return 5 * (1 - np.cos(north / 35))
 
@@ -19,7 +29,8 @@ def limited(request, last):
 
 
 class Course:
-    def __init__(self, seed):
+    def __init__(self, seed, *, model=MODEL):
+        self.model = model
         self.seed = seed
 
     def reset(self):
@@ -50,7 +61,7 @@ class Course:
             raise ValueError("Rudder outside shared actuator limits")
         f = self.feedback()
         disturbance = self.noise[self.i]
-        acc = MODEL.acceleration(self.velocity, MiniASVCommand(command, RPM))
+        acc = acceleration(self.model, self.velocity, MiniASVCommand(command, RPM))
         acc[2] += disturbance
         self.pose += DT * pose_derivative_ned(self.pose, self.velocity)
         self.velocity += DT * acc
@@ -67,8 +78,8 @@ class Course:
 class CourseEnv:
     """Normalized rudder environment shared by the task registry and TD3."""
 
-    def __init__(self, seed=42):
-        self.plant = Course(seed)
+    def __init__(self, seed=42, *, model=MODEL):
+        self.plant = Course(seed, model=model)
         self.obs = None
 
     def reset(self):

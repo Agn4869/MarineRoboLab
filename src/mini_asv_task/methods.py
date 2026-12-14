@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .course import DT, LIMIT, MODEL, RPM, SLEW, MiniASVCommand, limited
+from .course import DT, LIMIT, MODEL, RPM, SLEW, MiniASVCommand, acceleration, limited
 from simulation.control.pid import PIDController
 
 
@@ -17,7 +17,10 @@ class Rudder:
 
     def update(self, feedback, dt):
         s = feedback.signals
-        return limited(self.method.update(s, dt), s["rudder"])
+        command = float(self.method.update(s, dt))
+        if not math.isfinite(command):
+            raise ValueError("Expected a finite rudder command")
+        return limited(command, s["rudder"])
 
 
 def check_numbers(*values):
@@ -88,7 +91,8 @@ class MPCConfig:
 
 class Shooting:
     """Evaluate constant rudder sequences with physical or recurrent prediction."""
-    def __init__(self, predictor=None, *, config=MPCConfig()):
+    def __init__(self, predictor=None, *, config=MPCConfig(), model=MODEL):
+        self.model = model
         self.config = config
         self.predictor = predictor
 
@@ -106,7 +110,7 @@ class Shooting:
                 velocity = np.array([s["surge"], s["sway"], s["rate"]])
                 cmd = MiniASVCommand(delta, RPM)
                 for _ in range(horizon):
-                    velocity += dt * MODEL.acceleration(velocity, cmd)
+                    velocity += dt * acceleration(self.model, velocity, cmd)
                 rates.append(velocity[2])
             rates = np.array(rates)
         else:

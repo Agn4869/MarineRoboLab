@@ -19,6 +19,13 @@ def main(argv=None):
         return
     try:
         if args.command == "inspect":
+            spec = task(args.task_id)
+            if spec.description:
+                print(spec.description)
+                print("commands", ", ".join(k for k in ("train", "play", "benchmark")
+                                             if getattr(spec, k) is not None))
+                if spec.env_cfg is None:
+                    return
             cfg = load_env_cfg(args.task_id)
             for group in ("observations", "actions", "rewards", "terminations"):
                 print(group, ", ".join(getattr(cfg, group)) or "(none)")

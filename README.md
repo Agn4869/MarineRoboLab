@@ -2,7 +2,15 @@
 
 面向无人艇（USV）和水下机器人（AUV）的控制与仿真实验框架。你可以用同一条航线比较 PID、ADRC 和 MPC，也可以接入学习策略，检查跟踪精度和舵角变化。
 
-**第一次看代码，建议从 [MiniASV 航线示例](examples/mini_benchmark.py) 开始。** 它只有几行，负责启动实验。控制器写在 [methods.py](src/mini_asv_task/methods.py)，船的运动方程写在 [mini_asv_3dof.py](src/simulation/simulation/dynamics/mini_asv_3dof.py)。
+**[18 项算法实验与报告](docs/atlas/README.md)** · 每项都提供方法说明、运行命令、实测曲线和局限。可从 [反步控制](docs/atlas/Backstepping.md)、[DeePC](docs/atlas/DeePC.md) 或 [MPPI](docs/atlas/MPPI.md) 开始。
+
+**第一次运行** · 在仓库根目录执行 `python -m pip install numpy matplotlib`，然后选一个示例。修改示例里的 Python 参数，重新运行即可。
+
+| 实验 | 运行命令 | 输出 |
+|---|---|---|
+| [无人艇航线跟踪](examples/course.py) | `python examples/course.py` | 两组 PID 的轨迹、误差与舵角对比图 `runs/course.png` |
+| [从论文到仿真](docs/nomoto/README.md) | `python examples/paper_nomoto.py` | 解析解校验与同一 PID 换船对比图，见 `runs/nomoto/` |
+| [水下机器人定深](examples/depth.py) | `python examples/depth.py` | 深度和艉舵曲线 `runs/depth.png` |
 
 [目录地图](#map) · [运行与调参](#run) · [代码调用关系](#flow) · [其他示例](#demos) · [测试](#tests) · [ROS 2 与外部项目](#ecosystem)
 
@@ -13,11 +21,13 @@
 MarineRoboLab/
 ├── examples/                  运行入口和配置样例
 │   ├── run_lab.py             列出任务、运行评测、启动旧示例
+│   ├── course.py / depth.py   直接改 Python 参数，运行并画图
 │   ├── mini_benchmark.py      直接运行 MiniASV 评测
 │   └── tuning.json            同场比较六组 PID 和 ADRC 参数
 ├── src/                       实际实现
 │   ├── marinerobolab/         公共框架，负责注册任务、执行闭环和统计指标
 │   ├── mini_asv_task/         MiniASV 任务，组合航线、控制器和训练流程
+│   ├── armsauv_task/          水下机器人定深任务、PID 搜索和验证
 │   ├── simulation/            数值模型、传感器、制导与通用控制算法
 │   ├── learning/              模型预测与 MPC 实验
 │   ├── rl/                    强化学习任务、TD3 训练器与策略评估
@@ -65,7 +75,7 @@ python examples/mini_benchmark.py --config examples/tuning.json --seeds 10 11 12
 <a id="flow"></a>
 ## 3. 运行 MiniASV 时，代码怎么走
 
-两个入口最终调用同一个任务。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
+下图展示批量评测的两个入口。单次实验由 [course.py 示例](examples/course.py) 直接调用 [run()](src/mini_asv_task/experiment.py)，跳过多轮汇总。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
 
 ```mermaid
 flowchart TD
@@ -93,7 +103,7 @@ flowchart TD
 | 改航线、扰动、动作、观测或奖励 | [course.py](src/mini_asv_task/course.py) 中的 `Course` 和 `CourseEnv` |
 | 改预测器或训练过程 | [prediction.py](src/mini_asv_task/prediction.py) · [td3.py](src/mini_asv_task/td3.py) · [底层 TD3](src/rl/marine_rl/algorithms/td3.py) |
 | 改公共指标或排名 | [单次闭环与指标](src/marinerobolab/control.py) · [多轮汇总](src/marinerobolab/benchmark.py) |
-| 改图表、CSV 或报告 | [任务评测入口](src/mini_asv_task/benchmark.py) |
+| 改图表、CSV 或报告 | [单次实验与绘图](src/mini_asv_task/experiment.py) · [任务评测入口](src/mini_asv_task/benchmark.py) |
 | 给自己的船写一个任务 | [注册表](src/marinerobolab/registry.py) · [MiniASV 注册示例](src/mini_asv_task/__init__.py) · [独立任务包指南](docs/tasks.md) |
 
 <a id="demos"></a>
@@ -105,7 +115,23 @@ python examples/run_lab.py list-demos
 python examples/run_lab.py benchmark MiniASV-Course-v0 --output runs/mini
 ```
 
-`list-envs` 显示已注册的任务。源码启动器会加载 MiniASV。单独执行 `pip install -e .` 安装的是 [公共核心](src/marinerobolab)，随后用 `marinerobolab list-envs` 查看已安装的外部任务插件。只安装核心时，插件列表可以为空。
+### 把任务装到命令行
+
+上述源码入口会加载 MiniASV 和 ArmsAUV。希望在仓库以外运行时，在根目录安装核心、本地 simulation 包和离线任务插件。三个路径放在同一条安装命令里。
+
+```bash
+python -m pip install . ./src/simulation ./src
+marinerobolab list-envs
+marinerobolab inspect ArmsAUV-Depth-v0
+marinerobolab benchmark ArmsAUV-Depth-v0 --output runs/depth
+marinerobolab benchmark MiniASV-Course-v0 --set PID.kp=25 --output runs/course
+```
+
+[ArmsAUV 定深、超调和 PID 参数搜索](docs/armsauv-depth/README.md) · [任务插件清单](src/pyproject.toml) · [接入自己的任务](docs/tasks.md)
+
+只安装 `pip install .` 时，核心依旧只依赖标准库，任务列表可以为空。上面的离线任务安装包含经典控制器。要在安装版运行 MiniASV 的 `--learn`，还需在仓库根目录执行 `python -m pip install torch ./src/rl`。
+
+### 原有示例
 
 `list-demos` 显示离线脚本。旧脚本保留自己的仿真循环和参数，统一入口通过子进程启动它们。
 

@@ -24,6 +24,7 @@ class DepthPIDControllerArmsAUV:
         kd=0.08,
         stern_limit_rad=math.radians(20.0),
         propeller_force_n=2.4,
+        derivative_filter_n=5.0,
     ):
         """Configure PID gains and the fixed propulsion command."""
         stern_limit_rad = float(stern_limit_rad)
@@ -41,7 +42,7 @@ class DepthPIDControllerArmsAUV:
             kd=kd,
             output_limits=(-stern_limit_rad, stern_limit_rad),
             integral_limits=(-stern_limit_rad, stern_limit_rad),
-            derivative_filter_n=5.0,
+            derivative_filter_n=derivative_filter_n,
         )
 
     def reset(self):

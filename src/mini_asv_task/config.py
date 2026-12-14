@@ -3,6 +3,7 @@ from dataclasses import asdict
 from functools import partial
 import json
 
+from .course import MODEL
 from .methods import MPCConfig, RateADRC, RatePID, Rudder, Shooting
 
 
@@ -32,14 +33,21 @@ def configure(path=None, overrides=()):
     methods, resolved = {}, {}
     for name, spec in specs.items():
         kind = spec.pop("type", None)
-        if kind not in ("PID", "ADRC", "MPC"):
-            raise ValueError(f"{name}: expected type PID, ADRC or MPC")
-        cls = {"PID": RatePID, "ADRC": RateADRC, "MPC": MPCConfig}[kind]
         try:
-            config = cls(**spec)
-        except (TypeError, ValueError, OverflowError) as exc:
+            methods[name], resolved[name] = controller_factory(kind, spec)
+        except ValueError as exc:
             raise ValueError(f"{name}: {exc}") from exc
-        resolved[name] = {"type": kind, **asdict(config)}
-        factory = partial(Shooting, config=config) if kind == "MPC" else partial(cls, **spec)
-        methods[name] = lambda factory=factory: Rudder(factory())
     return methods, resolved
+
+
+def controller_factory(kind, params, *, model=MODEL):
+    """Resolve the same gains for direct calls and the batch command."""
+    if kind not in ("PID", "ADRC", "MPC"):
+        raise ValueError("expected type PID, ADRC or MPC")
+    cls = {"PID": RatePID, "ADRC": RateADRC, "MPC": MPCConfig}[kind]
+    try:
+        config = cls(**params)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(str(exc)) from exc
+    factory = partial(Shooting, config=config, model=model) if kind == "MPC" else partial(cls, **params)
+    return lambda: Rudder(factory()), {"type": kind, **asdict(config)}

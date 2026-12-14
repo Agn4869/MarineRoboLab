@@ -1,0 +1,142 @@
+{
+  "500": {
+    "clearance": 0.7900830844352811,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.195693198831705
+  },
+  "501": {
+    "clearance": 0.8060219454487183,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.4502788168281
+  },
+  "502": {
+    "clearance": 0.5503247048031765,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.64108237875669
+  },
+  "503": {
+    "clearance": 0.8401269539207816,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.38574813393133
+  },
+  "504": {
+    "clearance": 0.8577028503101505,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.078497395884185
+  },
+  "505": {
+    "clearance": 0.7911362164799329,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.13811744473878
+  },
+  "506": {
+    "clearance": 0.4965756478527572,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.38923087753271
+  },
+  "507": {
+    "clearance": 0.73764923453649,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.28705637284976
+  },
+  "508": {
+    "clearance": 0.9041964584251976,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.51991438058803
+  },
+  "509": {
+    "clearance": 0.8131994466675945,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.099695391195326
+  },
+  "510": {
+    "clearance": 1.0135664033221974,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.49576016222885
+  },
+  "511": {
+    "clearance": 0.559969260499853,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.43137508264164
+  },
+  "512": {
+    "clearance": 0.7944308831751163,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.001230671555135
+  },
+  "513": {
+    "clearance": 0.7817916895374415,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.30509377058583
+  },
+  "514": {
+    "clearance": 0.8133750300912235,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.08813929996474
+  },
+  "515": {
+    "clearance": 0.8914357956665397,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.29074939728222
+  },
+  "516": {
+    "clearance": 0.8744685699543377,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.218765027873886
+  },
+  "517": {
+    "clearance": 0.7348877958553475,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.33801637594317
+  },
+  "518": {
+    "clearance": 0.7891342550563158,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.06716169196275
+  },
+  "519": {
+    "clearance": 0.8482541498116078,
+    "collision": false,
+    "endpoint": 0.0,
+    "success": true,
+    "length": 40.048130794315966
+  }
+}

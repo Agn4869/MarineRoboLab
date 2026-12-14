@@ -1,6 +1,6 @@
 # 从示例到控制器调参
 
-在源码仓库根目录运行，使用 Python 3.10+、NumPy 和 Matplotlib。训练或运行学习模型时另装 PyTorch。根目录 wheel 只发布 marinerobolab 核心。源码入口 run_lab.py 额外加载相邻包并在当前进程注册 MiniASV-Course-v0。
+在源码仓库根目录运行，使用 Python 3.10+、NumPy 和 Matplotlib。训练或运行学习模型时另装 PyTorch。根目录 wheel 只发布 marinerobolab 核心。[离线任务插件](tasks.md)可单独安装。源码入口 run_lab.py 额外加载相邻包并在当前进程加载 MiniASV-Course-v0 和 ArmsAUV-Depth-v0。
 
 | 需求 | 位置 |
 |---|---|
@@ -67,7 +67,8 @@ from mini_asv_task import TASK_ID, TASK
 from mini_asv_task.course import Course, DT, STEPS
 from mini_asv_task.methods import RatePID, Rudder
 
-lab.register_task(TASK_ID, TASK)
+if TASK_ID not in lab.list_tasks():
+    lab.register_task(TASK_ID, TASK)
 env = lab.make(TASK_ID, seed=48)  # 归一化动作，供策略使用
 methods = {f"kp={k}": lambda k=k: Rudder(RatePID(kp=k)) for k in (25, 38)}
 report = lab.benchmark(Course, methods, seeds=[48, 49, 50], dt=DT, steps=STEPS)
