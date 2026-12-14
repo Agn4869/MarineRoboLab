@@ -2,21 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>仿真与通信 · MarineRoboLab</title>
+<title>MarineRoboSim · 动力学与通信</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="simulation.css">
 <script defer src="frames.js"></script><script defer src="simulation.js"></script>
+<script defer src="family.js"></script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect fill="#0766ee" width="40" height="40" rx="12"/><path fill="white" d="M8 22 28 6l-4 17-5-4z"/><path d="M5 26q5-4 11 0t11 0 8-1M7 31q4-3 10 0t10 0 6-1" stroke="white" stroke-width="2" fill="none"/></svg>MarineRoboLab</a>
-<nav><a href="#demo">仿真与通信</a><a href="index.html#lab">交互实验</a><a href="index.html#library">算法图鉴</a><a href="#projects">项目指南</a></nav>
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect fill="#0766ee" width="40" height="40" rx="12"/><path fill="white" d="M8 22 28 6l-4 17-5-4z"/><path d="M5 26q5-4 11 0t11 0 8-1M7 31q4-3 10 0t10 0 6-1" stroke="white" stroke-width="2" fill="none"/></svg><span>MarineRobo<b id="product">Sim</b></span></a>
+<nav><a href="#demo">仿真与通信</a><a href="index.html#lab">算法实验</a><a href="index.html#library">算法图鉴</a><a href="#projects">项目指南</a></nav>
 <a class="github" href="https://github.com/Agn4869/MarineRoboLab" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
+<div class="wrap" id="family" role="navigation" aria-label="MarineRobo 项目切换"></div>
 <main class="wrap">
 <section id="demo">
-<div class="breadcrumb"><a href="index.html">交互实验室</a>　/　仿真与通信</div>
+<div class="breadcrumb"><a href="index.html">MarineRoboLab</a>　/　MarineRoboSim · 动力学与通信</div>
 <div class="row head"><h1>从船舶运动到一帧消息</h1><button id="share">复制当前视图链接 ↗</button></div>
-<p>拖动时间轴，观察同一时刻的船位、航向和 MQTT 报文。数据来自 S175 数值仿真，经过 FMU 项目的 Python 通信桥离线编码。</p>
+<p>拖动时间轴，观察同一时刻的船位、航向和 MQTT 报文。数据来自 MarineRoboLab 的 S175 数值仿真，经过 MarineRoboSim 的 Python 通信桥离线编码。</p>
 <div class="deck">
 <article class="ocean">
 <div class="row"><div><i></i> S175　<span>离线回放</span></div><div class="switch"><button id="flat">俯视</button><button id="tilt">斜视</button></div></div>
@@ -45,10 +47,10 @@
 <section id="projects">
 <h2>从哪里开始动手？</h2>
 <div class="routes">
-<a href="#model"><small>01　DYNAMICS</small>船舶仿真与 FMU</a>
-<a href="#mqtt"><small>02　MESSAGING</small>对外发布状态</a>
-<a href="#display"><small>03　VISUALIZATION</small>二维与三维显示</a>
-<a href="#assets"><small>04　ASSETS</small>机器人模型资产</a>
+<a href="#model"><small>MarineRoboSim</small>船舶仿真与 FMU</a>
+<a href="#mqtt"><small>MarineRoboSim</small>对外发布状态</a>
+<a href="#display"><small>MarineRoboStudio</small>二维与三维显示</a>
+<a href="#assets"><small>MarineRoboAssets</small>机器人模型资产</a>
 </div>
 <article class="panel" id="lesson"></article>
 </section>

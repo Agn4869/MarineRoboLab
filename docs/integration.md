@@ -1,12 +1,12 @@
 # MarineRoboLab 与船舶模型、三维仿真平台如何协作
 
-[返回 MarineRoboLab 首页](../README.md) · [船舶模型库](https://github.com/Agn4869/usv-fmu-simulator)
+[返回 MarineRoboLab 首页](../README.md) · [MarineRoboSim 船舶模型库](https://github.com/Agn4869/usv-fmu-simulator)
 
 [在线查看 S175 状态与 MQTT 样例](https://agn4869.github.io/MarineRoboLab/simulation.html) · [复现离线编码](learning-site.md#s175)
 
-以“换一条船后，ALOS 还能否跟完同一条航线”为例。先在本库用 S175 跑出基准，再在模型库核对新船的输入输出。接入新模型后，复用相同航点、环境和评价方法。需要观察船体和场景时，再把同一份状态送给 AgnSim。
+以“换一条船后，ALOS 还能否跟完同一条航线”为例。先在本库用 S175 跑出基准，再在模型库核对新船的输入输出。接入新模型后，复用相同航点、环境和评价方法。需要观察船体和场景时，再把同一份状态送给 MarineRoboStudio。
 
-**目前能独立完成 S175 基准实验。** 外部 FMU 替换和 AgnSim 状态转发仍需适配与联调。下文把现有代码和接入建议分开列出。
+**目前能独立完成 S175 基准实验。** 外部 FMU 替换和 MarineRoboStudio 状态转发仍需适配与联调。下文把现有代码和接入建议分开列出。
 
 ```mermaid
 flowchart TD
@@ -18,9 +18,9 @@ flowchart TD
     R["ROS 2 节点"] -->|状态| U["operator_ui · 多船监控"]
     U -->|航点| R
   end
-  M["usv-fmu-simulator · 船舶模型"] -. 替换内置模型时需适配 .-> F
-  F -. 状态转发待联调 .-> G["AgnSim · 三维仿真与展示"]
-  A["Robotics-Digital-Assets · 物理资产"] -. 参数与版本 .-> M
+  M["MarineRoboSim · 船舶模型"] -. 替换内置模型时需适配 .-> F
+  F -. 状态转发待联调 .-> G["MarineRoboStudio · 三维仿真与展示"]
+  A["MarineRoboAssets · 物理资产"] -. 参数与版本 .-> M
   A -. 网格与坐标 .-> G
   classDef marine fill:#d9f5e5,stroke:#a4cfb6,color:#006b38
   class P,C,S,V,R,U,M,G,A marine
@@ -37,13 +37,13 @@ flowchart TD
 | 闭环示例 → 算法和内置模型 | [制导](../src/simulation/simulation/guidance)、[控制](../src/simulation/simulation/control)、[S175](../src/simulation/simulation/dynamics/s175_identified_3dof.py)、[积分器](../src/simulation/simulation/core/simulator_3dof.py) | 本库直接引用这些模块。更换制导律时保留同一模型和控制器 |
 | ROS 2 上位机 ↔ ROS 2 节点 | [多船上位机说明](../src/operator_ui/README.md) | 通过 Odometry 读取状态，通过 Path 发布航线。离线 viewer 不参与此通信 |
 | 外部 FMU ↔ 算法 | [运行器](https://github.com/Agn4869/usv-fmu-simulator/blob/main/python/usv_simulator/fmu_runner.py)、[状态与命令](https://github.com/Agn4869/usv-fmu-simulator/blob/main/python/usv_simulator/models.py)、[MQTT 桥](https://github.com/Agn4869/usv-fmu-simulator/blob/main/python/usv_simulator/mqtt_bridge.py) | 接口由模型库维护。S175 示例没有导入外部运行器，也没有订阅其 MQTT 状态 |
-| AgnSim → 本库 | [二维航海图绘制代码](../src/operator_ui/web/js/operator.js) | 已有绘图代码改编关系。三维平台独立运行，尚未验证实时状态互通 |
+| MarineRoboStudio → 本库 | [二维航海图绘制代码](../src/operator_ui/web/js/operator.js) | 已有绘图代码改编关系。三维平台独立运行，尚未验证实时状态互通 |
 
-离线示例无需并排克隆其他仓库。AgnSim 源码访问受限，团队成员可在该项目首页查阅各版本的后端说明。修改绘图逻辑时，分别检查两处实现，改编过的文件不会自动同步。
+离线示例无需并排克隆其他仓库。MarineRoboStudio 源码访问受限，团队成员可在该项目首页查阅各版本的后端说明。修改绘图逻辑时，分别检查两处实现，改编过的文件不会自动同步。
 
 ### 资产、模型和时钟由谁维护
 
-[Robotics-Digital-Assets](https://github.com/Agn4869/Robotics-Digital-Assets/blob/main/README.zh-CN.md) 维护可复用的物理描述，已有 CAD、URDF 和 MuJoCo 资产示例。复用前检查 [NOTICE](https://github.com/Agn4869/Robotics-Digital-Assets/blob/main/NOTICE.md)。建议从一个有来源的船型开始，并按以下约定做联调。当前没有验证同一船型已贯穿四库。
+[MarineRoboAssets](https://github.com/Agn4869/Robotics-Digital-Assets/blob/main/README.zh-CN.md) 维护可复用的物理描述，已有 CAD、URDF 和 MuJoCo 资产示例。复用前检查 [NOTICE](https://github.com/Agn4869/Robotics-Digital-Assets/blob/main/NOTICE.md)。建议从一个有来源的船型开始，并按以下约定做联调。当前没有验证同一船型已贯穿四库。
 
 1. 资产库发布带版本的几何、惯量、碰撞体、坐标原点和参数来源。模型库记录引用的资产版本、辨识参数、有效工况及 FMU 变量映射。运行器与具体模型文件分别核验。
 2. MarineRoboLab 选择任务、控制器和仿真后端。记录任务版本、资产版本、模型校验和、随机种子、坐标系、单位和步长。经典控制与学习策略使用同一航线和评价方法。
@@ -56,7 +56,7 @@ flowchart TD
 
 - **新算法**放在本库对应的算法目录。用闭环示例组合算法和模型，测试放在 [simulation/test](../src/simulation/test)。保留参考模型，方便没有 FMU 的开发者复现实验。
 - **新船型和 FMU 变量映射**由模型库维护。本库接入时只在适配层转换状态、命令、时间和单位。制导律无需读取 MQTT 消息或导入 FMU 运行器。
-- **新场景与三维交互**放在 AgnSim。二维回放只读取实验记录。若 AgnSim 展示外部仿真，同一艘船在同一时刻只采用一个后端给出的位姿，避免重复积分。
+- **新场景与三维交互**放在 MarineRoboStudio。二维回放只读取实验记录。若 MarineRoboStudio 展示外部仿真，同一艘船在同一时刻只采用一个后端给出的位姿，避免重复积分。
 
 <a id="signals"></a>
 ## 数据和坐标约定

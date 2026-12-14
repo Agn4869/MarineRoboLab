@@ -1,4 +1,4 @@
-# 交互实验室维护说明
+# MarineRobo 系列网站维护说明
 
 [在线体验](https://agn4869.github.io/MarineRoboLab/) · [算法报告](atlas/README.md)
 

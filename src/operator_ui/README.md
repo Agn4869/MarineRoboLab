@@ -1,4 +1,4 @@
-# marine_operator_ui：最小多船上位机
+# MarineRoboLab · 二维上位机
 
 `marine_operator_ui` 是一个轻量 ROS 2 浏览器上位机。ROS 节点在 WSL 中运行，本机浏览器访问
 `http://127.0.0.1:8765`。它不依赖 PyQt、地图 API、账号、API Key 或外部网络。

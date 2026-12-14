@@ -1,6 +1,8 @@
 # MarineRoboLab
 
-**[🌊 打开中文交互实验室](https://agn4869.github.io/MarineRoboLab/)**　无需安装，点击「开始导览」体验算法切换、轨迹回放和 PID 对照。[网页维护说明](docs/learning-site.md)
+**MarineRoboLab** · [MarineRoboSim](https://agn4869.github.io/MarineRoboLab/simulation.html) · [MarineRoboStudio](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [MarineRoboAssets](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
+
+**[🌊 打开MarineRoboLab 算法实验室](https://agn4869.github.io/MarineRoboLab/)**　无需安装，点击「开始导览」体验算法切换、轨迹回放和 PID 对照。[网页维护说明](docs/learning-site.md)
 
 [仿真与通信](https://agn4869.github.io/MarineRoboLab/simulation.html) · [查看一帧 MQTT 状态](https://agn4869.github.io/MarineRoboLab/simulation.html?law=alos&frame=75&tab=packet) · [二维与三维显示](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [机器人资产](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
 
@@ -201,8 +203,8 @@ source install/setup.bash
 | 项目 | 负责什么 |
 |---|---|
 | MarineRoboLab（本库） | 算法、任务、参考模型、评测和轻量二维回放 |
-| [Robotics-Digital-Assets](https://github.com/Agn4869/Robotics-Digital-Assets) | 机器人几何、物理资产、版本与授权来源 |
-| [usv-fmu-simulator](https://github.com/Agn4869/usv-fmu-simulator) | 外部 FMU 运行、变量映射和通信接口 |
-| AgnSim（私有三维平台） | 场景、船体展示和三维交互，访问需要单独授权 |
+| [MarineRoboAssets](https://github.com/Agn4869/Robotics-Digital-Assets) | 机器人几何、物理资产、版本与授权来源 |
+| [MarineRoboSim](https://github.com/Agn4869/usv-fmu-simulator) | 外部 FMU 运行、变量映射和通信接口 |
+| MarineRoboStudio（私有三维平台） | 场景、船体展示和三维交互，访问需要单独授权 |
 
 外部 FMU 替换和三维平台状态同步仍需联调。详见[四库协作与坐标约定](docs/integration.md)和 [v0.2 源码审计](docs/audit-v0.2.md)。
