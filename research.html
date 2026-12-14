@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱 · MarineRoboLab</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="research.css">
+<script defer src="knowledge.js"></script><script defer src="studies.js"></script><script defer src="research.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><img src="mark.svg" alt="">MarineRobo<b>Lab</b></a>
+<nav aria-label="研究导览"><a href="index.html">首页</a><a href="#map">知识图谱</a><a href="#timeline">运控演进</a><a href="#sea">海况与扰动</a></nav>
+<div class="search"><input id="query" type="search" placeholder="搜索 LOS、波谱、PPO…" aria-label="检索知识点" autocomplete="off"><div id="found" hidden></div></div>
+<a class="primary" href="index.html#lab">算法实验 ↗</a>
+</header>
+<main>
+<section id="atlas">
+<aside>
+<small id="edition"></small>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div id="reader" hidden></div>
+<h2>专题导读</h2><div id="paths"></div>
+<p id="key"></p>
+</aside>
+<div class="visual">
+<div id="viewport"><svg id="network" viewBox="0 0 1140 640" role="group" aria-label="可选择的知识节点"></svg></div>
+<div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="fit">适配</button><button id="plus" aria-label="放大">＋</button></div>
+<div class="transport"><button id="play" class="primary" aria-label="按年代播放">▶</button><input aria-label="文献年份" id="year" type="range" min="0"><output id="date"></output><span id="visible"></span><button id="all">全部</button></div>
+</div>
+</section>
+<section id="sea" hidden>
+<div class="heading"><div><small>MARINEROBOLAB　 /　 SEA STATES</small>
+<h1>船偏了，原因在哪里？</h1></div><a href="https://github.com/Agn4869/MarineRoboLab/blob/main/docs/sea-states.md">方法与数据 ↗</a></div>
+<p>海流改变对地速度，波浪让船体反复摆动，模型失配让预测偏离真实响应。切换条件，比较同一条航线上的误差与舵机活动量。</p>
+<div class="cards" id="concepts"></div>
+<div id="study">
+<div class="box"><h2>工况聚类</h2><p>选一个圆点查看控制器表现。每个阻尼档位显示 9 组工况。</p>
+<div class="filters">
+<label>横流方向<select id="east"><option value="0">无流</option><option value="0.18">东 0.18 m/s</option><option value="-0.18">西 0.18 m/s</option></select></label>
+<label>有效波高<select id="height"><option value="0">无浪</option><option value="0.35">0.35 m</option><option value="0.7">0.70 m</option></select></label>
+<label>艏摇阻尼<select id="drag"><option value="1">标称值</option><option value="0.75">−25%</option><option value="1.25">+25%</option></select></label>
+</div>
+<svg viewBox="0 0 470 272" id="cloud" aria-label="工况在前两个主成分上的投影"></svg>
+<div id="clusters"></div>
+<details><summary>圆点怎么分组？</summary><p id="method"></p></details>
+</div>
+<div class="box"><small id="case"></small><h2 id="condition"></h2>
+<table><thead><tr><th>控制器</th><th>东向 RMSE · m</th><th>舵角总变差 · rad</th></tr></thead><tbody id="results"></tbody></table>
+<p>表格是三个种子的均值。下图只看种子 42，每秒取一个误差样本。</p>
+<svg viewBox="0 0 490 184" id="trace" aria-label="90 秒东向误差曲线，单位米"></svg>
+<a id="csv" download="case.csv">下载逐种子指标 ↓</a>
+</div></div>
+<p class="note">MiniASV · 27 组工况 × 3 个控制器 × 3 个种子。无浪时重复运行没有引入新随机性。波浪响应使用示意增益，结果仅供理解方法。</p>
+<div class="heading"><h2>三个问题，读懂一次对照。</h2></div>
+<div class="cards" id="findings"></div>
+<footer>本页展示预先计算的数值仿真，未接入实船。　<a href="#map">回到知识图谱 ↑</a></footer>
+</section>
+</main>
+</body></html>
