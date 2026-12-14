@@ -4,16 +4,16 @@ const lab = 'https://github.com/Agn4869/MarineRoboLab';
 const fmu = 'https://github.com/Agn4869/usv-fmu-simulator';
 const assets = 'https://github.com/Agn4869/Robotics-Digital-Assets';
 const lessons = {
-  model: `<div><small>MarineRoboLab × usv-fmu-simulator</small>
+  model: `<div><small>MarineRoboLab × MarineRoboSim</small>
     <h3>谁来计算下一刻的船位？</h3>
     <p>本页用 S175 内置三自由度模型，制导和 PID 给出控制量，由数值积分器更新船位。切换上方 LOS 和 ALOS，对比相同水流中的航迹。</p>
     <a href="${lab}/blob/main/viewer/compare.py">查看仿真代码 ↗</a>
-    <a href="${fmu}">船舶模型仓库 ↗</a></div>
+    <a href="${fmu}">MarineRoboSim 源码 ↗</a></div>
     <div><b>先复现 S175，再检查自己的 FMU</b>
     <p>在 MarineRoboLab 根目录安装 NumPy 后运行 <code>python viewer/compare.py --no-browser</code>。如果已有授权的 FMU，可在模型仓库根目录检查 FMI 2.0 联合仿真接口与 18 个变量。公开仓库不附带模型文件，检查通过后仍需适配控制量和单位。</p>
     <pre>python -m pip install -r python/requirements.txt
 python python/check_model.py path/to/ship.fmu</pre></div>`,
-  mqtt: `<div><small>usv-fmu-simulator / Python</small>
+  mqtt: `<div><small>MarineRoboSim / Python</small>
     <h3>从模型到外部接收端</h3>
     <p>Python 运行器读取 FMU 状态，通信桥将局部北、东坐标换算为经纬度，再向 MQTT 服务器发布 JSON。外部程序订阅状态主题 <code>4321</code>，控制命令走反方向的 <code>1234</code>。两个主题都可配置。C++ 版本还支持 UDP。</p>
     <a href="${fmu}/blob/main/python/README.md">启动说明 ↗</a>
@@ -24,9 +24,9 @@ python python/check_model.py path/to/ship.fmu</pre></div>`,
 python main.py --config config/usv.yaml</pre>
     <pre>mosquitto_sub -h 127.0.0.1 -t 4321 -v -C 1</pre>
     <p>本页把 S175 状态送入同一编码器，发布调用在本地截获。原点取北纬 30°、东经 120°，消息时间为教学模拟值；实际桥使用系统时间。</p></div>`,
-  display: `<div><small>operator_ui × AgnSim</small>
+  display: `<div><small>MarineRoboLab × MarineRoboStudio</small>
     <h3>同一艘船，两种显示方式</h3>
-    <p>二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineSim-Gazebo-Station 用于观察船体姿态与场景，源码访问受限。</p>
+    <p>二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineRoboStudio 用于观察船体姿态与场景，源码访问受限。</p>
     <p>上方斜视图是浏览器绘制的示意图。MQTT 到 ROS 2 的字段转换、三维站实时同步仍需联调，不能直接把 4321 当作 Odometry。</p>
     <a href="${lab}/tree/main/src/operator_ui">二维上位机 ↗</a>
     <a href="${lab}/blob/main/docs/integration.md#signals">坐标约定 ↗</a></div>
@@ -39,7 +39,7 @@ ros2 run marine_operator_ui operator_ui</pre>
     <pre>source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ros2 run marine_operator_ui operator_ui_demo</pre></div>`,
-  assets: `<div><small>Robotics-Digital-Assets</small>
+  assets: `<div><small>MarineRoboAssets</small>
     <h3>船体外形与运动方程分开管理</h3>
     <p>从 UVDMS 双臂水下机器人入手，查看 CAD、URDF、网格和 MuJoCo 示例。它是独立的机械资产案例，和本页的 S175 船型不同。使用前请核对来源和许可。</p>
     <a href="${assets}/blob/main/README.zh-CN.md">资产与示例 ↗</a>

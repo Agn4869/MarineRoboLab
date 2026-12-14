@@ -2,25 +2,27 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MarineRoboLab · 海洋机器人交互实验室</title>
+<title>MarineRoboLab · 算法实验室</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script><script defer src="app.js"></script>
+<script defer src="family.js"></script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect fill="#0766ee" width="40" height="40" rx="12"/><path fill="white" d="M8 22 28 6l-4 17-5-4z"/><path d="M5 26q5-4 11 0t11 0 8-1M7 31q4-3 10 0t10 0 6-1" stroke="white" stroke-width="2" fill="none"/></svg>MarineRoboLab</a>
-<nav><a href="simulation.html">仿真与通信</a><a href="#lab">交互实验</a><a href="#library">算法图鉴</a><button class="guide">操作指南</button></nav>
+<a class="brand" href="#"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect fill="#0766ee" width="40" height="40" rx="12"/><path fill="white" d="M8 22 28 6l-4 17-5-4z"/><path d="M5 26q5-4 11 0t11 0 8-1M7 31q4-3 10 0t10 0 6-1" stroke="white" stroke-width="2" fill="none"/></svg><span>MarineRobo<b id="product">Lab</b></span></a>
+<nav><a href="#lab">算法实验</a><a href="#library">算法图鉴</a><button class="guide">操作指南</button></nav>
 <a class="github" href="https://github.com/Agn4869/MarineRoboLab" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
+<div class="wrap" id="family" role="navigation" aria-label="MarineRobo 项目切换"></div>
 <main class="wrap">
 <section class="hero">
-<div class="eyebrow"><i></i> MARINE ROBOTICS LAB</div>
-<h1>海洋机器人<span>交互实验室</span></h1>
+<div class="eyebrow"><i></i> MarineRoboLab · Algorithms</div>
+<h1>海洋机器人<span>算法实验室</span></h1>
 <p>体验 18 种算法，跟着一艘船看懂仿真、通信与显示。</p>
-<div class="buttons"><button class="white guide">开始导览　→</button><a href="simulation.html">仿真与通信　↗</a></div>
+<div class="buttons"><button class="white guide">开始导览　→</button><a href="simulation.html">MarineRoboSim　↗</a></div>
 </section>
 <section id="lab">
-<div class="heading"><h2>交互实验</h2><span class="tag">●　仿真数据回放</span></div>
+<div class="heading"><h2>算法实验</h2><span class="tag">●　仿真数据回放</span></div>
 <div class="grid">
 <article class="panel">
 <div class="row"><select id="method" aria-label="选择算法"></select><select id="seed" aria-label="选择扰动种子或规划场景"></select></div>
