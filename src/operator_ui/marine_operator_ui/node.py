@@ -7,7 +7,6 @@ import json
 import math
 from pathlib import Path as FilePath
 import queue
-import re
 import threading
 import time
 import webbrowser
@@ -18,8 +17,9 @@ from marine_operator_ui.geo import enu_to_wgs84
 from marine_operator_ui.geo import quaternion_to_heading_deg
 from marine_operator_ui.geo import wgs84_to_enu
 from marine_operator_ui.http_server import OperatorHttpServer
-from marine_operator_ui.http_server import resolve_tile_path as _resolve_tile_path
 from marine_operator_ui.http_server import start_operator_http_server
+from marine_operator_ui.topics import _topic_pattern
+from marine_operator_ui.topics import _vessel_id_from_topic
 from marine_operator_ui.vessel_store import VesselStore
 from marine_operator_ui.vessel_store import VesselTelemetry
 from nav_msgs.msg import Odometry
@@ -460,26 +460,6 @@ def _topic(template: str, vessel_id: str) -> str:
     if not topic:
         raise ValueError('formatted topic must not be empty')
     return topic
-
-
-def _topic_pattern(template: str) -> re.Pattern:
-    if template.count('{vessel_id}') != 1:
-        raise ValueError(
-            'topic template must contain exactly one {vessel_id}'
-        )
-    prefix, suffix = template.split('{vessel_id}')
-    return re.compile(
-        rf'^{re.escape(prefix)}(?P<vessel_id>[^/]+){re.escape(suffix)}$'
-    )
-
-
-def _vessel_id_from_topic(template: str, topic_name: str) -> str | None:
-    """Extract one vessel ID from a topic matching the configured template."""
-    match = _topic_pattern(template).fullmatch(topic_name)
-    if match is None:
-        return None
-    vessel_id = match.group('vessel_id').strip()
-    return vessel_id or None
 
 
 def main(args=None) -> None:

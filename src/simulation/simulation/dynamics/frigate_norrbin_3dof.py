@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+from simulation.core.validation import validated_vector
+
 
 @dataclass(frozen=True)
 class FrigateRudderCommand:
@@ -51,7 +53,7 @@ class FrigateNorrbin3DOF:
 
     def acceleration(self, velocity_frd, command):
         """Return [u_dot, v_dot, r_dot] for actual rudder angle."""
-        velocity = _velocity3(velocity_frd)
+        velocity = validated_vector(velocity_frd, 3, 'velocity_frd')
         if not isinstance(command, FrigateRudderCommand):
             raise TypeError('command must be a FrigateRudderCommand')
         if not math.isfinite(float(command.rudder_angle_rad)):
@@ -70,14 +72,3 @@ class FrigateNorrbin3DOF:
         ) / self.yaw_time_constant_s
 
         return np.array([0.0, 0.0, yaw_acceleration])
-
-
-def _velocity3(values):
-    velocity = np.asarray(values, dtype=float)
-    if velocity.shape != (3,):
-        raise ValueError(
-            f'velocity_frd must have shape (3,), got {velocity.shape}'
-        )
-    if not np.all(np.isfinite(velocity)):
-        raise ValueError('velocity_frd must contain finite values')
-    return velocity

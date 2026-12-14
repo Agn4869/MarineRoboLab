@@ -10,9 +10,9 @@ from marine_operator_ui import quaternion_to_heading_deg
 from marine_operator_ui import VesselStore
 from marine_operator_ui import VesselTelemetry
 from marine_operator_ui import wgs84_to_enu
-from marine_operator_ui.node import _resolve_tile_path
-from marine_operator_ui.node import _topic_pattern
-from marine_operator_ui.node import _vessel_id_from_topic
+from marine_operator_ui.http_server import resolve_tile_path as _resolve_tile_path
+from marine_operator_ui.topics import _topic_pattern
+from marine_operator_ui.topics import _vessel_id_from_topic
 from marine_operator_ui.http_server import resolve_static_path
 import pytest
 

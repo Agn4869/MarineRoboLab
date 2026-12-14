@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+from simulation.core.validation import validated_vector
+
 
 @dataclass(frozen=True)
 class TankerRudderCommand:
@@ -36,7 +38,7 @@ class Tanker3DOF:
 
     def acceleration(self, velocity_frd, command):
         """Return tanker acceleration for water-relative velocity."""
-        velocity = _velocity3(velocity_frd)
+        velocity = validated_vector(velocity_frd, 3, 'velocity_frd')
         if not isinstance(command, TankerRudderCommand):
             raise TypeError('command must be a TankerRudderCommand')
 
@@ -136,14 +138,3 @@ class Tanker3DOF:
                 yaw_moment_scaled / (length**2 * yaw_mass),
             ]
         )
-
-
-def _velocity3(values):
-    velocity = np.asarray(values, dtype=float)
-    if velocity.shape != (3,):
-        raise ValueError(
-            f'velocity_frd must have shape (3,), got {velocity.shape}'
-        )
-    if not np.all(np.isfinite(velocity)):
-        raise ValueError('velocity_frd must contain finite values')
-    return velocity

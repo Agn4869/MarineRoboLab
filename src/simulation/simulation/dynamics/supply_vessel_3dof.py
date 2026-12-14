@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+from simulation.core.validation import validated_vector
+
 
 @dataclass(frozen=True)
 class SupplyThrusterCommand:
@@ -74,7 +76,7 @@ class SupplyVessel3DOF:
 
     def acceleration(self, velocity_frd, command):
         """Return acceleration from water-relative velocity and RPMs."""
-        velocity = _velocity3(velocity_frd)
+        velocity = validated_vector(velocity_frd, 3, 'velocity_frd')
         if not isinstance(command, SupplyThrusterCommand):
             raise TypeError('command must be a SupplyThrusterCommand')
 
@@ -97,14 +99,3 @@ class SupplyVessel3DOF:
         return self.mass_inverse @ (
             generalized_force - damping_force
         )
-
-
-def _velocity3(values):
-    velocity = np.asarray(values, dtype=float)
-    if velocity.shape != (3,):
-        raise ValueError(
-            f'velocity_frd must have shape (3,), got {velocity.shape}'
-        )
-    if not np.all(np.isfinite(velocity)):
-        raise ValueError('velocity_frd must contain finite values')
-    return velocity
