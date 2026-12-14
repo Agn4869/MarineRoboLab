@@ -3,7 +3,7 @@ from dataclasses import asdict
 from functools import partial
 import json
 
-from mini_methods import MPCConfig, RateADRC, RatePID, Rudder, Shooting
+from .methods import MPCConfig, RateADRC, RatePID, Rudder, Shooting
 
 
 def unique(pairs):

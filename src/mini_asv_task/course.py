@@ -1,12 +1,5 @@
 """Fixed-speed-command MiniASV course, shared by training and evaluation."""
-from pathlib import Path
-import sys
-
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-for folder in ("src", "src/simulation", "src/rl"):
-    sys.path.insert(0, str(ROOT / folder))
 
 from marinerobolab import Feedback
 from simulation.core.simulator_3dof import pose_derivative_ned

@@ -1,13 +1,11 @@
 """Source checkout launcher. Installed task plugins remain available."""
 import os
-from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-SIM = ROOT / "src" / "simulation"
-sys.path.insert(0, str(ROOT / "src"))
+from _checkout import ROOT, SIM, activate
 
+activate()
 import marinerobolab as lab
 from marinerobolab.cli import main as cli
 
@@ -26,12 +24,6 @@ DEMOS.update(
 )
 
 
-def register():
-    from mini_course import CourseEnv
-    from mini_benchmark import main
-    lab.register_task("MiniASV-Course-v0", lab.Task(CourseEnv, benchmark=main))
-
-
 def main(argv):
     if argv[:1] == ["list-demos"]:
         print("\n".join(sorted(DEMOS)))
@@ -43,7 +35,8 @@ def main(argv):
         env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(SIM), env.get("PYTHONPATH")]))
         return subprocess.call([sys.executable, str(DEMOS[argv[1]]), *argv[2:]], env=env)
     else:
-        register()
+        from mini_asv_task import TASK_ID, TASK
+        lab.register_task(TASK_ID, TASK)
         return cli(argv)
 
 

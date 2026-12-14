@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("torch")
-import mini_prediction as prediction
+from mini_asv_task import prediction
 
 
 def test_minimal_window():

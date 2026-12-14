@@ -1,6 +1,6 @@
 """Optional CPU training. Only evaluation uses seeds 42, 43 and 44."""
 import numpy as np
-from mini_course import CourseEnv, STEPS
+from .course import CourseEnv, STEPS
 from marine_rl.algorithms.td3 import ReplayBuffer, TD3Agent, TD3Config
 
 

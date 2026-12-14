@@ -10,6 +10,8 @@
 
 ## v0.3 开发版 · 控制器评测
 
+[调参、批量对照和示例目录说明](docs/tuning.md) · [MiniASV 任务源码](src/mini_asv_task) · [自动回归测试](tests)
+
 [查看 MiniASV 航线、误差和舵角曲线](docs/mini-course/README.md) · [运行示例](examples/mini_benchmark.py)
 
 安装 NumPy 和 Matplotlib 后，运行 `python examples/mini_benchmark.py` 比较 PID、ADRC 和 MPC。安装 PyTorch 后加 `--learn` 可加入 LSTM-MPC 与 TD3。

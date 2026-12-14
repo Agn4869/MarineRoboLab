@@ -1,12 +1,9 @@
 """A first-order speed response using the existing standalone PID, no Torch/ROS."""
 import argparse
-import sys
-from pathlib import Path
+from _checkout import activate
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+activate()
 from marinerobolab import ErrorController, Feedback, benchmark
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "simulation"))
 from simulation.control.pid import PIDController
 
 DT = 0.05

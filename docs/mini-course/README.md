@@ -1,6 +1,6 @@
 # v0.3 开发版 · 同一条航线上比较五种控制器
 
-[框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../examples/mini_course.py) · [经典控制与预测控制](../../examples/mini_methods.py) · [TD3 训练](../../examples/mini_td3.py)
+[框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../src/mini_asv_task/course.py) · [经典控制与预测控制](../../src/mini_asv_task/methods.py) · [TD3 训练](../../src/mini_asv_task/td3.py)
 
 在仓库根目录运行。核心包只使用标准库，下面的示例直接引用源码树中的 simulation 与 rl。
 
@@ -50,7 +50,7 @@ TD3 复用 marine_rl，CPU 训练 16 回合共 14,400 步。观测为归一化�
 
 ## 接入自己的控制器
 
-在 examples/mini_benchmark.py 的 methods 字典加一项，例如 `methods["MyRate"] = lambda: Rudder(MyRate())`。实现 reset() 与 update(signals, dt)，返回弧度制舵角。Rudder 统一处理限幅。若需要原始观测，可直接提供符合 [Controller 接口](../controllers.md) 的工厂，并在输出端调用 limited。
+已有控制器可[通过配置调参](../tuning.md)。新增控制律可在 src/mini_asv_task/benchmark.py 配置完成后给 methods 字典加一项，例如 `methods["MyRate"] = lambda: Rudder(MyRate())`。实现 reset() 与 update(signals, dt)，返回弧度制舵角。Rudder 统一处理限幅。若需要原始观测，可直接提供符合 [Controller 接口](../controllers.md) 的工厂，并在输出端调用 limited。
 
 其他固定时长任务可用以下公共接口。每个方法和种子都创建新的模型与控制器，任务负责按种子固定外部输入。提前退出会中止排名，避免短轨迹获得虚假的低误差。可变终止时长的任务继续使用 run_controller 和公共时段指标。
 

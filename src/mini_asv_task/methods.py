@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from mini_course import DT, LIMIT, MODEL, RPM, SLEW, MiniASVCommand, limited
+from .course import DT, LIMIT, MODEL, RPM, SLEW, MiniASVCommand, limited
 from simulation.control.pid import PIDController
 
 
@@ -94,7 +94,7 @@ class Shooting:
 
     def reset(self):
         if self.predictor is not None:
-            import mini_prediction as mp
+            from . import prediction as mp
             self.past = np.zeros((mp.WINDOW-1, 3))
 
     def update(self, s, dt):
@@ -110,7 +110,7 @@ class Shooting:
                 rates.append(velocity[2])
             rates = np.array(rates)
         else:
-            import mini_prediction as mp
+            from . import prediction as mp
             state = np.array([s["sway"], s["rate"]])
             cmds = np.column_stack([choices, np.full(len(choices), RPM)])
             rates = mp.forecast(self.predictor, np.tile(self.past, (len(cmds), 1, 1)),
