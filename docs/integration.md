@@ -1,6 +1,6 @@
-# 模型、算法与仿真展示如何协作
+# MarineRoboLab 与船舶模型、三维仿真平台如何协作
 
-[返回算法库首页](../README.md) · [船舶模型库](https://github.com/Agn4869/usv-fmu-simulator)
+[返回 MarineRoboLab 首页](../README.md) · [船舶模型库](https://github.com/Agn4869/usv-fmu-simulator)
 
 以“换一条船后，ALOS 还能否跟完同一条航线”为例。先在本库用 S175 跑出基准，再在模型库核对新船的输入输出。接入新模型后，复用相同航点、环境和评价方法。需要观察船体和场景时，再把同一份状态送给 AgnSim。
 
