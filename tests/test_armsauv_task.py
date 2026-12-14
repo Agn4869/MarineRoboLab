@@ -80,3 +80,12 @@ def test_simple_run(tmp_path):
         run(duration_s=.001)
     with pytest.raises(TypeError):
         run(kpp=.4)
+
+
+def test_overlay_same_target(tmp_path):
+    from armsauv_task import plot, run
+    trials = {"PID": run(), "ADRC": run("ADRC")}
+    plot(trials, tmp_path / "compare.png")
+    assert (tmp_path / "compare.png").is_file()
+    with pytest.raises(ValueError, match="target"):
+        plot({**trials, "other": run(target_depth_m=4)})

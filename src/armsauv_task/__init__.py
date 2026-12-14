@@ -31,6 +31,12 @@ def run(controller="PID", *, target_depth_m=3., duration_s=DT * STEPS,
         controller, method, target_depth_m, duration_s, dt, sensor_model(seed))
 
 
+def plot(results, path=None):
+    """Compare named depth runs at the same target."""
+    from simulation.visualization.depth_comparison import plot_depth
+    plot_depth(results, path)
+
+
 class DepthEnv:
     """Normalized stern-plane actions. Observations include sensor noise."""
 

@@ -2,6 +2,25 @@
 
 [框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../src/mini_asv_task/course.py) · [经典控制与预测控制](../../src/mini_asv_task/methods.py) · [TD3 训练](../../src/mini_asv_task/td3.py)
 
+## 直接用 Python 调参数
+
+从源码运行 [examples/course.py](../../examples/course.py)，或在仓库根目录执行一次 `python -m pip install . ./src/simulation ./src`，再从任意目录运行以下代码。
+
+```python
+from mini_asv_task import run, plot
+
+a = run(kp=38)
+b = run(kp=25)
+print(a.rmse, b.rmse)
+plot({"PID kp=38": a, "PID kp=25": b}, "course.png")
+```
+
+![两组 PID 同场比较](pid-gains.png)
+
+默认种子 42，Kp 从 38 改为 25 后，本次东向 RMSE 从 0.2256 m 降至 0.2174 m。每次运行都会重新初始化控制器和扰动。叠图要求相同种子。单次实验只需 `run("ADRC", observer_bandwidth=2).plot()` 或 `run("MPC", horizon=8).plot()`。结果的 `metrics` 保存指标，`rows` 包含每步状态与动作。单次调用不会自动写文件或训练模型。
+
+## 批量评测
+
 在仓库根目录运行。核心包只使用标准库，下面的示例直接引用源码树中的 simulation 与 rl。
 
 ```bash
@@ -50,7 +69,26 @@ TD3 复用 marine_rl，CPU 训练 16 回合共 14,400 步。观测为归一化�
 
 ## 接入自己的控制器
 
-已有控制器可[通过配置调参](../tuning.md)。新增控制律可在 src/mini_asv_task/benchmark.py 配置完成后给 methods 字典加一项，例如 `methods["MyRate"] = lambda: Rudder(MyRate())`。实现 reset() 与 update(signals, dt)，返回弧度制舵角。Rudder 统一处理限幅。若需要原始观测，可直接提供符合 [Controller 接口](../controllers.md) 的工厂，并在输出端调用 limited。
+把自己的控制器类传给 run。每次实验创建新实例，先调用 reset()，再每 0.1 秒调用 update()。返回值为弧度制舵角，任务统一限制舵角和变化速度。
+
+```python
+from mini_asv_task import run
+
+class MyRate:
+    def __init__(self, kp):
+        self.kp = kp
+
+    def reset(self):
+        pass  # 纯比例控制没有历史状态
+
+    def update(self, signals, dt):
+        return self.kp * (signals["target_rate"] - signals["rate"])
+
+result = run(MyRate, kp=25)
+print(result.rmse)
+```
+
+可用信号见 [Course.feedback](../../src/mini_asv_task/course.py)。要让一组控制器按种子重复运行，参阅[批量参数对照](../tuning.md)。
 
 其他固定时长任务可用以下公共接口。每个方法和种子都创建新的模型与控制器，任务负责按种子固定外部输入。提前退出会中止排名，避免短轨迹获得虚假的低误差。可变终止时长的任务继续使用 run_controller 和公共时段指标。
 

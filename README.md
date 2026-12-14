@@ -2,7 +2,12 @@
 
 面向无人艇（USV）和水下机器人（AUV）的控制与仿真实验框架。你可以用同一条航线比较 PID、ADRC 和 MPC，也可以接入学习策略，检查跟踪精度和舵角变化。
 
-**先跑一个小实验。** 安装 NumPy 和 Matplotlib，打开 [examples/depth.py](examples/depth.py)，改一行 PID 参数，再执行 `python examples/depth.py`。终端显示深度误差，曲线保存在 `runs/depth.png`。想比较多种方法，见[定深实验](docs/armsauv-depth/README.md)和 [MiniASV 航线示例](examples/mini_benchmark.py)。
+**第一次运行** · 在仓库根目录执行 `python -m pip install numpy matplotlib`，然后选一个示例。修改示例里的 Python 参数，重新运行即可。
+
+| 实验 | 运行命令 | 输出 |
+|---|---|---|
+| [无人艇航线跟踪](examples/course.py) | `python examples/course.py` | 两组 PID 的轨迹、误差与舵角对比图 `runs/course.png` |
+| [水下机器人定深](examples/depth.py) | `python examples/depth.py` | 深度和艉舵曲线 `runs/depth.png` |
 
 [目录地图](#map) · [运行与调参](#run) · [代码调用关系](#flow) · [其他示例](#demos) · [测试](#tests) · [ROS 2 与外部项目](#ecosystem)
 
@@ -13,6 +18,7 @@
 MarineRoboLab/
 ├── examples/                  运行入口和配置样例
 │   ├── run_lab.py             列出任务、运行评测、启动旧示例
+│   ├── course.py / depth.py   直接改 Python 参数，运行并画图
 │   ├── mini_benchmark.py      直接运行 MiniASV 评测
 │   └── tuning.json            同场比较六组 PID 和 ADRC 参数
 ├── src/                       实际实现
@@ -66,7 +72,7 @@ python examples/mini_benchmark.py --config examples/tuning.json --seeds 10 11 12
 <a id="flow"></a>
 ## 3. 运行 MiniASV 时，代码怎么走
 
-两个入口最终调用同一个任务。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
+下图展示批量评测的两个入口。单次实验由 [course.py 示例](examples/course.py) 直接调用 [run()](src/mini_asv_task/experiment.py)，跳过多轮汇总。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
 
 ```mermaid
 flowchart TD
@@ -94,7 +100,7 @@ flowchart TD
 | 改航线、扰动、动作、观测或奖励 | [course.py](src/mini_asv_task/course.py) 中的 `Course` 和 `CourseEnv` |
 | 改预测器或训练过程 | [prediction.py](src/mini_asv_task/prediction.py) · [td3.py](src/mini_asv_task/td3.py) · [底层 TD3](src/rl/marine_rl/algorithms/td3.py) |
 | 改公共指标或排名 | [单次闭环与指标](src/marinerobolab/control.py) · [多轮汇总](src/marinerobolab/benchmark.py) |
-| 改图表、CSV 或报告 | [任务评测入口](src/mini_asv_task/benchmark.py) |
+| 改图表、CSV 或报告 | [单次实验与绘图](src/mini_asv_task/experiment.py) · [任务评测入口](src/mini_asv_task/benchmark.py) |
 | 给自己的船写一个任务 | [注册表](src/marinerobolab/registry.py) · [MiniASV 注册示例](src/mini_asv_task/__init__.py) · [独立任务包指南](docs/tasks.md) |
 
 <a id="demos"></a>

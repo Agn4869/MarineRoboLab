@@ -17,7 +17,10 @@ class Rudder:
 
     def update(self, feedback, dt):
         s = feedback.signals
-        return limited(self.method.update(s, dt), s["rudder"])
+        command = float(self.method.update(s, dt))
+        if not math.isfinite(command):
+            raise ValueError("Expected a finite rudder command")
+        return limited(command, s["rudder"])
 
 
 def check_numbers(*values):

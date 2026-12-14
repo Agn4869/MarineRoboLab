@@ -65,6 +65,8 @@ def configure_style():
 
 def plot_depth(traces, path=None, title="ArmsAUV   /   Depth control"):
     """Plot one or more trials with the same depth reference."""
+    if len({r.target_depth_m[0] for r in traces.values()}) != 1:
+        raise ValueError("Expected at least one run and a common target depth")
     fig, (depth, stern) = plt.subplots(2, sharex=True, figsize=(10, 6), layout="constrained")
     target = next(iter(traces.values())).target_depth_m[0]
     depth.axhspan(target - .1, target + .1, color="#daf2dd")

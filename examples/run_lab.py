@@ -20,6 +20,7 @@ DEMOS.update(
     viewer=ROOT / "viewer/compare.py",
     mini_prediction=ROOT / "examples/mini_prediction.py",
     mini_smoothing=ROOT / "examples/mini_smoothing.py",
+    course=ROOT / "examples/course.py",
     depth=ROOT / "examples/depth.py",
     pid_speed=ROOT / "examples/pid_speed.py",
 )

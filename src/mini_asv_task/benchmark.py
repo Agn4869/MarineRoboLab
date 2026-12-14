@@ -4,38 +4,11 @@ import csv
 import json
 from pathlib import Path
 
-import numpy as np
-
-from .course import Course, DT, LIMIT, RPM, SLEW, STEPS, limited, route
+from .course import Course, DT, LIMIT, RPM, SLEW, STEPS, limited
+from .experiment import CourseResult, plot
 from .config import configure
 from .methods import MPCConfig, Rudder, Shooting
 from marinerobolab import PolicyController, benchmark
-
-
-def plot(output, traces, seed):
-    from matplotlib.figure import Figure
-
-    fig = Figure(figsize=(12, 7), layout="constrained")
-    axes = fig.subplot_mosaic([["path", "path"], ["error", "command"]])
-    n = np.linspace(0, max(rows[-1]["north_m"] for rows in traces.values()), 400)
-    axes["path"].plot(n, route(n), "--", color="#1c303c", label="Reference")
-    colors = ["#117b78", "#db692d", "#4661bd", "#a33780", "#967013"]
-    for index, (name, rows) in enumerate(traces.items()):
-        color = colors[index % len(colors)]
-        t = [r["time_s"] for r in rows]
-        axes["path"].plot([r["north_m"] for r in rows], [r["east_m"] for r in rows],
-                          label=name, color=color)
-        axes["error"].plot(t, [r["error_m"] for r in rows], color=color)
-        axes["command"].plot(t, [r["rudder_rad"] for r in rows], color=color)
-    axes["path"].set(xlabel="North (m)", ylabel="East (m)")
-    axes["path"].legend(ncol=3, frameon=False)
-    axes["error"].set(xlabel="Time (s)", ylabel="East error (m)")
-    axes["command"].set(xlabel="Time (s)", ylabel="Rudder (rad)")
-    for axis in axes.values():
-        axis.grid(alpha=.18)
-        axis.spines[["top", "right"]].set_visible(False)
-    fig.suptitle(f"MiniASV   /   Course tracking     •     Seed {seed}", weight="bold")
-    fig.savefig(output / "course.png", dpi=145)
 
 
 def main(argv=None):
@@ -88,7 +61,7 @@ def main(argv=None):
                 writer.writeheader()
             writer.writerows(dict(method=name, seed=seed, **row) for row in plant.rows)
             if seed == args.seeds[0]:
-                traces[name] = plant.rows
+                traces[name] = CourseResult(name, seed, plant.rows, run.metrics())
 
         report = benchmark(Course, methods, seeds=args.seeds, dt=DT, steps=STEPS, record=record)
     report.update(controllers=settings, task="MiniASV-Course-v0", rpm=RPM, rudder_limit_rad=LIMIT,
@@ -98,7 +71,7 @@ def main(argv=None):
         report["controllers"]["LSTM-MPC"] = {"type": "LSTM-MPC", **asdict(mpc)}
         report["controllers"]["TD3"] = {"type": "TD3", **asdict(agent.config)}
     (output / "metrics.json").write_text(json.dumps(report, indent=2, allow_nan=False))
-    plot(output, traces, args.seeds[0])
+    plot(traces, output / "course.png")
     for name in report["ranking"]:
         row = report["methods"][name]
         print(f"{name:10} RMSE {row['mean']['rmse']:.4f} ± {row['rmse_std']:.4f} m"

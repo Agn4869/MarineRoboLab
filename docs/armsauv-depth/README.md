@@ -22,6 +22,14 @@ for distance in (2, 3, 4):
     print(distance, result.rmse, result.metrics["overshoot_m"])
 ```
 
+两组结果叠图时请使用相同目标深度和相同噪声种子。
+
+```python
+from armsauv_task import run, plot
+
+plot({"PID": run(), "ADRC": run("ADRC")}, "depth-compare.png")
+```
+
 ## 安装并批量评测
 
 从仓库根目录在同一个虚拟环境里安装三个本地项目。安装后可切换到任意工作目录。两个任务通过 Python entry points 注册，无需配置 PYTHONPATH、ROS 2 或 PyTorch。

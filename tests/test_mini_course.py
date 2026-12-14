@@ -47,3 +47,50 @@ def test_low_pass_uses_actual_rudder():
     first = Course(1).reset()
     assert policy(Agent(), .25).update(first, DT) == pytest.approx(.0175)
     assert policy(Agent(), 1).update(first, DT) == pytest.approx(SLEW)
+
+
+def test_python_run_matches_paired_benchmark(tmp_path):
+    from mini_asv_task import plot, run
+    from mini_asv_task.config import configure
+
+    results = {}
+    methods, _ = configure(overrides=["PID.kp=25", "ADRC.observer_bandwidth=2",
+                                      "MPC.horizon=2", "MPC.candidates=3"])
+    for name, params in [("PID", {"kp": 25}), ("ADRC", {"observer_bandwidth": 2}),
+                         ("MPC", {"horizon": 2, "candidates": 3})]:
+        result = run(name, **params)
+        plant = Course(42)
+        expected = run_controller(plant, methods[name](), dt=DT, max_steps=900)
+        assert result.rows == plant.rows
+        assert result.metrics == expected.metrics()
+        assert result.rmse == expected.metrics()["rmse"]
+        results[name] = result
+    plot(results, tmp_path / "compare.png")
+    assert (tmp_path / "compare.png").is_file()
+    with pytest.raises(ValueError, match="seed"):
+        plot({"PID": results["PID"], "other": run(seed=43)})
+
+
+def test_custom_controller_class_and_gains(tmp_path):
+    from mini_asv_task import run
+
+    class Constant:
+        def __init__(self, command):
+            self.command = command
+
+        def reset(self):
+            self.steps = 0
+
+        def update(self, signals, dt):
+            self.steps += 1
+            return self.command if self.steps == 1 else 0.
+
+    r = run(Constant, command=1.)
+    assert r.rows[0]["rudder_rad"] == SLEW
+    assert r.rows[1]["rudder_rad"] == 0
+    r.plot(tmp_path / "single.png")
+    assert (tmp_path / "single.png").is_file()
+    with pytest.raises(ValueError, match="finite"):
+        run(Constant, command=float("inf"))
+    with pytest.raises(ValueError, match="kp_typo"):
+        run(kp_typo=1)
