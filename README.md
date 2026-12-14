@@ -1,6 +1,11 @@
-# Marine Robotics Framework
+# MarineRoboLab
 
-这里是海洋机器人算法的开发与验证入口。只想比较两种算法时，克隆本仓库即可。需要换船舶模型或查看三维场景时，再根据下表选择项目。
+**面向无人水面艇（USV）和自主水下机器人（AUV）的仿真、控制与强化学习框架。**
+
+*An open-source framework for marine robotics simulation, control, and reinforcement learning.*
+
+- **无人艇航迹跟踪** · 用 [S175 示例](src/simulation/examples/s175_path_following.py) 对比 LOS 和 ALOS，在 [二维回放](viewer/compare.py) 中查看航迹和横向误差。
+- **水下机器人定深** · 从 [强化学习任务](src/rl/README.md) 了解观测、动作和奖励如何定义，比较直接控制与深度参考规划。
 
 ## 三个项目如何配合
 
@@ -15,7 +20,7 @@
 
 ```mermaid
 flowchart TD
-  subgraph F["marine-robotics-framework · 算法与验证"]
+  subgraph F["MarineRoboLab · 算法与验证"]
     P["航点与制导 LOS / ALOS"] --> C["航向 PID"]
     C -->|控制量| S["内置 S175 数值模型"]
     S -->|状态反馈| P
@@ -95,11 +100,10 @@ The marine operator UI provides an offline multi-vessel demo. See the package RE
 ## Repository layout
 
 ```text
-marine-robotics-framework/
+.
 ├── src/
 ├── docs/
-├── scripts/       # optional project utilities
-├── docker/        # optional reproducible environments
+├── viewer/        # offline trajectory comparison
 ├── README.md
 └── .gitignore
 ```
