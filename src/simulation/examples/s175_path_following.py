@@ -15,7 +15,6 @@ import numpy as np
 
 from simulation.control.pid import PIDController
 from simulation.core.angles import shortest_angle_difference_rad
-from simulation.visualization.angles import unwrap_angle_sequence
 from simulation.core.mission import MissionLifecycle
 from simulation.core.simulator_3dof import (
     PlanarSimulator3DOF,
@@ -44,7 +43,7 @@ from simulation.sensors.compass import (
     CompassNoiseConfig,
     CompassSensor,
 )
-
+from simulation.visualization.angles import unwrap_angle_sequence
 
 
 # 在当前 30 m 航点、0.2 m/s 水流和罗盘扰动下，能够稳定完成路径。

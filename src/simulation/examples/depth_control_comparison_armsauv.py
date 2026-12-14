@@ -8,9 +8,9 @@ from simulation.visualization.depth_comparison import (
     run_comparison, sensor_model, write_metrics,
 )
 
-__all__ = ["COLORS", "configure_style", "controllers", "main", "plot_trajectories",
-           "run_comparison", "sensor_model", "write_metrics"]
+__all__ = ['COLORS', 'configure_style', 'controllers', 'main', 'plot_trajectories',
+           'run_comparison', 'sensor_model', 'write_metrics']
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

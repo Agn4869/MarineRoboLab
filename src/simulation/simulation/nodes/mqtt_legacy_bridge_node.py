@@ -14,7 +14,7 @@ from sensor_msgs.msg import Imu, NavSatFix, NavSatStatus
 from simulation.communication.mqtt_legacy_protocol import Control0361
 from simulation.communication.mqtt_legacy_protocol import parse_0361
 from simulation.communication.mqtt_legacy_protocol import parse_0411
-from simulation.core.geodesy import GeodeticOrigin, geodetic_to_ned
+from simulation.core.geodesy import geodetic_to_ned, GeodeticOrigin
 from std_msgs.msg import String
 
 

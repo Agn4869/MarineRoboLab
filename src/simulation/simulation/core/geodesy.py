@@ -3,8 +3,8 @@
 
 """Local WGS84 geodetic and NED coordinate conversions."""
 
-import math
 from dataclasses import dataclass
+import math
 
 import numpy as np
 

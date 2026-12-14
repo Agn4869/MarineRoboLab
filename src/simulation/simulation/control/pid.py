@@ -8,7 +8,6 @@ import math
 
 class PIDController:
     """Calculate one scalar PID output for a fixed or variable time step."""
-    ### 把航向误差转换成舵角命令
 
     def __init__(
         self,

@@ -63,26 +63,26 @@ def configure_style():
     )
 
 
-def plot_depth(traces, path=None, title="ArmsAUV   /   Depth control"):
+def plot_depth(traces, path=None, title='ArmsAUV   /   Depth control'):
     """Plot one or more trials with the same depth reference."""
     if len({r.target_depth_m[0] for r in traces.values()}) != 1:
-        raise ValueError("Expected at least one run and a common target depth")
-    fig, (depth, stern) = plt.subplots(2, sharex=True, figsize=(10, 6), layout="constrained")
+        raise ValueError('Expected at least one run and a common target depth')
+    fig, (depth, stern) = plt.subplots(2, sharex=True, figsize=(10, 6), layout='constrained')
     target = next(iter(traces.values())).target_depth_m[0]
-    depth.axhspan(target - .1, target + .1, color="#daf2dd")
-    depth.axhline(target, color="#315666", linestyle="--", linewidth=1)
+    depth.axhspan(target - .1, target + .1, color='#daf2dd')
+    depth.axhline(target, color='#315666', linestyle='--', linewidth=1)
     for index, (label, trace) in enumerate(traces.items()):
-        color = ("#bd5c30", "#007979")[index] if len(traces) == 2 else None
+        color = ('#bd5c30', '#007979')[index] if len(traces) == 2 else None
         depth.plot(trace.time_s, trace.depth_m, color=color, linewidth=2, label=label)
         stern.plot(trace.time_s, trace.stern_angle_rad, color=color, linewidth=1)
     depth.invert_yaxis()
-    depth.legend(frameon=False, fontsize=9, loc="upper right")
-    depth.set_ylabel("Depth (m)")
-    stern.set(xlabel="Time (s)", ylabel="Stern angle (rad)")
+    depth.legend(frameon=False, fontsize=9, loc='upper right')
+    depth.set_ylabel('Depth (m)')
+    stern.set(xlabel='Time (s)', ylabel='Stern angle (rad)')
     for axis in (depth, stern):
         axis.grid(alpha=.15)
-        axis.spines[["top", "right"]].set_visible(False)
-    fig.suptitle(title, weight="bold")
+        axis.spines[['top', 'right']].set_visible(False)
+    fig.suptitle(title, weight='bold')
     if path is None:
         plt.show()
     else:
@@ -203,7 +203,7 @@ def main():
     parser.add_argument('--pid-kd', type=float, default=0.08)
     parser.add_argument('--adrc-lookahead', type=float, default=3.)
     args = parser.parse_args()
-    pid = dict(kp=args.pid_kp, ki=args.pid_ki, kd=args.pid_kd)
+    pid = {'kp': args.pid_kp, 'ki': args.pid_ki, 'kd': args.pid_kd}
     adrc = ADRCConfigArmsAUV(depth_lookahead_m=args.adrc_lookahead)
 
     trajectories = run_comparison(
@@ -215,8 +215,10 @@ def main():
         trajectories,
         args.output_dir / 'depth_controller_metrics_armsauv.csv',
     )
-    settings = dict(pid=pid, adrc=asdict(adrc), seed=args.seed, dt=args.dt,
-                    target_depth_m=args.target_depth_m, duration_s=args.duration_s)
+    settings = {
+        'pid': pid, 'adrc': asdict(adrc), 'seed': args.seed, 'dt': args.dt,
+        'target_depth_m': args.target_depth_m, 'duration_s': args.duration_s,
+    }
     (args.output_dir / 'controllers.json').write_text(
         json.dumps(settings, indent=2, allow_nan=False), encoding='utf-8')
     plot_trajectories(

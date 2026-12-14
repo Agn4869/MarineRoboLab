@@ -156,6 +156,27 @@ python -m pytest -q tests
 
 第一条测试命令检查参数是否生效、不同控制器是否共享状态、保存的配置能否重放，以及命令行能否生成报告。第二条运行根目录测试。未安装 PyTorch 时，相关可选测试会跳过。直接在根目录运行 `pytest` 还会收集各 ROS 2 包的测试，需要配好 ROS 2、ament 和生成的消息接口。
 
+<details>
+<summary>在 ROS 2 Jazzy 中复查消息接口、航点测试和各包代码风格</summary>
+
+在干净的源码副本中使用下列 Bash 命令。可使用 `ros:jazzy-ros-base` 容器。请在各包内运行 ament 风格检查，避免扫描整个仓库或 pip 构建留下的 `build/lib` 副本。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src/interfaces
+source install/setup.bash
+PYTHONPATH="$PWD/src/simulation:$PWD/src/perception:$PYTHONPATH" python3 -m pytest -q \
+  src/perception/test/test_ros_messages.py \
+  src/simulation/test/test_{legacy_waypoint_bridge,s175_waypoint_demo,mqtt_legacy_telemetry_reporter}.py
+for package in simulation learning rl; do
+  (cd "src/$package" && python3 -m pytest -q test/test_{copyright,flake8,pep257}.py) || break
+done
+```
+
+三个包原有的版权测试均显式跳过。感知模块的离线标定测试还依赖 SciPy，可用 `python -m pip install scipy` 安装。
+
+</details>
+
 <a id="ecosystem"></a>
 ## 6. 什么时候需要 ROS 2 或其他仓库
 

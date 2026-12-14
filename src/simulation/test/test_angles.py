@@ -21,7 +21,7 @@ def test_wrap_to_pi_removes_complete_revolutions():
 
 
 @pytest.mark.parametrize(
-    "target_deg, current_deg, expected_deg",
+    'target_deg, current_deg, expected_deg',
     [
         (-179.0, 179.0, 2.0),
         (179.0, -179.0, -2.0),

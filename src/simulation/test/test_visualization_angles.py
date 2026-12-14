@@ -23,11 +23,11 @@ def test_unwrap_angle_sequence_keeps_plot_history_continuous():
 
 def test_unwrap_angle_sequence_rejects_non_vector_input():
     """Plot histories must be represented by one-dimensional arrays."""
-    with pytest.raises(ValueError, match="one-dimensional"):
+    with pytest.raises(ValueError, match='one-dimensional'):
         unwrap_angle_sequence([[0.0, 1.0]])
 
 
 def test_unwrap_angle_sequence_rejects_non_finite_values():
-    """NaN and infinity should not enter presentation histories."""
-    with pytest.raises(ValueError, match="finite"):
+    """Reject NaN and infinity in presentation histories."""
+    with pytest.raises(ValueError, match='finite'):
         unwrap_angle_sequence([0.0, np.nan])

@@ -1,7 +1,8 @@
 # Copyright 2026 WangHR
 # Licensed under the MIT License.
 
-"""Convert between marine NED/FRD and ROS ENU/FLU conventions.
+"""
+Convert between marine NED/FRD and ROS ENU/FLU conventions.
 
 在航海 NED/FRD 约定与 ROS ENU/FLU 约定之间进行转换。
 """
@@ -57,7 +58,8 @@ FRD_TO_FLU_VELOCITY_JACOBIAN = np.diag([1.0, -1.0, -1.0])
 
 
 def pose_ned_to_enu(pose_ned):
-    """Convert a marine NED pose into a ROS ENU pose.
+    """
+    Convert a marine NED pose into a ROS ENU pose.
 
     将航海 NED 位姿转换为 ROS ENU 位姿。
 
@@ -65,9 +67,11 @@ def pose_ned_to_enu(pose_ned):
         pose_ned: ``[north, east, heading]`` in metres and radians.
             以米和弧度表示的 ``[北向位置, 东向位置, 航向角]``。
 
-    Returns:
+    Returns
+    -------
         ``[east, north, yaw]`` in metres and radians.
         以米和弧度表示的 ``[东向位置, 北向位置, 偏航角]``。
+
     """
     north, east, heading = validated_vector(
         pose_ned,
@@ -87,7 +91,8 @@ def pose_ned_to_enu(pose_ned):
 
 
 def pose_enu_to_ned(pose_enu):
-    """Convert a ROS ENU pose into a marine NED pose.
+    """
+    Convert a ROS ENU pose into a marine NED pose.
 
     将 ROS ENU 位姿转换为航海 NED 位姿。
 
@@ -95,9 +100,11 @@ def pose_enu_to_ned(pose_enu):
         pose_enu: ``[east, north, yaw]`` in metres and radians.
             以米和弧度表示的 ``[东向位置, 北向位置, 偏航角]``。
 
-    Returns:
+    Returns
+    -------
         ``[north, east, heading]`` in metres and radians.
         以米和弧度表示的 ``[北向位置, 东向位置, 航向角]``。
+
     """
     east, north, yaw = validated_vector(
         pose_enu,
@@ -113,7 +120,8 @@ def pose_enu_to_ned(pose_enu):
 
 
 def velocity_frd_to_flu(velocity_frd):
-    """Convert marine FRD velocity into ROS FLU velocity.
+    """
+    Convert marine FRD velocity into ROS FLU velocity.
 
     将航海 FRD 速度转换为 ROS FLU 速度。
 
@@ -121,9 +129,11 @@ def velocity_frd_to_flu(velocity_frd):
         velocity_frd: ``[surge, sway-right, clockwise-yaw-rate]``.
             ``[纵荡速度, 向右横荡速度, 顺时针艏摇角速度]``。
 
-    Returns:
+    Returns
+    -------
         ROS FLU velocity ``[surge, sway-left, ccw-yaw-rate]``.
         ROS FLU 速度 ``[纵荡速度, 向左横荡速度, 逆时针艏摇角速度]``。
+
     """
     velocity = validated_vector(
         velocity_frd,
@@ -137,7 +147,8 @@ def velocity_frd_to_flu(velocity_frd):
 
 
 def velocity_flu_to_frd(velocity_flu):
-    """Convert ROS FLU velocity into marine FRD velocity.
+    """
+    Convert ROS FLU velocity into marine FRD velocity.
 
     将 ROS FLU 速度转换为航海 FRD 速度。
 
@@ -145,9 +156,11 @@ def velocity_flu_to_frd(velocity_flu):
         velocity_flu: ``[surge, sway-left, ccw-yaw-rate]``.
             ``[纵荡速度, 向左横荡速度, 逆时针艏摇角速度]``。
 
-    Returns:
+    Returns
+    -------
         Marine FRD velocity ``[surge, sway-right, clockwise-yaw-rate]``.
         航海 FRD 速度 ``[纵荡速度, 向右横荡速度, 顺时针艏摇角速度]``。
+
     """
     velocity = validated_vector(
         velocity_flu,

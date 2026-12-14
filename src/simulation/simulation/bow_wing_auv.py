@@ -1,7 +1,8 @@
 # Copyright 2026 WangHR
 # Licensed under the MIT License.
 
-"""Bow-wing AUV maneuvering model migrated from the Faheem MATLAB scripts.
+"""
+Bow-wing AUV maneuvering model migrated from the Faheem MATLAB scripts.
 
 The original scripts model a bow-wing AUV with fixed surge speed, locked roll,
 and coupled sway/heave/pitch/yaw accelerations. This module preserves that

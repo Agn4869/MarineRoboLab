@@ -9,8 +9,8 @@ import numpy as np
 
 from simulation.control.command_levels import SpeedHeadingReference
 from simulation.control.pid import PIDController
-from simulation.core.angles import shortest_angle_difference_rad
 from simulation.control.speed import ProportionalSpeedController
+from simulation.core.angles import shortest_angle_difference_rad
 from simulation.dynamics.mini_asv_3dof import MiniASVCommand
 
 
