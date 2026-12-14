@@ -15,3 +15,10 @@ marinerobolab = "marinerobolab.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["marinerobolab*"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = [
+    "src", "examples", "viewer", "src/simulation", "src/formation", "src/learning",
+    "src/rl", "src/perception", "src/operator_ui", "src/hardware",
+]

@@ -16,10 +16,13 @@
 
 运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` 查看案例的观测、动作、奖励和终止条件。可通过[配置示例](docs/tasks.md)在单环境实验中替换各项。
 
-## 三个项目如何配合
+[v0.2 源码审计与回归方法](docs/audit-v0.2.md) · [MiniASV 线性预测与 LSTM 闭环对照](docs/mini-prediction.md)
+
+## 四个项目如何配合
 
 | 我要做什么 | 从哪里开始 | 由谁负责 |
 | --- | --- | --- |
+| 找船体几何、惯量和碰撞模型 | [Robotics-Digital-Assets](https://github.com/Agn4869/Robotics-Digital-Assets) | 资产库维护版本、坐标原点和授权来源 |
 | 接入新船型、核对 FMU 变量、独立试跑模型 | [usv-fmu-simulator](https://github.com/Agn4869/usv-fmu-simulator) | 模型库维护 FMU 运行器与通信接口 |
 | 换制导律、比较控制器、复现实验 | [闭环示例](src/simulation/examples/s175_path_following.py) · [二维回放](viewer/compare.py) | 本库维护算法、验证所需的参考模型、测试与指标 |
 | 调试 ROS 2 多船状态和航点 | [operator_ui](src/operator_ui/README.md) | 本库保留独立的 ROS 2 上位机 |
@@ -39,8 +42,10 @@ flowchart TD
   end
   M["usv-fmu-simulator · 船舶模型"] -. 替换内置模型时需适配 .-> F
   F -. 状态转发待联调 .-> G["AgnSim · 三维仿真与展示"]
+  A["Robotics-Digital-Assets · 物理资产"] -. 参数与版本 .-> M
+  A -. 网格与坐标 .-> G
   classDef marine fill:#d9f5e5,stroke:#a4cfb6,color:#006b38
-  class P,C,S,V,R,U,M,G marine
+  class P,C,S,V,R,U,M,G,A marine
 ```
 
 实线表示已有的库内数据流。虚线表示计划接入的外部项目。离线验证和 ROS 2 监控可分别运行。
