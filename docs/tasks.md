@@ -62,3 +62,36 @@ DEPTH = Task(make_env=MyDepthEnv, train=train, play=play)
 - 在单个 Python 进程中试验时可改用 `lab.register_task("Local-v0", DEPTH)`。这个注册不会传递到新进程。
 
 开发验证可在两个仓库的父目录执行 `python -m pytest -q MarineRoboLab/tests auv-rl-control-lab/tests`。需要另装 pytest。
+
+## v0.2 · 配置单环境任务
+
+设计参考 [mjlab 的环境配置](https://github.com/mujocolab/mjlab/blob/main/src/mjlab/envs/manager_based_rl_env.py) 和 [任务注册](https://github.com/mujocolab/mjlab/blob/main/src/mjlab/tasks/registry.py)。这里用标准库实现单环境适配，任务包提供自己的仿真后端。无需安装 MuJoCo 或 mjlab。
+
+先运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` 查看分组。插件可以通过 `Task(make_env=..., env_cfg=...)` 提供返回 EnvCfg 的工厂。未提供配置的旧插件保留原来的接口。
+
+下面的实验在默认奖励之外增加一个动作代价，并将回合限制为 20 步。
+
+```python
+import marinerobolab as lab
+
+name = "MarineRoboLab-AUV-Depth-v0"
+cfg = lab.load_env_cfg(name)
+cfg.rewards["effort"] = lab.RewardTerm(lambda t: t.action ** 2, weight=-0.05)
+cfg.terminations["budget"] = lab.TerminationTerm(
+    lambda t: t.info["steps"] >= 20, timeout=True
+)
+env = lab.make(name, cfg=cfg, device="cpu")
+episode = lab.rollout(env, lambda obs: 0.25, max_steps=100)
+print(episode.steps, episode.truncated, episode.info["episode_rewards"])
+```
+
+| 配置项 | 调用及结果 |
+| --- | --- |
+| actions | 按插入顺序处理动作，再交给后端 |
+| observations | reset 和 step 后执行。policy 组送给策略，全部组保存在 info["observations"] |
+| rewards | 每个函数接收原始 Transition，乘上权重后求和。按步查看 reward_terms，环境结束时查看 episode_rewards |
+| terminations | 各项命中情况见 termination_terms。保留原后端的结束信号。终止和超时同时发生时优先终止 |
+
+Transition 包含原始观测、info、处理后的动作、原始奖励以及结束标志。reset 时没有动作。使用无状态函数，避免通过闭包共享可变状态。每个环境保留独立的配置副本和回合计数。若 rollout 的 max_steps 提前截断，环境没有收到结束信号，需用配置中的超时项取得完整分项统计。
+
+这些 Python 覆盖只影响 lab.make 创建的单环境。训练使用案例的原生 Torch 批量计算，调整训练参数请使用插件预设或训练命令参数。AUV 两条路径共享 16 个奖励分项的名称及计算公式。核心不导入 Torch。

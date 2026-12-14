@@ -1,7 +1,10 @@
 """Installed plugins are discovered by name and loaded only on selection."""
+from copy import deepcopy
 from dataclasses import dataclass
 from importlib.metadata import entry_points
 from typing import Any, Callable, Protocol
+
+from .managers import EnvCfg, ManagedEnv
 
 
 class Environment(Protocol):
@@ -14,13 +17,14 @@ class Task:
     make_env: Callable[..., Environment]
     train: Callable[[list[str]], None] | None = None
     play: Callable[[list[str]], None] | None = None
+    env_cfg: Callable[[], EnvCfg] | None = None
 
     def __post_init__(self):
         if not callable(self.make_env):
             raise TypeError("make_env must be callable")
-        for fn in (self.train, self.play):
+        for fn in (self.train, self.play, self.env_cfg):
             if fn is not None and not callable(fn):
-                raise TypeError("train and play must be callable when provided")
+                raise TypeError("train, play and env_cfg must be callable when provided")
 
 
 _local: dict[str, Task] = {}
@@ -59,5 +63,18 @@ def task(name: str) -> Task:
     return spec
 
 
-def make(name: str, **kwargs) -> Environment:
-    return task(name).make_env(**kwargs)
+def load_env_cfg(name: str) -> EnvCfg:
+    """Obtain an independent configuration for customization before make()."""
+    factory = task(name).env_cfg
+    cfg = deepcopy(factory()) if factory else EnvCfg()
+    cfg.validate()
+    return cfg
+
+
+def make(name: str, *, cfg: EnvCfg | None = None, **kwargs) -> Environment:
+    spec = task(name)
+    if cfg is None and spec.env_cfg is None:
+        return spec.make_env(**kwargs)
+    if cfg is None:
+        cfg = spec.env_cfg()
+    return ManagedEnv(spec.make_env(**kwargs), cfg)
