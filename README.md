@@ -8,6 +8,12 @@
 - **无人艇航迹跟踪** · 用 [S175 示例](src/simulation/examples/s175_path_following.py) 对比 LOS 和 ALOS，在 [二维回放](viewer/compare.py) 中查看航迹和横向误差。
 - **水下机器人定深** · 从 [强化学习任务](src/rl/README.md) 了解观测、动作和奖励如何定义，比较直接控制与深度参考规划。
 
+## v0.3 开发版 · 控制器评测
+
+[查看 MiniASV 航线、误差和舵角曲线](docs/mini-course/README.md) · [运行示例](examples/mini_benchmark.py)
+
+安装 NumPy 和 Matplotlib 后，运行 `python examples/mini_benchmark.py` 比较 PID、ADRC 和 MPC。安装 PyTorch 后加 `--learn` 可加入 LSTM-MPC 与 TD3。
+
 ## 用独立任务包开发
 
 [安装与任务开发指南](docs/tasks.md) · [第一个外部案例 auv-rl-control-lab](https://github.com/Agn4869/auv-rl-control-lab)
