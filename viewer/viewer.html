@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S175 · 航迹对比</title>
+<style>
+body{margin:4vh auto;padding:0 4%;max-width:1020px;background:#f2f6f5;color:#103737;font:16px/1.6 system-ui}
+header,footer,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:24px}small{color:#476565}
+article{background:white;border:1px solid #dbe5e3;border-radius:16px;padding:18px}
+section>div{flex:1 1 310px;min-width:0}canvas{width:100%;display:block}
+button{background:#114e49;color:white;border:0;padding:9px 18px;border-radius:8px;cursor:pointer}
+input[type=range]{flex:1;min-width:80px;accent-color:#0b7769}
+label{font-weight:600}footer{border-top:1px solid #deebe7;padding-top:16px}
+output{font-variant-numeric:tabular-nums}
+</style>
+<header><h1>S175　航迹对比</h1><small id="config"></small></header>
+<article>
+<section id="legend"></section>
+<section>
+<div>航迹 · 东 / 北 (m)　<small>虚线为计划航线</small><canvas width="900" height="900"></canvas></div>
+<div>横向误差 (m) · 时间 (s)<canvas width="900" height="600"></canvas></div>
+</section>
+<footer><button>回放 ×10</button><input type="range" aria-label="仿真时间" min="0" step="1"><output></output></footer>
+</article>
+<p><small>拖动时间轴查看同一时刻的两条航迹。RMSE 按各自全程计算。先结束的航迹停在最后一个采样点。</small></p>
+<script>
+const data=/*DATA*/;
+const $=s=>document.querySelector(s), slider=$('input'), button=$('button');
+const colors=['#056f62','#bd4d19'], runs=data.runs;
+$('#config').textContent='PID　/　水流 '+data.current+' m/s · 45°　/　无罗盘噪声';
+slider.max=Math.max(...runs.map(r=>r.rows.length-1));
+slider.value=slider.max;
+runs.forEach((r,i)=>{
+  const label=document.createElement('label');
+  label.style.color=colors[i];
+  label.innerHTML='<input type="checkbox" checked> '+r.mode+' · RMSE '+r.rms.toFixed(3)+' m · '+(r.finished?'完成':'未完成')+' '+r.rows.at(-1)[0].toFixed(2)+' s';
+  $('#legend').append(label);
+});
+const limit=Math.max(40,...runs.flatMap(r=>r.rows.map(p=>Math.ceil(Math.max(Math.abs(p[1]),Math.abs(p[2]))/4)*4)));
+const error=Math.max(2,...runs.flatMap(r=>r.rows.map(p=>Math.ceil(Math.abs(p[3])/2)*2)));
+function draw(){
+  const index=Number(slider.value);
+  $('output').textContent=(index*.05).toFixed(2)+' s';
+  document.querySelectorAll('canvas').forEach((canvas,k)=>{
+    const ctx=canvas.getContext('2d'), h=canvas.height-120;
+    const left=k?0:-limit, right=k?Math.ceil(slider.max*.05/4)*4:limit, top=k?error:limit;
+    const x=v=>80+780*(v-left)/(right-left), y=v=>40+h*(top-v)/(2*top);
+    ctx.clearRect(0,0,900,canvas.height);
+    ctx.font='25px system-ui';ctx.fillStyle='#496665';ctx.lineWidth=2;
+    for(let j=0;j<=4;j++){
+      const a=left+(right-left)*j/4,b=top-j*top/2;
+      ctx.beginPath();ctx.moveTo(x(a),40);ctx.lineTo(x(a),40+h);
+      ctx.moveTo(80,y(b));ctx.lineTo(860,y(b));ctx.strokeStyle='#e1ebe9';ctx.stroke();
+      ctx.textAlign='center';ctx.fillText(a,x(a),h+85);
+      ctx.textAlign='right';ctx.fillText(b,68,y(b)+8);
+    }
+    function line(rows,a,b,color,end){
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=4;
+      for(let j=0;j<=end;j++)ctx.lineTo(x(rows[j][a]),y(rows[j][b]));
+      ctx.stroke();
+      if(color!=='#647879'){
+        ctx.beginPath();ctx.fillStyle=color;
+        ctx.arc(x(rows[end][a]),y(rows[end][b]),9,0,2*Math.PI);ctx.fill();
+      }
+    }
+    if(!k){ctx.setLineDash([12,10]);line(data.path,0,1,'#647879',data.path.length-1);ctx.setLineDash([])}
+    document.querySelectorAll('label input').forEach((input,i)=>{
+      const rows=runs[i].rows;
+      if(input.checked)line(rows,k?0:1,k?3:2,colors[i],Math.min(index,rows.length-1));
+    });
+  });
+}
+let timer;
+function pause(){clearInterval(timer);timer=null;button.textContent='回放 ×10'}
+button.onclick=()=>{
+  if(timer)return pause();
+  if(slider.value===slider.max)slider.value=0;
+  button.textContent='暂停';
+  timer=setInterval(()=>{
+    slider.value=Number(slider.value)+8;draw();
+    if(slider.value===slider.max)pause();
+  },40);
+};
+slider.oninput=()=>{pause();draw()};
+$('#legend').onchange=draw;draw();
+</script></html>
