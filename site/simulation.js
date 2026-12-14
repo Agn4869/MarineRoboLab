@@ -1,8 +1,8 @@
 'use strict';
 const el = id => document.getElementById(id);
 const lab = 'https://github.com/Agn4869/MarineRoboLab';
-const fmu = 'https://github.com/Agn4869/usv-fmu-simulator';
-const assets = 'https://github.com/Agn4869/Robotics-Digital-Assets';
+const fmu = 'https://github.com/Agn4869/MarineRoboSim';
+const assets = 'https://github.com/Agn4869/MarineRoboAssets';
 const lessons = {
   model: `<div><small>MarineRoboLab × MarineRoboSim</small>
     <h3>谁来计算下一刻的船位？</h3>
@@ -10,7 +10,7 @@ const lessons = {
     <a href="${lab}/blob/main/viewer/compare.py">查看仿真代码 ↗</a>
     <a href="${fmu}">MarineRoboSim 源码 ↗</a></div>
     <div><b>先复现 S175，再检查自己的 FMU</b>
-    <p>在 MarineRoboLab 根目录安装 NumPy 后运行 <code>python viewer/compare.py --no-browser</code>。如果已有授权的 FMU，可在模型仓库根目录检查 FMI 2.0 联合仿真接口与 18 个变量。公开仓库不附带模型文件，检查通过后仍需适配控制量和单位。</p>
+    <p>在 MarineRoboLab 根目录安装 NumPy 后运行 <code>python viewer/compare.py --no-browser</code>。如果已有授权的 FMU，可在模型仓库根目录检查 FMI 2.0 联合仿真接口与 18 个变量。仓库提供 PVS 和 Simulink 教学模型，不附带 FMU，检查通过后仍需适配控制量和单位。</p>
     <pre>python -m pip install -r python/requirements.txt
 python python/check_model.py path/to/ship.fmu</pre></div>`,
   mqtt: `<div><small>MarineRoboSim / Python</small>
@@ -19,15 +19,15 @@ python python/check_model.py path/to/ship.fmu</pre></div>`,
     <a href="${fmu}/blob/main/python/README.md">启动说明 ↗</a>
     <a href="${fmu}/blob/main/python/usv_simulator/mqtt_bridge.py">报文编码器 ↗</a></div>
     <div><b>如何在本地看一帧？</b>
-    <p>上方选择「MQTT 报文」可直接复制样例。要接收自己的数据，先配置模型路径和本地 MQTT 服务器，在模型仓库启动运行器。另开终端用 Mosquitto 客户端订阅本机默认主题。</p>
+    <p>在回放中选择「MQTT 报文」可直接复制样例。要接收自己的数据，先配置模型路径和本地 MQTT 服务器，在模型仓库启动运行器。另开终端用 Mosquitto 客户端订阅本机默认主题。</p>
     <pre>cd python
 python main.py --config config/usv.yaml</pre>
     <pre>mosquitto_sub -h 127.0.0.1 -t 4321 -v -C 1</pre>
-    <p>本页把 S175 状态送入同一编码器，发布调用在本地截获。原点取北纬 30°、东经 120°，消息时间为教学模拟值；实际桥使用系统时间。</p></div>`,
+    <p>Sim 回放把 S175 状态送入同一编码器，发布调用在本地截获。原点取北纬 30°、东经 120°，消息时间为教学模拟值；实际桥使用系统时间。</p></div>`,
   display: `<div><small>MarineRoboLab × MarineRoboStudio</small>
     <h3>同一艘船，两种显示方式</h3>
-    <p>二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineRoboStudio 用于观察船体姿态与场景，源码访问受限。</p>
-    <p>上方斜视图是浏览器绘制的示意图。MQTT 到 ROS 2 的字段转换、三维站实时同步仍需联调，不能直接把 4321 当作 Odometry。</p>
+    <p><a href="https://fmu.agncode.top/">打开 AgnSim 近海试验区 ↗</a>网页端可切换机型和视角。二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineRoboStudio 用于观察船体姿态与场景，源码访问受限。</p>
+    <p>Sim 页的斜视图是浏览器绘制的示意图。MQTT 到 ROS 2 的字段转换、三维站实时同步仍需联调，不能直接把 4321 当作 Odometry。</p>
     <a href="${lab}/tree/main/src/operator_ui">二维上位机 ↗</a>
     <a href="${lab}/blob/main/docs/integration.md#signals">坐标约定 ↗</a></div>
     <div><b>在本地查看三船演示</b>
@@ -41,7 +41,7 @@ source install/setup.bash
 ros2 run marine_operator_ui operator_ui_demo</pre></div>`,
   assets: `<div><small>MarineRoboAssets</small>
     <h3>船体外形与运动方程分开管理</h3>
-    <p>从 UVDMS 双臂水下机器人入手，查看 CAD、URDF、网格和 MuJoCo 示例。它是独立的机械资产案例，和本页的 S175 船型不同。使用前请核对来源和许可。</p>
+    <p>从 UVDMS 双臂水下机器人入手，查看 CAD、URDF、网格和 MuJoCo 示例。它是独立的机械资产案例，和Sim 回放的 S175 船型不同。使用前请核对来源和许可。</p>
     <a href="${assets}/blob/main/README.zh-CN.md">资产与示例 ↗</a>
     <a href="${assets}/blob/main/NOTICE.md">许可和署名 ↗</a></div>
     <div><b>接入新船型前，先检查三件事</b>
@@ -174,7 +174,11 @@ function lesson(){
   const active=Object.hasOwn(lessons,key)?key:'model';
   el('lesson').innerHTML=lessons[active];
   for(const a of document.querySelectorAll('.routes a'))a.setAttribute('aria-current',a.hash==='#'+active);
-  if(key===active) el('projects').scrollIntoView();
+  const gallery = active==='display' || active==='assets';
+  el('demo').hidden=gallery;
+  if(gallery) stop();
+  if(key===active && !gallery) el('projects').scrollIntoView();
+  if(gallery) window.scrollTo(0,0);
 }
 load(/^\d+$/.test(params.get('frame'))?params.get('frame'):188);
 new ResizeObserver(draw).observe(canvas);

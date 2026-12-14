@@ -13,11 +13,11 @@ header .wrap{min-height:76px}
 nav{margin-left:auto;gap:36px;margin-right:28px}
 nav button,#speed,form button{border:0;background:none;padding:0}
 .github{padding:6px 15px}
-.hero{background:linear-gradient(90deg,#062958 0%,#053974ee 26%,#005aab70 51%,transparent 72%),url(chart.webp) center/cover;border-radius:24px;padding:44px 50px;margin-top:28px;color:white;overflow:hidden}
+
 .eyebrow,small{font:bold 12px/1.5 Arial,sans-serif;letter-spacing:1.7px;color:#9eeaff}
 i{display:inline-block;width:8px;height:8px;border-radius:10px;background:#55f4dc;margin-right:8px;box-shadow:0 0 0 4px #65ffec28}
 h1{font-size:clamp(32px,3.4vw,48px);line-height:1.2;margin:14px 0 12px;letter-spacing:-1px}
-.hero p{font-size:16px;color:#e0efff;margin:0 0 26px}
+
 .white{color:#094387;background:white;border-color:white}
 .buttons a{background:#ffffff14;color:white;border-color:#ffffff66}
 .buttons a:hover{background:#ffffff36}
@@ -70,13 +70,13 @@ form button{float:right;font-size:24px}
 pre{padding:14px;background:#102947;color:#e0f4ff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){
 .grid{grid-template-columns:1fr}#cards{grid-template-columns:repeat(2,1fr)}
-.hero{padding:32px;background-position:65% center}nav{gap:12px;margin-right:0}nav a{display:none}
+nav{gap:12px;margin-right:0}nav a{display:none}
 }
 @media(max-width:600px){
 header .wrap{min-height:64px;gap:6px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}
 nav button,.github{font-size:12px}.github{padding:5px 8px}
-.hero{margin-top:15px;padding:25px 18px 27px;background-image:linear-gradient(90deg,#052e67e8,#06559f88 56%,#0058a522),url(chart.webp);background-position:79% center;border-radius:16px}
-.hero p{max-width:58%;font-size:14px;margin-bottom:18px}h1{font-size:25px;max-width:210px}
+
+h1{font-size:25px;max-width:210px}
 .buttons{gap:8px}.buttons>*{font-size:13px;padding:8px 12px!important}
 .heading{padding:22px 0 12px;font-size:12px}h2{font-size:21px}
 .panel{padding:15px}.row{gap:6px}select{font-size:13px;padding:8px 3px}
@@ -86,33 +86,11 @@ nav button,.github{font-size:12px}.github{padding:5px 8px}
 }
 @media(max-width:600px){
 h1 span{display:block}
-.hero{background-position:76% center}
-.hero p{max-width:59%}
+
+
 }
 @media(max-width:365px){
 .brand{font-size:15px}.brand svg{width:25px}
-.hero{background-position:74% center}
-#method{max-width:60%}
-}
 
-/* Common project navigation on the learning site. */
-.brand b,#family b{color:var(--blue)}
-#family{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line);padding:5px;gap:4px;border-radius:15px}
-#family a{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;padding:12px 4px;letter-spacing:-.4px;font-family:Arial,sans-serif}
-#family a span+span{font:13px/1.4 sans-serif;letter-spacing:0;color:var(--muted)}
-#family a:hover{background:#f1f7ff}
-#family a[aria-current]{background:#e5f1ff;box-shadow:inset 0 0 0 1px #bedbff}
-#family a[aria-current] span+span{color:#0758bb}
-.hero{margin-top:18px}
-@media(max-width:1120px){
-#family a{flex-direction:column;gap:1px;padding:7px 0}
-}
-@media(max-width:740px){
-#family{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
-#family a{font-size:14px}
-#family a span+span{font-size:12px}
-}
-@media(max-width:365px){
-#family a{font-size:13px}
-.hero .buttons a{padding:8px 6px!important;font-size:12px}
+#method{max-width:60%}
 }
