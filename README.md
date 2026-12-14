@@ -7,6 +7,7 @@
 | 实验 | 运行命令 | 输出 |
 |---|---|---|
 | [无人艇航线跟踪](examples/course.py) | `python examples/course.py` | 两组 PID 的轨迹、误差与舵角对比图 `runs/course.png` |
+| [从论文到仿真](docs/nomoto/README.md) | `python examples/paper_nomoto.py` | 解析解校验与同一 PID 换船对比图，见 `runs/nomoto/` |
 | [水下机器人定深](examples/depth.py) | `python examples/depth.py` | 深度和艉舵曲线 `runs/depth.png` |
 
 [目录地图](#map) · [运行与调参](#run) · [代码调用关系](#flow) · [其他示例](#demos) · [测试](#tests) · [ROS 2 与外部项目](#ecosystem)

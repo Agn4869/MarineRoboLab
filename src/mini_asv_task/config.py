@@ -3,6 +3,7 @@ from dataclasses import asdict
 from functools import partial
 import json
 
+from .course import MODEL
 from .methods import MPCConfig, RateADRC, RatePID, Rudder, Shooting
 
 
@@ -39,7 +40,7 @@ def configure(path=None, overrides=()):
     return methods, resolved
 
 
-def controller_factory(kind, params):
+def controller_factory(kind, params, *, model=MODEL):
     """Resolve the same gains for direct calls and the batch command."""
     if kind not in ("PID", "ADRC", "MPC"):
         raise ValueError("expected type PID, ADRC or MPC")
@@ -48,5 +49,5 @@ def controller_factory(kind, params):
         config = cls(**params)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(str(exc)) from exc
-    factory = partial(Shooting, config=config) if kind == "MPC" else partial(cls, **params)
+    factory = partial(Shooting, config=config, model=model) if kind == "MPC" else partial(cls, **params)
     return lambda: Rudder(factory()), {"type": kind, **asdict(config)}

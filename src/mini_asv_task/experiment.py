@@ -6,7 +6,7 @@ import numpy as np
 
 from marinerobolab import run_controller
 from .config import controller_factory
-from .course import Course, DT, STEPS, route
+from .course import Course, DT, MODEL, STEPS, route
 from .methods import Rudder
 
 
@@ -26,18 +26,18 @@ class CourseResult:
         plot({self.name: self}, path)
 
 
-def run(controller="PID", *, seed=42, **params):
-    """Run PID, ADRC, MPC or a user-supplied rate controller class."""
+def run(controller="PID", *, seed=42, model=MODEL, **params):
+    """Run PID, ADRC, MPC or a custom controller with a stateless acceleration model."""
     if type(seed) is not int or seed < 0:
         raise ValueError("Expected a non-negative integer seed")
     if isinstance(controller, str):
-        factory, _ = controller_factory(controller, params)
+        factory, _ = controller_factory(controller, params, model=model)
         name, method = controller, factory()
     elif isinstance(controller, type):
         name, method = controller.__name__, Rudder(controller(**params))
     else:
         raise TypeError("Pass a controller name or class")
-    plant = Course(seed)
+    plant = Course(seed, model=model)
     trial = run_controller(plant, method, dt=DT, max_steps=STEPS)
     return CourseResult(name, seed, plant.rows, trial.metrics())
 
