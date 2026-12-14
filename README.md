@@ -1,5 +1,7 @@
 # MarineRoboLab
 
+**[🌊 打开中文交互实验室](https://agn4869.github.io/MarineRoboLab/)**　无需安装，点击「开始导览」体验算法切换、轨迹回放和 PID 对照。[网页维护说明](docs/learning-site.md)
+
 面向无人艇（USV）和水下机器人（AUV）的控制与仿真实验框架。你可以用同一条航线比较 PID、ADRC 和 MPC，也可以接入学习策略，检查跟踪精度和舵角变化。
 
 **[18 项算法实验与报告](docs/atlas/README.md)** · 每项都提供方法说明、运行命令、实测曲线和局限。可从 [反步控制](docs/atlas/Backstepping.md)、[DeePC](docs/atlas/DeePC.md) 或 [MPPI](docs/atlas/MPPI.md) 开始。
