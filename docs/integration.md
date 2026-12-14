@@ -6,6 +6,26 @@
 
 **目前能独立完成 S175 基准实验。** 外部 FMU 替换和 AgnSim 状态转发仍需适配与联调。下文把现有代码和接入建议分开列出。
 
+```mermaid
+flowchart TD
+  subgraph F["MarineRoboLab · 算法与验证"]
+    P["航点与制导 LOS / ALOS"] --> C["航向 PID"]
+    C -->|控制量| S["内置 S175 数值模型"]
+    S -->|状态反馈| P
+    S -->|仿真记录| V["viewer · 二维回放"]
+    R["ROS 2 节点"] -->|状态| U["operator_ui · 多船监控"]
+    U -->|航点| R
+  end
+  M["usv-fmu-simulator · 船舶模型"] -. 替换内置模型时需适配 .-> F
+  F -. 状态转发待联调 .-> G["AgnSim · 三维仿真与展示"]
+  A["Robotics-Digital-Assets · 物理资产"] -. 参数与版本 .-> M
+  A -. 网格与坐标 .-> G
+  classDef marine fill:#d9f5e5,stroke:#a4cfb6,color:#006b38
+  class P,C,S,V,R,U,M,G,A marine
+```
+
+实线表示已有的库内数据流。虚线表示计划接入的外部项目。离线验证和 ROS 2 监控可分别运行。
+
 <a id="references"></a>
 ## 代码入口与引用方向
 
