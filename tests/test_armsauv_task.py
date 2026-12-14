@@ -61,3 +61,22 @@ def test_tuning_constraints():
     assert select(rows, 15) == ok
     with pytest.raises(ValueError, match="No feasible"):
         select(rows, 5)
+
+
+def test_simple_run(tmp_path):
+    from armsauv_task import run
+
+    for original in run_comparison():
+        result = run(original.name)
+        assert result.depth_m == pytest.approx(original.depth_m)
+        assert result.stern_angle_rad == pytest.approx(original.stern_angle_rad)
+    tuned = run(kp=.12, kd=.5, derivative_filter_n=1)
+    assert tuned.rmse == pytest.approx(1.0938, abs=.0001)
+    assert tuned.metrics["overshoot_m"] < .01
+    tuned.plot(tmp_path / "depth.png")
+    assert (tmp_path / "depth.png").read_bytes().startswith(b"\x89PNG")
+    assert len(run("ADRC", depth_lookahead_m=4, duration_s=1).time_s) == 20
+    with pytest.raises(ValueError):
+        run(duration_s=.001)
+    with pytest.raises(TypeError):
+        run(kpp=.4)

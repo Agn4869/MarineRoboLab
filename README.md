@@ -2,7 +2,7 @@
 
 面向无人艇（USV）和水下机器人（AUV）的控制与仿真实验框架。你可以用同一条航线比较 PID、ADRC 和 MPC，也可以接入学习策略，检查跟踪精度和舵角变化。
 
-**第一次看代码，建议从 [MiniASV 航线示例](examples/mini_benchmark.py) 开始。** 它只有几行，负责启动实验。控制器写在 [methods.py](src/mini_asv_task/methods.py)，船的运动方程写在 [mini_asv_3dof.py](src/simulation/simulation/dynamics/mini_asv_3dof.py)。
+**先跑一个小实验。** 安装 NumPy 和 Matplotlib，打开 [examples/depth.py](examples/depth.py)，改一行 PID 参数，再执行 `python examples/depth.py`。终端显示深度误差，曲线保存在 `runs/depth.png`。想比较多种方法，见[定深实验](docs/armsauv-depth/README.md)和 [MiniASV 航线示例](examples/mini_benchmark.py)。
 
 [目录地图](#map) · [运行与调参](#run) · [代码调用关系](#flow) · [其他示例](#demos) · [测试](#tests) · [ROS 2 与外部项目](#ecosystem)
 

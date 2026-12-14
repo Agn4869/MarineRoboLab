@@ -63,6 +63,33 @@ def configure_style():
     )
 
 
+def plot_depth(traces, path=None, title="ArmsAUV   /   Depth control"):
+    """Plot one or more trials with the same depth reference."""
+    fig, (depth, stern) = plt.subplots(2, sharex=True, figsize=(10, 6), layout="constrained")
+    target = next(iter(traces.values())).target_depth_m[0]
+    depth.axhspan(target - .1, target + .1, color="#daf2dd")
+    depth.axhline(target, color="#315666", linestyle="--", linewidth=1)
+    for index, (label, trace) in enumerate(traces.items()):
+        color = ("#bd5c30", "#007979")[index] if len(traces) == 2 else None
+        depth.plot(trace.time_s, trace.depth_m, color=color, linewidth=2, label=label)
+        stern.plot(trace.time_s, trace.stern_angle_rad, color=color, linewidth=1)
+    depth.invert_yaxis()
+    depth.legend(frameon=False, fontsize=9, loc="upper right")
+    depth.set_ylabel("Depth (m)")
+    stern.set(xlabel="Time (s)", ylabel="Stern angle (rad)")
+    for axis in (depth, stern):
+        axis.grid(alpha=.15)
+        axis.spines[["top", "right"]].set_visible(False)
+    fig.suptitle(title, weight="bold")
+    if path is None:
+        plt.show()
+    else:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(path, dpi=150)
+        plt.close(fig)
+
+
 def plot_trajectories(trajectories, output_stem):
     """Export depth, pitch, stern, and ESO evidence as one figure."""
     configure_style()

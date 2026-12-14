@@ -7,25 +7,15 @@ import math
 from pathlib import Path
 from statistics import fmean
 
-from simulation.control.depth_pid_armsauv import DepthPIDControllerArmsAUV
-from simulation.diagnostics.depth_control_armsauv import (
-    depth_control_metrics_armsauv, sensor_model, simulate_depth_controller_armsauv,
-)
-from . import DT, STEPS
+from . import DT, run
 from .benchmark import as_run
-
-
-def simulate(kp, kd, n, seed):
-    controller = DepthPIDControllerArmsAUV(kp=kp, kd=kd, derivative_filter_n=n)
-    return simulate_depth_controller_armsauv(
-        "PID", controller, 3., DT * STEPS, DT, sensor_model(seed))
 
 
 def score(kp, kd, n, seeds):
     errors, peaks, variations, times = [], [], [], []
     for seed in seeds:
-        trace = simulate(kp, kd, n, seed)
-        diag = depth_control_metrics_armsauv(trace)
+        trace = run(kp=kp, kd=kd, derivative_filter_n=n, seed=seed)
+        diag = trace.metrics
         errors.append(diag["rmse_m"])
         peaks.append(diag["overshoot_m"])
         variations.append(as_run(trace).metrics()["command_variation"])
@@ -46,30 +36,16 @@ def select(rows, max_variation=None):
 
 
 def plot(report, path):
-    from matplotlib.figure import Figure
+    from simulation.visualization.depth_comparison import plot_depth
 
     seed = report["holdout_seeds"][0]
-    fig = Figure(figsize=(10, 6), layout="constrained")
-    depth, stern = fig.subplots(2, sharex=True)
-    depth.axhspan(2.9, 3.1, color="#daf2dd")
-    depth.axhline(3., color="#315666", linestyle="--", linewidth=1)
-    for label, key, color in (("Default", "baseline_holdout", "#bd5c30"),
-                              ("Selected", "selected_holdout", "#007979")):
+    traces = {}
+    for label, key in (("Default", "baseline_holdout"), ("Selected", "selected_holdout")):
         row = report[key]
         kp, kd, n = (row[k] for k in ("kp", "kd", "derivative_filter_n"))
-        trace = simulate(kp, kd, n, seed)
-        depth.plot(trace.time_s, trace.depth_m, color=color, linewidth=2,
-                   label=f"{label}   Kp={kp}   Kd={kd}   N={n}")
-        stern.plot(trace.time_s, trace.stern_angle_rad, color=color, linewidth=1)
-    depth.invert_yaxis()
-    depth.legend(frameon=False, fontsize=9, loc="upper right")
-    depth.set_ylabel("Depth (m)")
-    stern.set(xlabel="Time (s)", ylabel="Stern angle (rad)")
-    for axis in (depth, stern):
-        axis.grid(alpha=.15)
-        axis.spines[["top", "right"]].set_visible(False)
-    fig.suptitle(f"ArmsAUV   /   3 m depth step     •     Holdout seed {seed}", weight="bold")
-    fig.savefig(path, dpi=150)
+        traces[f"{label}   Kp={kp}   Kd={kd}   N={n}"] = run(
+            kp=kp, kd=kd, derivative_filter_n=n, seed=seed)
+    plot_depth(traces, path, title=f"ArmsAUV   /   3 m depth step     •     Holdout seed {seed}")
 
 
 def main():

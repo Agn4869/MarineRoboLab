@@ -9,12 +9,10 @@ from pathlib import Path
 from marinerobolab import ControlRun, Sample, benchmark_runs
 from simulation.control.adrc_armsauv import ADRCConfigArmsAUV
 from simulation.control.command_levels import DepthReference
-from simulation.diagnostics.depth_control_armsauv import (
-    controllers, depth_control_metrics_armsauv, sensor_model, simulate_depth_controller_armsauv,
-)
+from simulation.diagnostics.depth_control_armsauv import CONTROLLERS
 from simulation.visualization.depth_comparison import plot_trajectories
 
-from . import DT, STEPS, TASK_ID
+from . import DT, STEPS, TASK_ID, run
 
 
 def as_run(trace):
@@ -26,15 +24,15 @@ def as_run(trace):
 
 def compare(output, seeds, target, pid, adrc):
     DepthReference(target)
-    names = list(controllers(pid, adrc))
+    names = list(CONTROLLERS)
     if not seeds or len(set(seeds)) != len(seeds) or min(seeds) < 0:
         raise ValueError("Choose distinct nonnegative seeds")
     output.mkdir(parents=True, exist_ok=True)
     first, diagnostics = [], {name: [] for name in names}
 
     def evaluate(name, seed):
-        trace = simulate_depth_controller_armsauv(
-            name, controllers(pid, adrc)[name], target, DT * STEPS, DT, sensor_model(seed))
+        params = pid if name == "PID" else asdict(adrc)
+        trace = run(name, target_depth_m=target, seed=seed, **params)
         return trace, as_run(trace)
 
     with (output / "trajectory.csv").open("w", newline="", encoding="utf8") as stream:
@@ -45,7 +43,7 @@ def compare(output, seeds, target, pid, adrc):
         def record(name, seed, trace, run):
             if seed == seeds[0]:
                 first.append(trace)
-            values = depth_control_metrics_armsauv(trace)
+            values = trace.metrics
             if math.isnan(values["settling_time_s"]):
                 values["settling_time_s"] = None
             diagnostics[name].append(dict(seed=seed, **values))

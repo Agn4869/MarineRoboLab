@@ -37,15 +37,41 @@ class DepthControlTrajectoryArmsAUV:
     desired_pitch_rad: np.ndarray
     estimated_disturbance_deg_s2: np.ndarray
 
+    @property
+    def metrics(self):
+        """Compute diagnostics from this run, without writing any files."""
+        return depth_control_metrics_armsauv(self)
+
+    @property
+    def rmse(self):
+        """Depth tracking error in metres."""
+        return self.metrics['rmse_m']
+
+    def plot(self, path=None):
+        """Show depth and stern angle or save one image to path."""
+        from simulation.visualization.depth_comparison import plot_depth
+        plot_depth({self.name: self}, path)
+
+
+CONTROLLERS = {
+    'PID': DepthPIDControllerArmsAUV,
+    'ADRC': DepthADRCControllerArmsAUV,
+    'ADRC-S': DepthADRCSigmoidControllerArmsAUV,
+    'ADRC-SMC': DepthADRCSMCControllerArmsAUV,
+}
+
+
+def make_controller(name, pid=None, adrc=None):
+    """Create only the requested feedback controller."""
+    if name not in CONTROLLERS:
+        raise ValueError(f"Choose from {', '.join(CONTROLLERS)}")
+    cls = CONTROLLERS[name]
+    return cls(**(pid or {})) if name == 'PID' else cls(adrc)
+
 
 def controllers(pid=None, adrc=None):
     """Return fresh controllers with their concise display names."""
-    return {
-        'PID': DepthPIDControllerArmsAUV(**(pid or {})),
-        'ADRC': DepthADRCControllerArmsAUV(adrc),
-        'ADRC-S': DepthADRCSigmoidControllerArmsAUV(adrc),
-        'ADRC-SMC': DepthADRCSMCControllerArmsAUV(adrc),
-    }
+    return {name: make_controller(name, pid, adrc) for name in CONTROLLERS}
 
 
 def sensor_model(seed):
@@ -79,6 +105,8 @@ def simulate_depth_controller_armsauv(
     reference = DepthReference(desired_depth_m=target_depth_m)
     state = ArmsAUVLongitudinalState()
     steps = int(round(duration_s / dt))
+    if steps < 1:
+        raise ValueError('duration_s must yield at least one step')
 
     time_s = np.arange(1, steps + 1, dtype=float) * dt
     target = np.full(steps, target_depth_m, dtype=float)

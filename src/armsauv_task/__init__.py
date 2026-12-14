@@ -2,8 +2,11 @@
 import math
 
 from marinerobolab import Task
+from simulation.control.adrc_armsauv import ADRCConfigArmsAUV
 from simulation.control.command_levels import DepthReference
-from simulation.diagnostics.depth_control_armsauv import sensor_model
+from simulation.diagnostics.depth_control_armsauv import (
+    make_controller, sensor_model, simulate_depth_controller_armsauv,
+)
 from simulation.dynamics.armsauv_longitudinal import (
     ArmsAUVCommand, ArmsAUVLongitudinalModel, ArmsAUVLongitudinalState,
 )
@@ -12,6 +15,20 @@ TASK_ID = "ArmsAUV-Depth-v0"
 DT = .05
 STEPS = 1000
 LIMIT = math.radians(20)
+
+
+def run(controller="PID", *, target_depth_m=3., duration_s=DT * STEPS,
+        dt=DT, seed=7, **params):
+    """Run one fresh controller. Pass PID gains or ADRCConfigArmsAUV fields directly."""
+    if controller == "PID":
+        n = params.get("derivative_filter_n", 5.)
+        if n is not None and not 0 < dt * n <= 1:
+            raise ValueError("Expected 0 < dt * derivative_filter_n <= 1")
+        method = make_controller(controller, pid=params)
+    else:
+        method = make_controller(controller, adrc=ADRCConfigArmsAUV(**params))
+    return simulate_depth_controller_armsauv(
+        controller, method, target_depth_m, duration_s, dt, sensor_model(seed))
 
 
 class DepthEnv:

@@ -2,6 +2,28 @@
 
 [任务入口](../../src/armsauv_task/__init__.py) · [评测](../../src/armsauv_task/benchmark.py) · [参数搜索](../../src/armsauv_task/tune.py) · [原始闭环](../../src/simulation/simulation/diagnostics/depth_control_armsauv.py) · [回归测试](../../tests/test_armsauv_task.py)
 
+## 只想改参数
+
+在仓库根目录运行 `python examples/depth.py`。直接编辑[这个示例](../../examples/depth.py)里的参数即可。已安装任务包时，自己的 Python 文件只需以下几行。
+
+```python
+from armsauv_task import run
+
+result = run(kp=0.12, kd=0.5, derivative_filter_n=1)
+print(result.rmse)
+result.plot("depth.png")
+```
+
+`run()` 使用原始 PID 默认值。每次调用都会重建控制器和传感器，默认种子为 7。`result.plot()` 直接显示图像，`result.metrics` 提供超调、稳定时间等指标。想比较几个参数，直接写循环。
+
+```python
+for distance in (2, 3, 4):
+    result = run("ADRC", depth_lookahead_m=distance, target_depth_m=3)
+    print(distance, result.rmse, result.metrics["overshoot_m"])
+```
+
+## 安装并批量评测
+
 从仓库根目录在同一个虚拟环境里安装三个本地项目。安装后可切换到任意工作目录。两个任务通过 Python entry points 注册，无需配置 PYTHONPATH、ROS 2 或 PyTorch。
 
 ```bash
