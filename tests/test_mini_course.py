@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from mini_course import Course, DT, LIMIT, SLEW
-from mini_methods import Rudder, RateADRC, RatePID, Shooting
+from mini_asv_task.course import Course, DT, LIMIT, SLEW
+from mini_asv_task.methods import Rudder, RateADRC, RatePID, Shooting
 from marinerobolab import run_controller
 
 
@@ -38,7 +38,7 @@ def test_predictor_windows_and_previous_applied_rudder():
 
 def test_low_pass_uses_actual_rudder():
     pytest.importorskip("torch")
-    from mini_smoothing import policy
+    from mini_asv_task.smoothing import policy
 
     class Agent:
         def act(self, obs):

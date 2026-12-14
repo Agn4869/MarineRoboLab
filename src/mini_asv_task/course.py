@@ -1,12 +1,5 @@
 """Fixed-speed-command MiniASV course, shared by training and evaluation."""
-from pathlib import Path
-import sys
-
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-for folder in ("src", "src/simulation", "src/rl"):
-    sys.path.insert(0, str(ROOT / folder))
 
 from marinerobolab import Feedback
 from simulation.core.simulator_3dof import pose_derivative_ned
@@ -69,3 +62,28 @@ class Course:
                               rudder_rad=command, yaw_accel_noise=disturbance,
                               requested_rate=f.signals["target_rate"], rate=self.velocity[2]))
         return result
+
+
+class CourseEnv:
+    """Normalized rudder environment shared by the task registry and TD3."""
+
+    def __init__(self, seed=42):
+        self.plant = Course(seed)
+        self.obs = None
+
+    def reset(self):
+        self.obs = self.plant.reset().observation
+        return self.obs.copy(), {}
+
+    def step(self, action):
+        if self.obs is None:
+            raise RuntimeError("Reset before stepping a new episode")
+        if not np.isscalar(action) or not -1 <= action <= 1:
+            raise ValueError("Expected one normalized rudder action in [-1, 1]")
+        rudder = limited(LIMIT * action, self.plant.last)
+        feedback = self.plant.step(rudder)
+        nxt = feedback.observation
+        reward = -abs(nxt[0]) - .02 * abs(action - self.obs[3])
+        truncated = self.plant.i == STEPS
+        self.obs = None if truncated else nxt
+        return nxt.copy(), float(reward), False, truncated, dict(self.plant.rows[-1])

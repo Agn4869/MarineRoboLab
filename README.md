@@ -1,104 +1,140 @@
 # MarineRoboLab
 
-**面向无人水面艇（USV）和自主水下机器人（AUV）的仿真、控制与强化学习框架。**
+面向无人艇（USV）和水下机器人（AUV）的控制与仿真实验框架。你可以用同一条航线比较 PID、ADRC 和 MPC，也可以接入学习策略，检查跟踪精度和舵角变化。
 
-*An open-source framework for marine robotics simulation, control, and reinforcement learning.*
+**第一次看代码，建议从 [MiniASV 航线示例](examples/mini_benchmark.py) 开始。** 它只有几行，负责启动实验。控制器写在 [methods.py](src/mini_asv_task/methods.py)，船的运动方程写在 [mini_asv_3dof.py](src/simulation/simulation/dynamics/mini_asv_3dof.py)。
 
-- **开发传统控制器** · 从 [PID 阶跃实验](examples/pid_speed.py) 开始，按[控制器开发指南](docs/controllers.md)编写控制律、初始化观测器和评估跟踪误差。无需训练、PyTorch 或 ROS 2。
-- **无人艇航迹跟踪** · 用 [S175 示例](src/simulation/examples/s175_path_following.py) 对比 LOS 和 ALOS，在 [二维回放](viewer/compare.py) 中查看航迹和横向误差。
-- **水下机器人定深** · 从 [强化学习任务](src/rl/README.md) 了解观测、动作和奖励如何定义，比较直接控制与深度参考规划。
+[目录地图](#map) · [运行与调参](#run) · [代码调用关系](#flow) · [其他示例](#demos) · [测试](#tests) · [ROS 2 与外部项目](#ecosystem)
 
-## v0.3 开发版 · 控制器评测
+<a id="map"></a>
+## 1. 代码放在哪里
 
-[查看 MiniASV 航线、误差和舵角曲线](docs/mini-course/README.md) · [运行示例](examples/mini_benchmark.py)
+```text
+MarineRoboLab/
+├── examples/                  运行入口和配置样例
+│   ├── run_lab.py             列出任务、运行评测、启动旧示例
+│   ├── mini_benchmark.py      直接运行 MiniASV 评测
+│   └── tuning.json            同场比较六组 PID 和 ADRC 参数
+├── src/                       实际实现
+│   ├── marinerobolab/         公共框架，负责注册任务、执行闭环和统计指标
+│   ├── mini_asv_task/         MiniASV 任务，组合航线、控制器和训练流程
+│   ├── simulation/            数值模型、传感器、制导与通用控制算法
+│   ├── learning/              模型预测与 MPC 实验
+│   ├── rl/                    强化学习任务、TD3 训练器与策略评估
+│   ├── operator_ui/           ROS 2 多船网页上位机
+│   └── …                      消息接口、感知、编队和硬件适配
+├── tests/                     自动检查框架接口与跨模块行为
+├── viewer/                    S175 航迹离线回放
+└── docs/                      开发指南、实验结果与跨仓库约定
+```
 
-安装 NumPy 和 Matplotlib 后，运行 `python examples/mini_benchmark.py` 比较 PID、ADRC 和 MPC。安装 PyTorch 后加 `--learn` 可加入 LSTM-MPC 与 TD3。
+**为什么同时有 `examples/` 和 `tests/`？** 以 PID 为例，运行 [速度阶跃示例](examples/pid_speed.py) 可以观察积分增益如何改变稳态误差。[控制器测试](tests/test_control.py) 会自动判断误差、采样时间和指标计算是否符合预期。两者调用同一套实现。
 
-## 用独立任务包开发
+**为什么有两层 `simulation/`？** 外层 [src/simulation](src/simulation) 是 ROS 2 包目录，包含安装配置、示例和测试。内层 [simulation](src/simulation/simulation) 才是 Python 源码。其他 ROS 2 包也保留各自的 `test/` 和包级示例，方便单独构建和验证。
 
-[安装与任务开发指南](docs/tasks.md) · [第一个外部案例 auv-rl-control-lab](https://github.com/Agn4869/auv-rl-control-lab)
+<a id="run"></a>
+## 2. 跑一次，再改一个参数
 
-核心包提供任务发现、环境创建和单回合评估。AUV 案例在自己的仓库中注册动力学、TD3 训练和回放入口。只安装框架时无需 PyTorch 或 ROS 2，原有 ROS 2 包继续使用下面的构建流程。
+以下命令在仓库根目录执行。建议使用 Python 3.12。前三种控制器只需 NumPy 和 Matplotlib，可以在没有 ROS 2、Gazebo 和 PyTorch 的环境中运行。
 
-运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` 查看案例的观测、动作、奖励和终止条件。可通过[配置示例](docs/tasks.md)在单环境实验中替换各项。
+```bash
+python -m pip install numpy matplotlib
+python examples/mini_benchmark.py --output runs/base
+python examples/mini_benchmark.py --set PID.kp=25 --output runs/kp25
+```
 
-[v0.2 源码审计与回归方法](docs/audit-v0.2.md) · [MiniASV 线性预测与 LSTM 闭环对照](docs/mini-prediction.md)
+第二次只改 PID 比例增益，默认值为 38。打开两个目录里的 `course.png` 对照轨迹、误差和舵角。再看 `metrics.json` 中每个方法的 `mean.rmse`（东向位置误差，米）和 `mean.command_variation`（舵角总变差，弧度）。`controllers.json` 保存实际使用的经典控制器参数，`trajectory.csv` 保存每一步的数据。
 
-## 四个项目如何配合
+<details>
+<summary>展开查看五种方法的实测曲线与多组调参命令</summary>
 
-| 我要做什么 | 从哪里开始 | 由谁负责 |
-| --- | --- | --- |
-| 找船体几何、惯量和碰撞模型 | [Robotics-Digital-Assets](https://github.com/Agn4869/Robotics-Digital-Assets) | 资产库维护版本、坐标原点和授权来源 |
-| 接入新船型、核对 FMU 变量、独立试跑模型 | [usv-fmu-simulator](https://github.com/Agn4869/usv-fmu-simulator) | 模型库维护 FMU 运行器与通信接口 |
-| 换制导律、比较控制器、复现实验 | [闭环示例](src/simulation/examples/s175_path_following.py) · [二维回放](viewer/compare.py) | 本库维护算法、验证所需的参考模型、测试与指标 |
-| 调试 ROS 2 多船状态和航点 | [operator_ui](src/operator_ui/README.md) | 本库保留独立的 ROS 2 上位机 |
-| 编辑场景、查看三维船体与环境 | AgnSim（私有项目，需单独授权） | 仿真平台负责场景和显示，具体后端取决于版本 |
+![MiniASV 航线、东向误差和舵角随时间变化](docs/mini-course/course.png)
 
-**[跨仓库协作指南](docs/integration.md)** · [代码入口与引用方向](docs/integration.md#references) · [数据和坐标约定](docs/integration.md#signals) · [联调检查](docs/integration.md#checks)
+上图包含两个学习方法。安装 PyTorch 后，加 `--learn` 会在 CPU 上训练 LSTM 和 TD3，再与三种经典控制器对照。
+
+```bash
+python -m pip install torch
+python examples/mini_benchmark.py --learn --output runs/all
+python examples/mini_benchmark.py --config examples/tuning.json --seeds 10 11 12 --output runs/tune
+```
+
+[参数表与复现实验](docs/tuning.md) · [五种控制器的评测结果](docs/mini-course/README.md) · [LSTM 预测误差与闭环误差](docs/mini-prediction.md)
+
+</details>
+
+<a id="flow"></a>
+## 3. 运行 MiniASV 时，代码怎么走
+
+两个入口最终调用同一个任务。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
 
 ```mermaid
 flowchart TD
-  subgraph F["MarineRoboLab · 算法与验证"]
-    P["航点与制导 LOS / ALOS"] --> C["航向 PID"]
-    C -->|控制量| S["内置 S175 数值模型"]
-    S -->|状态反馈| P
-    S -->|仿真记录| V["viewer · 二维回放"]
-    R["ROS 2 节点"] -->|状态| U["operator_ui · 多船监控"]
-    U -->|航点| R
-  end
-  M["usv-fmu-simulator · 船舶模型"] -. 替换内置模型时需适配 .-> F
-  F -. 状态转发待联调 .-> G["AgnSim · 三维仿真与展示"]
-  A["Robotics-Digital-Assets · 物理资产"] -. 参数与版本 .-> M
-  A -. 网格与坐标 .-> G
-  classDef marine fill:#d9f5e5,stroke:#a4cfb6,color:#006b38
-  class P,C,S,V,R,U,M,G,A marine
+  A["examples/mini_benchmark.py"] --> B["mini_asv_task/benchmark.py<br/>组装实验、保存图表"]
+  R["examples/run_lab.py<br/>通过任务名启动"] --> B
+  B --> C["mini_asv_task/config.py<br/>读取参数，创建控制器工厂"]
+  B --> D["marinerobolab/benchmark.py<br/>按方法和随机种子重复实验"]
+  C --> D
+  D --> E["marinerobolab/control.py<br/>每个采样周期执行一次闭环"]
+  E --> F["mini_asv_task/methods.py<br/>计算并限制舵角"]
+  F --> G["mini_asv_task/course.py<br/>施加扰动，调用数值模型"]
+  G --> H["simulation/dynamics/mini_asv_3dof.py<br/>计算加速度"]
+  H --> G
+  G -->|下一步反馈| E
+  classDef task fill:#d9f5e5,stroke:#90c5aa,color:#006b38
+  classDef core fill:#e4efff,stroke:#abc6e9,color:#174b85
+  class B,C,F,G task
+  class D,E core
 ```
 
-实线表示已有的库内数据流。虚线表示计划接入的外部项目。离线验证和 ROS 2 监控可分别运行。
+| 想改什么 | 先打开这里 |
+|---|---|
+| 只调参数，保留控制算法 | [tuning.json](examples/tuning.json) · [配置解析](src/mini_asv_task/config.py) |
+| 改 MiniASV 的 PID、ADRC、MPC | [methods.py](src/mini_asv_task/methods.py) · [通用 PID 实现](src/simulation/simulation/control/pid.py) |
+| 改航线、扰动、动作、观测或奖励 | [course.py](src/mini_asv_task/course.py) 中的 `Course` 和 `CourseEnv` |
+| 改预测器或训练过程 | [prediction.py](src/mini_asv_task/prediction.py) · [td3.py](src/mini_asv_task/td3.py) · [底层 TD3](src/rl/marine_rl/algorithms/td3.py) |
+| 改公共指标或排名 | [单次闭环与指标](src/marinerobolab/control.py) · [多轮汇总](src/marinerobolab/benchmark.py) |
+| 改图表、CSV 或报告 | [任务评测入口](src/mini_asv_task/benchmark.py) |
+| 给自己的船写一个任务 | [注册表](src/marinerobolab/registry.py) · [MiniASV 注册示例](src/mini_asv_task/__init__.py) · [独立任务包指南](docs/tasks.md) |
 
-## 无 ROS 2 快速验证
-
-在仓库根目录运行，使用 Python 3.12 和 NumPy。
+<a id="demos"></a>
+## 4. 其他示例从哪里启动
 
 ```bash
-python -m pip install numpy
-python viewer/compare.py
+python examples/run_lab.py list-envs
+python examples/run_lab.py list-demos
+python examples/run_lab.py benchmark MiniASV-Course-v0 --output runs/mini
 ```
 
-浏览器打开本地 `viewer/output/comparison.html`。网页内含完整数据，可离线查看。
-用 `--no-browser` 只生成报告，用 `--current 0.1` 改变水流速度（m/s）。
+`list-envs` 显示已注册的任务。源码启动器会加载 MiniASV。单独执行 `pip install -e .` 安装的是 [公共核心](src/marinerobolab)，随后用 `marinerobolab list-envs` 查看已安装的外部任务插件。只安装核心时，插件列表可以为空。
 
-两组使用同一个 S175 数值模型、航点、航向 PID 和 45° 水流，关闭罗盘噪声。
-仿真步长 0.05 s，最长 240 s。先看是否完成，再比较各自全程横向误差 RMSE。
-叠加航迹很接近时，取消勾选其中一组即可单独查看。单次工况不能代表算法整体优劣。
+`list-demos` 显示离线脚本。旧脚本保留自己的仿真循环和参数，统一入口通过子进程启动它们。
 
-- 制导与控制算法位于 [guidance](src/simulation/simulation/guidance) 和 [control](src/simulation/simulation/control)。
-- [闭环示例](src/simulation/examples/s175_path_following.py) 负责运行模型和算法。viewer 读取结果，无需启动 ROS、地图服务或 Gazebo。
-- [多船上位机](src/operator_ui) 保留在线监控和航点下发功能。轻量回放不发送控制指令。
-- [船舶模型项目](https://github.com/Agn4869/usv-fmu-simulator) 提供独立 FMU 接口，本示例不加载外部 FMU。
+| 我想做的实验 | 在根目录执行 |
+|---|---|
+| [PID 速度阶跃](docs/controllers.md) | `python examples/run_lab.py demo pid_speed --ki 0 0.3 0.5` |
+| [S175 航迹跟踪](src/simulation/examples/s175_path_following.py) | `python examples/run_lab.py demo s175_path_following --help` 查看可调参数 |
+| [ArmsAUV 定深对照](src/simulation/examples/depth_control_comparison_armsauv.py) | `python examples/run_lab.py demo depth_control_comparison_armsauv --pid-kp 0.13 --adrc-lookahead 4` |
+| [S175 的 LOS 与 ALOS 对照](viewer/compare.py) | `python viewer/compare.py --no-browser` 生成 `viewer/output/comparison.html` |
+| [外部 AUV 定深任务](https://github.com/Agn4869/auv-rl-control-lab) | 按[安装说明](docs/tasks.md)接入，再运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` |
 
-## Scope
+<a id="tests"></a>
+## 5. 修改后怎么验证
 
-```text
-interfaces/      shared ROS 2 messages and services
-simulation/      vehicle dynamics, sensors, guidance and control
-perception/      camera, LiDAR/radar/sonar processing foundations
-formation/       multi-vehicle formation and leader-follower logic
-hardware/        actuator and hardware adapter boundaries
-learning/        prediction models and MPC experiments
-rl/              reinforcement-learning tasks and evaluation
-operator_ui/     offline multi-vessel monitoring and waypoint tools
+```bash
+python -m pip install pytest
+python -m pytest -q tests/test_mini_config.py
+python -m pytest -q tests
 ```
 
-The project is organized as independent ROS 2 packages under `src/`. Build and runtime output is intentionally excluded from version control.
+第一条测试命令检查参数是否生效、不同控制器是否共享状态、保存的配置能否重放，以及命令行能否生成报告。第二条运行根目录测试。未安装 PyTorch 时，相关可选测试会跳过。直接在根目录运行 `pytest` 还会收集各 ROS 2 包的测试，需要配好 ROS 2、ament 和生成的消息接口。
 
-## ROS 2 requirements
+<a id="ecosystem"></a>
+## 6. 什么时候需要 ROS 2 或其他仓库
 
-- Ubuntu 24.04
-- ROS 2 Jazzy
-- Python 3.12+
+本库保留小型参考模型，方便独立验证算法。需要实时多船状态与航点下发时，使用 [operator_ui](src/operator_ui/README.md)。需要扩展系统时，参阅 [消息接口](src/interfaces/README.md)、[感知](src/perception/README.md)、[编队](src/formation/README.md)、[硬件](src/hardware/README.md)、[预测控制](src/learning/README.md) 和 [强化学习](src/rl/README.md)。`autonomy`、`bringup` 目前只有规划说明。
 
-## ROS 2 build
+<details>
+<summary>ROS 2 Jazzy 构建步骤（Ubuntu 24.04，Python 3.12）</summary>
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -107,25 +143,15 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Build only the package you are working on when iterating:
+依赖已就绪时，可以用 `colcon build --symlink-install --packages-select simulation` 单独编译仿真包。[更多仿真示例](src/simulation/README.md)
 
-```bash
-colcon build --symlink-install --packages-select simulation
-```
+</details>
 
-## Demo
+| 项目 | 负责什么 |
+|---|---|
+| MarineRoboLab（本库） | 算法、任务、参考模型、评测和轻量二维回放 |
+| [Robotics-Digital-Assets](https://github.com/Agn4869/Robotics-Digital-Assets) | 机器人几何、物理资产、版本与授权来源 |
+| [usv-fmu-simulator](https://github.com/Agn4869/usv-fmu-simulator) | 外部 FMU 运行、变量映射和通信接口 |
+| AgnSim（私有三维平台） | 场景、船体展示和三维交互，访问需要单独授权 |
 
-The marine operator UI provides an offline multi-vessel demo. See the package README files and launch files under `src/operator_ui/` for the current entry points.
-
-## Repository layout
-
-```text
-.
-├── src/
-├── docs/
-├── viewer/        # offline trajectory comparison
-├── README.md
-└── .gitignore
-```
-
-Large maps, experiment outputs, generated workspaces and private model assets stay outside this repository.
+外部 FMU 替换和三维平台状态同步仍需联调。详见[四库协作与坐标约定](docs/integration.md)和 [v0.2 源码审计](docs/audit-v0.2.md)。

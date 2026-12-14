@@ -19,6 +19,6 @@ include = ["marinerobolab*"]
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 pythonpath = [
-    "src", "examples", "viewer", "src/simulation", "src/formation", "src/learning",
+    "src", "viewer", "src/simulation", "src/formation", "src/learning",
     "src/rl", "src/perception", "src/operator_ui", "src/hardware",
 ]

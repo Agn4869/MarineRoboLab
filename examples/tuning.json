@@ -1,0 +1,8 @@
+{
+  "PID": {"type": "PID"},
+  "PID-25": {"type": "PID", "kp": 25},
+  "PID-50": {"type": "PID", "kp": 50},
+  "ADRC": {"type": "ADRC"},
+  "ADRC-2": {"type": "ADRC", "observer_bandwidth": 2},
+  "ADRC-6": {"type": "ADRC", "observer_bandwidth": 6}
+}
