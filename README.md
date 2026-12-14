@@ -1,6 +1,56 @@
 # Marine Robotics Framework
 
-ROS 2 Jazzy framework for marine robots, covering simulation, control, perception, navigation, multi-vehicle coordination, learning and operator tools.
+这里是海洋机器人算法的开发与验证入口。只想比较两种算法时，克隆本仓库即可。需要换船舶模型或查看三维场景时，再根据下表选择项目。
+
+## 三个项目如何配合
+
+| 我要做什么 | 从哪里开始 | 由谁负责 |
+| --- | --- | --- |
+| 接入新船型、核对 FMU 变量、独立试跑模型 | [usv-fmu-simulator](https://github.com/Agn4869/usv-fmu-simulator) | 模型库维护 FMU 运行器与通信接口 |
+| 换制导律、比较控制器、复现实验 | [闭环示例](src/simulation/examples/s175_path_following.py) · [二维回放](viewer/compare.py) | 本库维护算法、验证所需的参考模型、测试与指标 |
+| 调试 ROS 2 多船状态和航点 | [operator_ui](src/operator_ui/README.md) | 本库保留独立的 ROS 2 上位机 |
+| 编辑场景、查看三维船体与环境 | AgnSim（私有项目，需单独授权） | 仿真平台负责场景和显示，具体后端取决于版本 |
+
+**[跨仓库协作指南](docs/integration.md)** · [代码入口与引用方向](docs/integration.md#references) · [数据和坐标约定](docs/integration.md#signals) · [联调检查](docs/integration.md#checks)
+
+```mermaid
+flowchart TD
+  subgraph F["marine-robotics-framework · 算法与验证"]
+    P["航点与制导 LOS / ALOS"] --> C["航向 PID"]
+    C -->|控制量| S["内置 S175 数值模型"]
+    S -->|状态反馈| P
+    S -->|仿真记录| V["viewer · 二维回放"]
+    R["ROS 2 节点"] -->|状态| U["operator_ui · 多船监控"]
+    U -->|航点| R
+  end
+  M["usv-fmu-simulator · 船舶模型"] -. 替换内置模型时需适配 .-> F
+  F -. 状态转发待联调 .-> G["AgnSim · 三维仿真与展示"]
+  classDef marine fill:#d9f5e5,stroke:#a4cfb6,color:#006b38
+  class P,C,S,V,R,U,M,G marine
+```
+
+实线表示已有的库内数据流。虚线表示计划接入的外部项目。离线验证和 ROS 2 监控可分别运行。
+
+## 无 ROS 2 快速验证
+
+在仓库根目录运行，使用 Python 3.12 和 NumPy。
+
+```bash
+python -m pip install numpy
+python viewer/compare.py
+```
+
+浏览器打开本地 `viewer/output/comparison.html`。网页内含完整数据，可离线查看。
+用 `--no-browser` 只生成报告，用 `--current 0.1` 改变水流速度（m/s）。
+
+两组使用同一个 S175 数值模型、航点、航向 PID 和 45° 水流，关闭罗盘噪声。
+仿真步长 0.05 s，最长 240 s。先看是否完成，再比较各自全程横向误差 RMSE。
+叠加航迹很接近时，取消勾选其中一组即可单独查看。单次工况不能代表算法整体优劣。
+
+- 制导与控制算法位于 [guidance](src/simulation/simulation/guidance) 和 [control](src/simulation/simulation/control)。
+- [闭环示例](src/simulation/examples/s175_path_following.py) 负责运行模型和算法。viewer 读取结果，无需启动 ROS、地图服务或 Gazebo。
+- [多船上位机](src/operator_ui) 保留在线监控和航点下发功能。轻量回放不发送控制指令。
+- [船舶模型项目](https://github.com/Agn4869/usv-fmu-simulator) 提供独立 FMU 接口，本示例不加载外部 FMU。
 
 ## Scope
 
@@ -17,13 +67,13 @@ operator_ui/     offline multi-vessel monitoring and waypoint tools
 
 The project is organized as independent ROS 2 packages under `src/`. Build and runtime output is intentionally excluded from version control.
 
-## Requirements
+## ROS 2 requirements
 
 - Ubuntu 24.04
 - ROS 2 Jazzy
 - Python 3.12+
 
-## Build
+## ROS 2 build
 
 ```bash
 source /opt/ros/jazzy/setup.bash

@@ -341,7 +341,7 @@ def simulate_path_following(
 
     result = trace.as_dict()
     result.update({
-        ' ': state,
+        'final_state': state,
         'finished': tracker.finished,
         'termination_reason': mission_status.reason.value,
         'elapsed_time_s': mission_status.elapsed_time_s,

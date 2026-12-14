@@ -1,6 +1,6 @@
 # simulation：船舶与世界仿真
 
-`simulation` 是当前唯一正式 ROS 2 包，也是现阶段唯一参加 `colcon build` 的源码目录。
+`simulation` 是包含纯 Python 数值仿真和 ROS 2 节点的包。离线航迹对比见[根目录说明](../../README.md)。
 
 它负责：
 
