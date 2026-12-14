@@ -20,7 +20,7 @@
       [['查看回放 ↓','#demo'],['PVS 与 Simulink ↗',repo+'Sim/tree/main/docs/model']]],
     ['Studio','仿真与显示','simulation.html#display','WEB STUDIO','近海试验区',
       '从水面到海底，查看五种机器人的运行画面，选择感兴趣的机型进入三维预览。',1,
-      [['三维模型库 ↗',viewer],['查看模型资产','#assets']]],
+      [['进入在线平台 ↗','https://fmu.agncode.top/'],['查看模型资产','#assets']]],
     ['Assets','机器人资产','simulation.html#assets','MODEL LIBRARY','机器人与部件',
       '在线旋转、缩放 10 个三维模型。按类别查找船体、机器人与部件，查看源文件及许可。',2,
       [['进入三维模型库 ↗',viewer],['资产目录 ↗',catalog+'studio/']]]
