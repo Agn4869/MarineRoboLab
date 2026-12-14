@@ -5,6 +5,8 @@
 
 import argparse
 import csv
+from dataclasses import asdict
+import json
 import math
 from pathlib import Path
 
@@ -12,6 +14,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 from simulation.control.adrc_armsauv import (
+    ADRCConfigArmsAUV,
     DepthADRCControllerArmsAUV,
     DepthADRCSigmoidControllerArmsAUV,
     DepthADRCSMCControllerArmsAUV,
@@ -32,13 +35,13 @@ COLORS = {
 }
 
 
-def controllers():
+def controllers(pid=None, adrc=None):
     """Return fresh controllers with their concise display names."""
     return {
-        'PID': DepthPIDControllerArmsAUV(),
-        'ADRC': DepthADRCControllerArmsAUV(),
-        'ADRC-S': DepthADRCSigmoidControllerArmsAUV(),
-        'ADRC-SMC': DepthADRCSMCControllerArmsAUV(),
+        'PID': DepthPIDControllerArmsAUV(**(pid or {})),
+        'ADRC': DepthADRCControllerArmsAUV(adrc),
+        'ADRC-S': DepthADRCSigmoidControllerArmsAUV(adrc),
+        'ADRC-SMC': DepthADRCSMCControllerArmsAUV(adrc),
     }
 
 
@@ -52,7 +55,8 @@ def sensor_model(seed):
     )
 
 
-def run_comparison(target_depth_m=3.0, duration_s=50.0, dt=0.05):
+def run_comparison(target_depth_m=3.0, duration_s=50.0, dt=0.05,
+                   *, pid=None, adrc=None, seed=7):
     """Run every controller with matching noise statistics and seed."""
     return [
         simulate_depth_controller_armsauv(
@@ -61,9 +65,9 @@ def run_comparison(target_depth_m=3.0, duration_s=50.0, dt=0.05):
             target_depth_m=target_depth_m,
             duration_s=duration_s,
             dt=dt,
-            sensor_model=sensor_model(seed=7),
+            sensor_model=sensor_model(seed=seed),
         )
-        for name, controller in controllers().items()
+        for name, controller in controllers(pid, adrc).items()
     ]
 
 
@@ -189,17 +193,28 @@ def main():
         type=Path,
         default=Path('results/armsauv_depth_control'),
     )
+    parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--pid-kp', type=float, default=0.12)
+    parser.add_argument('--pid-ki', type=float, default=0.)
+    parser.add_argument('--pid-kd', type=float, default=0.08)
+    parser.add_argument('--adrc-lookahead', type=float, default=3.)
     args = parser.parse_args()
+    pid = dict(kp=args.pid_kp, ki=args.pid_ki, kd=args.pid_kd)
+    adrc = ADRCConfigArmsAUV(depth_lookahead_m=args.adrc_lookahead)
 
     trajectories = run_comparison(
         target_depth_m=args.target_depth_m,
         duration_s=args.duration_s,
-        dt=args.dt,
+        dt=args.dt, pid=pid, adrc=adrc, seed=args.seed,
     )
     rows = write_metrics(
         trajectories,
         args.output_dir / 'depth_controller_metrics_armsauv.csv',
     )
+    settings = dict(pid=pid, adrc=asdict(adrc), seed=args.seed, dt=args.dt,
+                    target_depth_m=args.target_depth_m, duration_s=args.duration_s)
+    (args.output_dir / 'controllers.json').write_text(
+        json.dumps(settings, indent=2, allow_nan=False), encoding='utf-8')
     plot_trajectories(
         trajectories,
         args.output_dir / 'depth_controller_comparison_armsauv',

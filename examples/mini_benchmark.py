@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 
 from mini_course import Course, DT, LIMIT, RPM, SLEW, STEPS, limited, route
-from mini_methods import RatePID, RateADRC, Rudder, Shooting
+from mini_config import configure
+from mini_methods import MPCConfig, Rudder, Shooting
 from marinerobolab import PolicyController, benchmark
 
 
@@ -42,15 +43,21 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=Path("runs/mini"))
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     parser.add_argument("--learn", action="store_true", help="train LSTM and TD3 on CPU")
+    parser.add_argument("--config", type=Path, help="JSON object of named controller variants")
+    parser.add_argument("--set", action="append", default=[], metavar="NAME.PARAM=VALUE",
+                        help="repeatable, e.g. PID.kp=25 or MPC.horizon=8")
     args = parser.parse_args(argv)
+    try:
+        methods, settings = configure(args.config, args.set)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     if len(set(args.seeds)) != len(args.seeds) or min(args.seeds) < 0:
         parser.error("choose distinct non-negative evaluation seeds")
     if args.learn and set(args.seeds).intersection(range(1000, 1016)):
         parser.error("seeds 1000 through 1015 are reserved for TD3 training")
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
-    methods = {"PID": lambda: Rudder(RatePID()), "ADRC": lambda: Rudder(RateADRC()),
-               "MPC": lambda: Rudder(Shooting())}
+    (output / "controllers.json").write_text(json.dumps(settings, indent=2, allow_nan=False))
     if args.learn:
         import torch
         import mini_prediction
@@ -59,7 +66,11 @@ def main(argv=None):
         predictor = mini_prediction.train()["lstm"]
         agent = mini_td3.train()
         agent.save(output / "td3.pt")
-        methods["LSTM-MPC"] = lambda: Rudder(Shooting(predictor))
+        if "MPC" in settings and settings["MPC"]["type"] == "MPC":
+            mpc = MPCConfig(**{k: v for k, v in settings["MPC"].items() if k != "type"})
+        else:
+            mpc = MPCConfig()
+        methods["LSTM-MPC"] = lambda: Rudder(Shooting(predictor, config=mpc))
         methods["TD3"] = lambda: PolicyController(
             lambda obs: limited(LIMIT * agent.act(obs)[0], obs[3]*LIMIT))
     traces = {}
@@ -76,8 +87,12 @@ def main(argv=None):
                 traces[name] = plant.rows
 
         report = benchmark(Course, methods, seeds=args.seeds, dt=DT, steps=STEPS, record=record)
-    report.update(task="MiniASV-Course-v0", rpm=RPM, rudder_limit_rad=LIMIT,
+    report.update(controllers=settings, task="MiniASV-Course-v0", rpm=RPM, rudder_limit_rad=LIMIT,
                   max_change_rad_per_step=SLEW, training_seed=7 if args.learn else None)
+    if args.learn:
+        from dataclasses import asdict
+        report["controllers"]["LSTM-MPC"] = {"type": "LSTM-MPC", **asdict(mpc)}
+        report["controllers"]["TD3"] = {"type": "TD3", **asdict(agent.config)}
     (output / "metrics.json").write_text(json.dumps(report, indent=2, allow_nan=False))
     plot(output, traces, args.seeds[0])
     for name in report["ranking"]:

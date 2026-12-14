@@ -1,8 +1,10 @@
 """A first-order speed response using the existing standalone PID, no Torch/ROS."""
+import argparse
 import sys
 from pathlib import Path
 
-from marinerobolab import ErrorController, Feedback, run_controller
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from marinerobolab import ErrorController, Feedback, benchmark
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "simulation"))
 from simulation.control.pid import PIDController
@@ -21,8 +23,24 @@ class SpeedPlant:
         return Feedback(reference=1.0, value=self.speed)
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kp", type=float, default=1.)
+    parser.add_argument("--ki", type=float, nargs="+", default=[0., .5])
+    parser.add_argument("--kd", type=float, default=.05)
+    args = parser.parse_args(argv)
+    methods = {
+        f"ki={ki}": lambda ki=ki: ErrorController(
+            PIDController(args.kp, ki, args.kd, output_limits=(0, 1)))
+        for ki in args.ki
+    }
+
+    def display(name, seed, plant, run):
+        print(f"{name}, final={run.samples[-1].value:.4f} m/s", run.metrics())
+
+    return benchmark(lambda seed: SpeedPlant(), methods, seeds=[0],
+                     dt=DT, steps=300, record=display)
+
+
 if __name__ == "__main__":
-    for ki in (0.0, 0.5):
-        pid = PIDController(kp=1.0, ki=ki, kd=0.05, output_limits=(0, 1))
-        run = run_controller(SpeedPlant(), ErrorController(pid), dt=DT, max_steps=300)
-        print(f"ki={ki}, final={run.samples[-1].value:.4f} m/s", run.metrics())
+    main()
