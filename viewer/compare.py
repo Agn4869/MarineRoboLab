@@ -13,20 +13,25 @@ sys.path[:0] = [str(PACKAGE), str(PACKAGE / 'examples')]
 import s175_path_following as demo  # noqa: E402
 
 
+def simulate(path, mode, current):
+    """Run the same S175 scenario for both browser views."""
+    return demo.simulate_path_following(
+        path, pwm_us=demo.TUNED_S175_PWM_US,
+        kp=demo.TUNED_S175_HEADING_KP, ki=demo.TUNED_S175_HEADING_KI,
+        kd=demo.TUNED_S175_HEADING_KD,
+        rudder_limit_deg=demo.TUNED_S175_RUDDER_LIMIT_DEG,
+        lookahead_distance_m=demo.TUNED_S175_LOOKAHEAD_M,
+        initial_surge_m_s=0.4, duration_s=240, dt=0.05,
+        guidance_mode=mode, current_speed_m_s=current,
+        compass_noise_enabled=False)
+
+
 def compare(current=0.2):
     """Keep both trials deterministic and use every sample for RMS."""
     path = demo.default_waypoints()
     data = dict(path=[[p.east_m, p.north_m] for p in path], current=current, runs=[])
     for mode in ('los', 'alos'):
-        result = demo.simulate_path_following(
-            path, pwm_us=demo.TUNED_S175_PWM_US,
-            kp=demo.TUNED_S175_HEADING_KP, ki=demo.TUNED_S175_HEADING_KI,
-            kd=demo.TUNED_S175_HEADING_KD,
-            rudder_limit_deg=demo.TUNED_S175_RUDDER_LIMIT_DEG,
-            lookahead_distance_m=demo.TUNED_S175_LOOKAHEAD_M,
-            initial_surge_m_s=0.4, duration_s=240, dt=0.05,
-            guidance_mode=mode, current_speed_m_s=current,
-            compass_noise_enabled=False)
+        result = simulate(path, mode, current)
         error = result['cross_track_error_m']
         north, east, _ = result['pose_ned'].T
         rows = np.column_stack((result['time_s'], east, north, error))

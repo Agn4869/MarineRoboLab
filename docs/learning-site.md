@@ -27,3 +27,24 @@ tree=$(git rev-parse HEAD:site)
 release=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish learning site")
 git push origin "$release:refs/heads/gh-pages"
 ```
+
+<a id="s175"></a>
+## 仿真与通信演示
+
+[打开交互演示](https://agn4869.github.io/MarineRoboLab/simulation.html) · [查看第 76 帧](https://agn4869.github.io/MarineRoboLab/simulation.html?law=alos&frame=75&tab=packet)
+
+网页使用两份独立记录。算法图鉴使用 `site/data.js`，S175 示范使用 `site/frames.js`。只需静态服务器就能查看。点击「复制当前视图链接」可分享制导律、进度、视角与数据选项卡。URL 中的 frame 从 0 开始，报文序号从 1 开始。
+
+要更新 S175 记录，在本仓库根目录使用 Python 3.12，另备一份公开模型仓库源码。以下命令用独立目录检出本次验证的版本。
+
+```bash
+python -m pip install numpy paho-mqtt==2.1.0 pytest
+git clone https://github.com/Agn4869/usv-fmu-simulator.git ../fmu-site-source
+git -C ../fmu-site-source checkout --detach 8ba4bfbb237027fe57eeaf40762c4abc84b245e0
+python examples/export_simulation.py ../fmu-site-source
+python -m pytest -q viewer
+```
+
+[导出器](../examples/export_simulation.py) 调用与原版 [S175 对比页](../viewer/compare.py) 相同的数值仿真，再把状态映射到模型库的 VesselState。用 [Python 通信桥](https://github.com/Agn4869/usv-fmu-simulator/blob/8ba4bfbb237027fe57eeaf40762c4abc84b245e0/python/usv_simulator/mqtt_bridge.py) 生成主题 4321 的 JSON，在发布函数处截获，禁止网络发送。为方便复现，用固定起点加仿真时间替代消息系统时间，headingAcc 为 0 占位。跨仓库测试只覆盖离线编码，未加载外部 FMU、连接 MQTT 服务器或调用三维站。网页斜视图由平面坐标投影生成。
+
+[自动测试](../viewer/test_site_frames.py) 按相同场景重新仿真，对照位置、时刻、全程误差和帧序号，检查速度合成与示例原点附近的经纬度。更新后按上文发布流程同步网站。
