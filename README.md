@@ -1,8 +1,10 @@
-# MarineRoboLab
+# ![MarineRoboLab](cover.svg)
 
 **MarineRoboLab** · [MarineRoboSim](https://agn4869.github.io/MarineRoboLab/simulation.html) · [MarineRoboStudio](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [MarineRoboAssets](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
 
-**[🌊 打开MarineRoboLab 算法实验室](https://agn4869.github.io/MarineRoboLab/)**　无需安装，点击「开始导览」体验算法切换、轨迹回放和 PID 对照。[网页维护说明](docs/learning-site.md)
+[**知识图谱**](https://agn4869.github.io/MarineRoboLab/research.html#map)　·　[运控演进](https://agn4869.github.io/MarineRoboLab/research.html#timeline)　·　[海况与扰动](https://agn4869.github.io/MarineRoboLab/research.html#sea)　·　[算法实验室](https://agn4869.github.io/MarineRoboLab/#lab)
+
+从一次偏航开始，沿着图谱认识 32 个概念。也可以直接回放航迹，对照 PID 的误差和舵角。网页无需安装。[看案例方法](docs/sea-states.md) · [网页维护说明](docs/learning-site.md)
 
 [仿真与通信](https://agn4869.github.io/MarineRoboLab/simulation.html) · [查看一帧 MQTT 状态](https://agn4869.github.io/MarineRoboLab/simulation.html?law=alos&frame=75&tab=packet) · [二维与三维显示](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [机器人资产](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
 

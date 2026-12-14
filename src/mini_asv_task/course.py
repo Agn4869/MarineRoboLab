@@ -29,9 +29,10 @@ def limited(request, last):
 
 
 class Course:
-    def __init__(self, seed, *, model=MODEL):
+    def __init__(self, seed, *, model=MODEL, sea=None):
         self.model = model
         self.seed = seed
+        self.sea = sea
 
     def reset(self):
         self.velocity = np.array([2., 0., 0.])
@@ -41,6 +42,10 @@ class Course:
         t = DT * np.arange(STEPS)
         self.noise = (.001 * np.sin(.2 * t + rng.uniform(0, 2*np.pi))
                       + rng.normal(0, .0004, STEPS))
+        # Omitted sea preserves the historical benchmark, explicit sea replaces its noise.
+        self.field = None if self.sea is None else self.sea.realize(self.seed)
+        if self.field is not None:
+            self.noise.fill(0.)
         self.rows = []
         return self.feedback()
 
@@ -63,7 +68,18 @@ class Course:
         disturbance = self.noise[self.i]
         acc = acceleration(self.model, self.velocity, MiniASVCommand(command, RPM))
         acc[2] += disturbance
-        self.pose += DT * pose_derivative_ned(self.pose, self.velocity)
+        derivative = pose_derivative_ned(self.pose, self.velocity)
+        inputs = {}
+        if self.field is not None:
+            height, wave = self.field.sample(self.i * DT, self.pose)
+            drift = self.field.current.velocity_ned()
+            derivative[:2] += drift[:2]
+            acc += wave.vector_frd()
+            inputs = dict(input_time_s=self.i*DT, wave_height_m=height,
+                          current_n_m_s=drift[0], current_e_m_s=drift[1],
+                          wave_du_m_s2=wave.surge_m_s2, wave_dv_m_s2=wave.sway_m_s2,
+                          wave_dr_rad_s2=wave.yaw_rad_s2)
+        self.pose += DT * derivative
         self.velocity += DT * acc
         self.last = command
         self.i += 1
@@ -71,15 +87,15 @@ class Course:
         self.rows.append(dict(time_s=self.i*DT, north_m=self.pose[0], east_m=self.pose[1],
                               reference_east_m=result.reference, error_m=result.error,
                               rudder_rad=command, yaw_accel_noise=disturbance,
-                              requested_rate=f.signals["target_rate"], rate=self.velocity[2]))
+                              requested_rate=f.signals["target_rate"], rate=self.velocity[2], **inputs))
         return result
 
 
 class CourseEnv:
     """Normalized rudder environment shared by the task registry and TD3."""
 
-    def __init__(self, seed=42, *, model=MODEL):
-        self.plant = Course(seed, model=model)
+    def __init__(self, seed=42, *, model=MODEL, sea=None):
+        self.plant = Course(seed, model=model, sea=sea)
         self.obs = None
 
     def reset(self):

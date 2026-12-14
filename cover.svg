@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="MarineRoboLab">
+<defs><linearGradient id="a" x2="1" y2=".3"><stop stop-color="#f7f9fc"/><stop offset="1" stop-color="#e5f1ff"/></linearGradient></defs>
+<rect width="1200" height="300" rx="34" fill="url(#a)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
+<text x="61" y="155" fill="#171d2a" font-size="64" letter-spacing="-3">MarineRobo<tspan fill="#0071e3">Lab</tspan></text>
+<text x="65" y="206" font-size="19" letter-spacing="4" fill="#0071e3">CONTROL   /   LEARNING</text></g>
+<path d="M814 130L922 53" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M814 130L914 221" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M814 130L1040 139" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M922 53L1040 139" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M922 53L1115 56" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1040 139L1115 56" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1040 139L1163 202" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1040 139L1019 260" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1040 139L914 221" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M914 221L1019 260" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1115 56L1163 202" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M1163 202L1019 260" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M914 221L733 230" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M814 130L733 230" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M814 130L763 38" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<path d="M763 38L922 53" stroke="#0071e3" stroke-width="2" opacity="0.35" fill="none"/>
+<circle cx="814" cy="130" r="34" fill="#0071e3" opacity=".1"/><circle cx="814" cy="130" r="23" fill="#0071e3" stroke="white" stroke-width="3"/><circle cx="922" cy="53" r="24" fill="#00a6ad" opacity=".1"/><circle cx="922" cy="53" r="13" fill="#00a6ad" stroke="white" stroke-width="3"/><circle cx="1040" cy="139" r="39" fill="#7854db" opacity=".1"/><circle cx="1040" cy="139" r="28" fill="#7854db" stroke="white" stroke-width="3"/><circle cx="914" cy="221" r="28" fill="#0071e3" opacity=".1"/><circle cx="914" cy="221" r="17" fill="#0071e3" stroke="white" stroke-width="3"/><circle cx="1115" cy="56" r="25" fill="#00a6ad" opacity=".1"/><circle cx="1115" cy="56" r="14" fill="#00a6ad" stroke="white" stroke-width="3"/><circle cx="1163" cy="202" r="23" fill="#7854db" opacity=".1"/><circle cx="1163" cy="202" r="12" fill="#7854db" stroke="white" stroke-width="3"/><circle cx="1019" cy="260" r="21" fill="#0071e3" opacity=".1"/><circle cx="1019" cy="260" r="10" fill="#0071e3" stroke="white" stroke-width="3"/><circle cx="733" cy="230" r="19" fill="#00a6ad" opacity=".1"/><circle cx="733" cy="230" r="8" fill="#00a6ad" stroke="white" stroke-width="3"/><circle cx="763" cy="38" r="20" fill="#7854db" opacity=".1"/><circle cx="763" cy="38" r="9" fill="#7854db" stroke="white" stroke-width="3"/></svg>

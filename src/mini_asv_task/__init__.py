@@ -1,10 +1,11 @@
 """MiniASV course task. Torch is only needed when learning is requested."""
 from marinerobolab import Task
+from simulation.environment.sea_state import SeaState
 from .course import CourseEnv
 from .nomoto import Nomoto
 from .experiment import plot, run
 
-__all__ = ["TASK_ID", "TASK", "CourseEnv", "Nomoto", "run", "plot"]
+__all__ = ["SeaState", "TASK_ID", "TASK", "CourseEnv", "Nomoto", "run", "plot"]
 
 TASK_ID = "MiniASV-Course-v0"
 

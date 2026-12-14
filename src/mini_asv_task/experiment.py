@@ -26,8 +26,8 @@ class CourseResult:
         plot({self.name: self}, path)
 
 
-def run(controller="PID", *, seed=42, model=MODEL, **params):
-    """Run PID, ADRC, MPC or a custom controller with a stateless acceleration model."""
+def run(controller="PID", *, seed=42, model=MODEL, plant_model=None, sea=None, **params):
+    """Override plant_model to test mismatch without changing the MPC predictor."""
     if type(seed) is not int or seed < 0:
         raise ValueError("Expected a non-negative integer seed")
     if isinstance(controller, str):
@@ -37,7 +37,7 @@ def run(controller="PID", *, seed=42, model=MODEL, **params):
         name, method = controller.__name__, Rudder(controller(**params))
     else:
         raise TypeError("Pass a controller name or class")
-    plant = Course(seed, model=model)
+    plant = Course(seed, model=model if plant_model is None else plant_model, sea=sea)
     trial = run_controller(plant, method, dt=DT, max_steps=STEPS)
     return CourseResult(name, seed, plant.rows, trial.metrics())
 
