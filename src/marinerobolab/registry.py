@@ -18,13 +18,14 @@ class Task:
     train: Callable[[list[str]], None] | None = None
     play: Callable[[list[str]], None] | None = None
     env_cfg: Callable[[], EnvCfg] | None = None
+    benchmark: Callable[[list[str]], None] | None = None
 
     def __post_init__(self):
         if not callable(self.make_env):
             raise TypeError("make_env must be callable")
-        for fn in (self.train, self.play, self.env_cfg):
+        for fn in (self.train, self.play, self.env_cfg, self.benchmark):
             if fn is not None and not callable(fn):
-                raise TypeError("train, play and env_cfg must be callable when provided")
+                raise TypeError("Task hooks must be callable when provided")
 
 
 _local: dict[str, Task] = {}

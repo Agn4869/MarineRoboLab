@@ -9,7 +9,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list-envs", help="list installed task plugins")
     commands.add_parser("inspect", help="list environment terms").add_argument("task_id")
-    for command in ("train", "play"):
+    for command in ("train", "play", "benchmark"):
         sub = commands.add_parser(command)
         sub.add_argument("task_id")
         sub.add_argument("options", nargs=argparse.REMAINDER)
