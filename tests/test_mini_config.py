@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_task_registration(monkeypatch):
     monkeypatch.setattr(lab.registry, "_local", {})
+    monkeypatch.setattr(lab.registry, "_plugins", lambda: [])
     lab.register_task(TASK_ID, TASK)
     env = lab.make(TASK_ID, seed=7)
     obs, _ = env.reset()

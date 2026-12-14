@@ -35,8 +35,12 @@ def main(argv):
         env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(SIM), env.get("PYTHONPATH")]))
         return subprocess.call([sys.executable, str(DEMOS[argv[1]]), *argv[2:]], env=env)
     else:
-        from mini_asv_task import TASK_ID, TASK
-        lab.register_task(TASK_ID, TASK)
+        import armsauv_task
+        import mini_asv_task
+        installed = lab.list_tasks()
+        for module in (armsauv_task, mini_asv_task):
+            if module.TASK_ID not in installed:
+                lab.register_task(module.TASK_ID, module.TASK)
         return cli(argv)
 
 

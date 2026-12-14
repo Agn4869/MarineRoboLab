@@ -2,7 +2,11 @@
 
 框架只依赖 Python 3.10+ 标准库。任务包自行管理动力学、训练器和仿真依赖。安装时请使用同一个 Python 环境。下面的命令从两个仓库所在的父目录运行，使用支持任务注册的版本。
 
-## 第一个任务 · AUV 定深
+## 本库的离线任务
+
+在 MarineRoboLab 根目录执行 `python -m pip install . ./src/simulation ./src`。用 `marinerobolab list-envs` 查看 [MiniASV-Course-v0](mini-course/README.md) 和 [ArmsAUV-Depth-v0](armsauv-depth/README.md)。这两个任务提供 inspect、benchmark 和 Python make 接口。仅安装核心不会自动安装离线插件。
+
+## 外部案例 · AUV 定深
 
 ```bash
 git clone https://github.com/Agn4869/MarineRoboLab.git

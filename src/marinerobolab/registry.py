@@ -19,6 +19,7 @@ class Task:
     play: Callable[[list[str]], None] | None = None
     env_cfg: Callable[[], EnvCfg] | None = None
     benchmark: Callable[[list[str]], None] | None = None
+    description: str = ""
 
     def __post_init__(self):
         if not callable(self.make_env):

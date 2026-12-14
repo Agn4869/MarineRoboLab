@@ -18,6 +18,7 @@ MarineRoboLab/
 ├── src/                       实际实现
 │   ├── marinerobolab/         公共框架，负责注册任务、执行闭环和统计指标
 │   ├── mini_asv_task/         MiniASV 任务，组合航线、控制器和训练流程
+│   ├── armsauv_task/          水下机器人定深任务、PID 搜索和验证
 │   ├── simulation/            数值模型、传感器、制导与通用控制算法
 │   ├── learning/              模型预测与 MPC 实验
 │   ├── rl/                    强化学习任务、TD3 训练器与策略评估
@@ -105,7 +106,23 @@ python examples/run_lab.py list-demos
 python examples/run_lab.py benchmark MiniASV-Course-v0 --output runs/mini
 ```
 
-`list-envs` 显示已注册的任务。源码启动器会加载 MiniASV。单独执行 `pip install -e .` 安装的是 [公共核心](src/marinerobolab)，随后用 `marinerobolab list-envs` 查看已安装的外部任务插件。只安装核心时，插件列表可以为空。
+### 把任务装到命令行
+
+上述源码入口会加载 MiniASV 和 ArmsAUV。希望在仓库以外运行时，在根目录安装核心、本地 simulation 包和离线任务插件。三个路径放在同一条安装命令里。
+
+```bash
+python -m pip install . ./src/simulation ./src
+marinerobolab list-envs
+marinerobolab inspect ArmsAUV-Depth-v0
+marinerobolab benchmark ArmsAUV-Depth-v0 --output runs/depth
+marinerobolab benchmark MiniASV-Course-v0 --set PID.kp=25 --output runs/course
+```
+
+[ArmsAUV 定深、超调和 PID 参数搜索](docs/armsauv-depth/README.md) · [任务插件清单](src/pyproject.toml) · [接入自己的任务](docs/tasks.md)
+
+只安装 `pip install .` 时，核心依旧只依赖标准库，任务列表可以为空。上面的离线任务安装包含经典控制器。要在安装版运行 MiniASV 的 `--learn`，还需在仓库根目录执行 `python -m pip install torch ./src/rl`。
+
+### 原有示例
 
 `list-demos` 显示离线脚本。旧脚本保留自己的仿真循环和参数，统一入口通过子进程启动它们。
 

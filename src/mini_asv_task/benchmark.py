@@ -59,9 +59,13 @@ def main(argv=None):
     output.mkdir(parents=True, exist_ok=True)
     (output / "controllers.json").write_text(json.dumps(settings, indent=2, allow_nan=False))
     if args.learn:
-        import torch
-        from . import prediction
-        from . import td3
+        try:
+            import torch
+            from . import prediction, td3
+        except ModuleNotFoundError as exc:
+            if exc.name not in ("torch", "marine_rl"):
+                raise
+            parser.error("--learn requires PyTorch and the local package ./src/rl")
         torch.set_num_threads(1)
         predictor = prediction.train()["lstm"]
         agent = td3.train()

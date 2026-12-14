@@ -8,7 +8,13 @@ import math
 
 import numpy as np
 
+from simulation.control.adrc_armsauv import (
+    DepthADRCControllerArmsAUV,
+    DepthADRCSigmoidControllerArmsAUV,
+    DepthADRCSMCControllerArmsAUV,
+)
 from simulation.control.command_levels import DepthReference
+from simulation.control.depth_pid_armsauv import DepthPIDControllerArmsAUV
 from simulation.dynamics.armsauv_longitudinal import (
     ArmsAUVLongitudinalModel,
     ArmsAUVLongitudinalState,
@@ -30,6 +36,26 @@ class DepthControlTrajectoryArmsAUV:
     stern_angle_rad: np.ndarray
     desired_pitch_rad: np.ndarray
     estimated_disturbance_deg_s2: np.ndarray
+
+
+def controllers(pid=None, adrc=None):
+    """Return fresh controllers with their concise display names."""
+    return {
+        'PID': DepthPIDControllerArmsAUV(**(pid or {})),
+        'ADRC': DepthADRCControllerArmsAUV(adrc),
+        'ADRC-S': DepthADRCSigmoidControllerArmsAUV(adrc),
+        'ADRC-SMC': DepthADRCSMCControllerArmsAUV(adrc),
+    }
+
+
+def sensor_model(seed):
+    """Return the common reproducible simulated sensor configuration."""
+    return ArmsAUVSensorModel(
+        depth_std_m=0.01,
+        pitch_std_rad=math.radians(0.2),
+        pitch_rate_std_rad_s=math.radians(0.1),
+        seed=seed,
+    )
 
 
 def simulate_depth_controller_armsauv(

@@ -1,0 +1,42 @@
+{
+  "tuning_seeds": [
+    20,
+    21,
+    22
+  ],
+  "holdout_seeds": [
+    81,
+    82,
+    83
+  ],
+  "target_depth_m": 3.0,
+  "ki": 0.0,
+  "max_variation_rad": 15.0,
+  "selected_on_tuning": {
+    "kp": 0.12,
+    "kd": 0.5,
+    "derivative_filter_n": 1.0,
+    "mean_rmse_m": 1.0937948226601526,
+    "max_overshoot_m": 0.004445693124990324,
+    "mean_variation_rad": 6.7576503080198185,
+    "worst_settling_s": 12.700000000000001
+  },
+  "baseline_holdout": {
+    "kp": 0.12,
+    "kd": 0.08,
+    "derivative_filter_n": 5.0,
+    "mean_rmse_m": 1.356178630576073,
+    "max_overshoot_m": 1.9311305911155143,
+    "mean_variation_rad": 6.263977872687636,
+    "worst_settling_s": null
+  },
+  "selected_holdout": {
+    "kp": 0.12,
+    "kd": 0.5,
+    "derivative_filter_n": 1.0,
+    "mean_rmse_m": 1.0937714112304884,
+    "max_overshoot_m": 0.002565894769595456,
+    "mean_variation_rad": 6.8922474517412775,
+    "worst_settling_s": 12.65
+  }
+}

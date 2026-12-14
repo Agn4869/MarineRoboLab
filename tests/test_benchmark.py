@@ -38,3 +38,11 @@ def test_no_silent_ranking_of_failures():
     with pytest.raises(ValueError, match="failed"):
         lab.benchmark(Broken, {"a": lambda: lab.PolicyController(lambda _: 0)},
                       seeds=[0], dt=.5, steps=10)
+
+
+@pytest.mark.parametrize("sample", [lab.Sample(.2, 0, 0, 0), lab.Sample(.1, 0, float("nan"), 0)])
+def test_external_trace_validation(sample):
+    def evaluate(name, seed):
+        return None, lab.ControlRun(.1, (sample,), "step_limit")
+    with pytest.raises(ValueError, match="time grid"):
+        lab.benchmark_runs(evaluate, ["demo"], seeds=[4], dt=.1, steps=1)
