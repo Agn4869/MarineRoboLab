@@ -1,9 +1,10 @@
-# learning：学习模型与预测控制
+# 动力学学习与预测控制
 
-`learning` 是可选 ROS 2 包，用来隔离黑箱模型、PINN 和 MPC。基础仿真仍由
-`simulation` 提供，因此没有安装 PyTorch 时，传统控制路线完全不受影响。
+[MarineRoboLab](../../README.md) / [源码](../) / `learning`
 
-## 1. 为什么单独成包
+`learning` 提供数据驱动模型和 MPC 实验接口。基础船模由 [simulation](../simulation/) 提供，传统控制器可以在没有 PyTorch 的环境中运行。
+
+## 为什么单独成包
 
 传统控制和智能控制解决的问题不同：
 
@@ -20,7 +21,7 @@ Path/local reference + estimated state → MPC → actuator command
 两条路线最终都向同一艘船发送船型专用命令。它们不共享内部算法，只共享明确的
 状态、参考量和执行器边界。
 
-## 2. 最小动力学契约
+## 最小动力学契约
 
 物理模型、参数模型、黑箱 MLP 和完整 PINN 都应提供：
 
@@ -38,7 +39,7 @@ acceleration(velocity_frd, command)
 输入命令不强制统一。S175 可以使用 PWM 和舵角，Otter 可以使用左右推进器转速。
 这样既能替换预测模型，又不会制造不真实的 PWM→力统一转换。
 
-## 3. 当前已经迁移
+## 已支持的功能
 
 ```text
 learning/prediction/model_package.py
@@ -58,7 +59,7 @@ learning/control/shooting_mpc.py
 物理/参数分支；历史适配器也是这个行为。完整 PINN 需要加载 `best_model.pt` 和训练时
 的网络结构，后续必须单独迁移和验证，不能混用名称。
 
-## 4. 当前没有迁移
+## 尚未提供的功能
 
 - PINN、MLP 的训练脚本和数据集；
 - `best_model.pt` 的神经残差推理；
@@ -68,16 +69,8 @@ learning/control/shooting_mpc.py
 
 这些内容只有在接口和计算时间验证清楚后才进入主仓。
 
-## 5. 推荐 S175 模型包
+## S175 参数约定
 
-当前外部参考包为：
+外部参考包 `s175_chapter6_exact_asv_v_ls_anchor_train20` 采用最小二乘初始化，再用物理约束和锚点细化参数。该参数包需自行提供。
 
-```text
-C:\Users\WangHR\Desktop\ASV_PINN\99_历史实验归档\
-ASV_PINN_Unified_旧工作台_20260617\runs\
-s175_chapter6_exact_asv_v_ls_anchor_train20
-```
-
-这个包声明 `v_dataset_to_negative_asv` 数据映射。导出的参数已经按 ASV/FRD 语义整理，
-运行时不应再次翻转横荡速度。它属于“LS 初始化和锚定后的 PINN 参数细化”，不能描述
-成无先验从零辨识。
+导出时已按 `v_dataset_to_negative_asv` 将横荡速度转到 ASV/FRD 坐标约定。运行时再次取反会导致横荡方向错误。

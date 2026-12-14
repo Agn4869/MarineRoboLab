@@ -1,10 +1,8 @@
-# marine_interfaces：跨包 ROS 2 接口
+# ROS 2 消息与服务
 
-> 当前状态：正式 `ament_cmake` 接口包，参加 `colcon build`。
+[MarineRoboLab](../../README.md) / [源码](../) / `interfaces`
 
-该包只保存多个 ROS 2 包共同使用的 `msg`、`srv` 和 `action`，不保存算法、设备驱动
-或 ROS 节点。接口优先使用 SI 单位和明确坐标系；PWM、串口帧和旧匿名数组只允许
-出现在边界适配器中。
+`marine_interfaces` 集中定义各包共享的消息、服务和动作。通过 `ament_cmake` 构建。接口使用 SI 单位并注明坐标系，PWM、串口帧和旧数组格式由设备适配器转换。
 
 ## 当前接口
 

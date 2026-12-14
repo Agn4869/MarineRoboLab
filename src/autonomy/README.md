@@ -1,9 +1,8 @@
-# autonomy：单船自主航行算法
+# 自主航行模块规划
 
-> 当前状态：仅建立职责边界，尚未创建 ROS 2 包，不参加 `colcon build`。
+[MarineRoboLab](../../README.md) / [源码](../) / `autonomy`
 
-`autonomy` 保存仿真船和真实船都能复用的自主航行算法。算法只处理明确的物理量，
-不直接访问 S175 动力学、GPIO、串口、Matplotlib 或仿真循环。
+此目录仅记录设计，尚未创建 ROS 2 包。现有制导与控制实现位于 [simulation](../simulation/)。计划中的 `autonomy` 只接收船舶状态和任务目标，供仿真与实船共用。
 
 ## 未来职责
 

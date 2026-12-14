@@ -1,16 +1,12 @@
-# simulation：船舶与世界仿真
+# 船舶动力学与仿真
 
-`simulation` 是包含纯 Python 数值仿真和 ROS 2 节点的包。离线航迹对比见[根目录说明](../../README.md)。
+[MarineRoboLab](../../README.md) / [源码](../) / `simulation`
 
-它负责：
+`simulation` 根据执行器指令计算船体加速度，再积分得到速度和位姿。环境模型和传感器据此生成观测。可用 Python 离线运行，也可以接入 ROS 2。
 
-```text
-执行器命令
-→ 船舶动力学加速度
-→ 运动学和数值积分
-→ Ground Truth
-→ 环境、仿真传感器和 ROS 边界
-```
+[最小闭环](#最小完整闭环) · [航点演示](#浏览器点选航点的单船实时演示) · [海况模型](../../docs/sea-states.md) · [状态估计](#armsauv-状态估计)
+
+命令示例假设仓库位于 `~/marine_ros2_ws`。若克隆到其他位置，请换成实际路径。
 
 ## 与 PathFollowing.slx 的对应关系
 

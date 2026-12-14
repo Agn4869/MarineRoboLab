@@ -1,16 +1,15 @@
-# Faheem/APOR Bow-Wing AUV Mini Demo
+# Bow-Wing AUV 操纵性仿真
 
-这个目录是临时“小盒子”，只用于复现和查看 `C:\Users\WangHR\Desktop\faheem` 中可吸收的 bow-wing AUV 操纵性模型。
-暂时不接 ROS 节点，也不和 S175、ArmsAUV 主模型混在一起。
+运行 Faheem/APOR 模型的俯仰和偏航试验，生成两张响应曲线。示例独立运行，无需启动 ROS 2 节点。
 
-## 运行
+## 在仓库根目录运行
 
 ```bash
-cd ~/marine_ros2_ws/src/simulation
+cd src/simulation
 PYTHONPATH=. python3 examples/faheem_bowwing_demo/run_demo.py
 ```
 
-输出：
+## 输出文件
 
 ```text
 examples/faheem_bowwing_demo/output/demo.log

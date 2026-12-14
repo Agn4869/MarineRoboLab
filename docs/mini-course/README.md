@@ -1,4 +1,6 @@
-# v0.3 开发版 · 同一条航线上比较五种控制器
+# MiniASV 航线跟踪
+
+在相同航线和扰动下比较 PID、ADRC、MPC、LSTM 和 TD3。先检查跟踪误差，再比较舵角变化。
 
 [框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../src/mini_asv_task/course.py) · [经典控制与预测控制](../../src/mini_asv_task/methods.py) · [TD3 训练](../../src/mini_asv_task/td3.py)
 

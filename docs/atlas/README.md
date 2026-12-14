@@ -1,8 +1,10 @@
-# 18 项算法实验
+# 控制与规划算法实验
+
+这里收录 18 项实验。每篇报告都列出运行方法、对照结果和适用范围。
 
 [仓库主页](../../README.md) · [运行入口](../../examples/atlas.py) · [逐场景数据](data/) · [自动测试](../../tests/test_atlas.py)
 
-想减少航迹误差，先看[反步法](Backstepping.md)。想从离线数据构造控制器，比较 [DeePC](DeePC.md) 和 [Koopman MPC](Koopman.md)。想知道强化学习为什么需要基线，可以并排看 [PPO 直接控舵](PPO.md)和 [PPO 调 PID](RL-PID.md)。
+想减少航迹误差，先看[反步法](Backstepping.md)。想从离线数据构造控制器，比较 [DeePC](DeePC.md) 和 [Koopman MPC](Koopman.md)。想知道强化学习为什么需要基线，可以并排看 [PPO 直接控舵](PPO.md) 和 [PPO 调 PID](RL-PID.md)。
 
 <a id="run"></a>
 ## 运行与修改

@@ -1,8 +1,10 @@
-# ArmsAUV 定深实验
+# ArmsAUV 定深控制
+
+比较不同参数下的深度误差和超调量。先用 PID 跑一次，再改变目标深度或切换到 ADRC。
 
 [任务入口](../../src/armsauv_task/__init__.py) · [评测](../../src/armsauv_task/benchmark.py) · [参数搜索](../../src/armsauv_task/tune.py) · [原始闭环](../../src/simulation/simulation/diagnostics/depth_control_armsauv.py) · [回归测试](../../tests/test_armsauv_task.py)
 
-## 只想改参数
+## 调整 PID 参数
 
 在仓库根目录运行 `python examples/depth.py`。直接编辑[这个示例](../../examples/depth.py)里的参数即可。已安装任务包时，自己的 Python 文件只需以下几行。
 

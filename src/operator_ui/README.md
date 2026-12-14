@@ -1,7 +1,10 @@
-# MarineRoboLab · 二维上位机
+# 二维上位机
 
-`marine_operator_ui` 是一个轻量 ROS 2 浏览器上位机。ROS 节点在 WSL 中运行，本机浏览器访问
-`http://127.0.0.1:8765`。它不依赖 PyQt、地图 API、账号、API Key 或外部网络。
+[MarineRoboLab](../../README.md) / [源码](../) / `operator_ui`
+
+使用 `marine_operator_ui` 查看多船位置、设置航点和跟踪任务进度。启动 WSL 中的 ROS 2 节点后，在本机打开 [浏览器控制台](http://127.0.0.1:8765/)。基础地图可离线使用，无需账号。
+
+命令示例假设仓库位于 `~/marine_ros2_ws`。若克隆到其他位置，请换成实际路径。
 
 ## 当前功能
 

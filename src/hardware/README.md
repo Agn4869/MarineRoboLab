@@ -1,9 +1,10 @@
-# marine_hardware：真实船舶硬件适配
+# 船载硬件接口
 
-> 当前状态：最小 ROS 2 Python 包，参加 `colcon build`。
+[MarineRoboLab](../../README.md) / [源码](../) / `hardware`
 
-`hardware` 负责树莓派上的传感器、执行器和安全接口。它不包含水动力方程、路径规划、
-LOS 或强化学习算法。
+`marine_hardware` 在树莓派上连接传感器和执行器，并处理安全接口。它是可用 `colcon build` 构建的 ROS 2 Python 包。路径规划和控制算法由上层模块提供。
+
+命令示例假设仓库位于 `~/marine_ros2_ws`。若克隆到其他位置，请换成实际路径。
 
 ## 当前结构
 
