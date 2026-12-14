@@ -33,14 +33,14 @@ input{accent-color:#66f5dc}
 .routes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
 .routes a{background:white;border:1px solid var(--line);padding:17px 20px;border-radius:14px;font-size:17px}
 .routes small{display:block;margin-bottom:5px;letter-spacing:.8px}
-.routes a[aria-current=true]{background:#075ed2;color:white;border-color:#075ed2}
+.routes a[aria-current=true]{background:#006c87;color:white;border-color:#006c87}
 .routes a[aria-current=true] small{color:#dbf8ff}
 #lesson{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:30px}
 #lesson div{min-width:0}
 #lesson a{color:var(--blue);margin-right:16px;display:inline-block}
 #lesson pre{margin-bottom:0}
 #lesson p:last-child{margin-bottom:0}
-#lesson code{color:#0759b3}
+#lesson code{color:#006c87}
 @media(max-width:900px){
 .deck{grid-template-columns:1fr}
 .routes{grid-template-columns:1fr 1fr}

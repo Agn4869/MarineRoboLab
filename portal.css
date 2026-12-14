@@ -1,0 +1,71 @@
+:root{--blue:#006c87;--ink:#092c40;--muted:#526b79;--line:#d7e4e8}
+body{background:#f3f7f8}
+[hidden]{display:none!important}
+.brand b,.credit a,.guide{color:var(--blue)}
+#family{margin:0 auto;gap:clamp(12px,3vw,46px)}
+#family a{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;padding:24px 0;border-bottom:3px solid transparent}
+#family b{font-size:16px}
+#family a:hover,#family a[aria-current]{border-color:#008c98;color:#006577}
+.showcase{background:#062f43;display:grid;grid-template-columns:45% 55%;margin-top:28px;overflow:hidden;border-radius:22px;color:white}
+.lead{padding:clamp(26px,3.3vw,48px) 0 clamp(26px,3.3vw,48px) clamp(26px,3.3vw,48px);position:relative;z-index:1;align-self:center}
+.lead small{font:600 12px monospace;color:#7ff2df;letter-spacing:2px;white-space:pre}
+.lead h1{font-size:clamp(28px,3.28vw,44px);font-weight:700;letter-spacing:-1.6px;line-height:1.3;margin:16px 0;max-width:none}
+.lead p{color:#ceedf1;line-height:1.85;max-width:400px;margin:0 14px 25px 0}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.actions a{background:#ffffff10;border:1px solid #ffffff5e;color:white;border-radius:9px;padding:10px 18px;font-size:14px}
+.actions a:first-child{background:#70eed7;color:#083846;border-color:transparent}
+.actions a:hover{background:white;color:var(--ink)}
+.showcase figure{margin:0;position:relative;min-height:350px;background:#105d70}
+.showcase figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#062f43,transparent 32%),linear-gradient(transparent 74%,#041c32bd);pointer-events:none}
+#scene{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+figcaption{position:absolute;z-index:1;bottom:20px;right:24px;display:flex;align-items:center;gap:9px;color:white;font-size:13px;font-variant-numeric:tabular-nums}
+#caption{margin-right:8px;text-shadow:0 1px 4px #001828}
+figcaption button{width:36px;height:36px;border-radius:50%;padding:0;color:white;background:#04253961;font-size:18px;border:1px solid #ffffff80}
+figcaption button:hover{background:white;color:#063f50}
+#demo{margin-top:30px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.photos>*{border:1px solid var(--line);padding:0 0 18px;border-radius:16px;text-align:left;overflow:hidden;background:white;display:flex;flex-direction:column}
+.photos>*:hover{border-color:var(--blue);box-shadow:0 6px 18px #00456814}
+.photos img{width:100%;aspect-ratio:1.75;object-fit:cover}
+.photos strong{margin:16px 18px 5px;font-size:17px}
+.photos span{font-size:14px;color:var(--muted);margin:0 18px;font-weight:400}
+.credit{font-size:13px;color:var(--muted)}
+body:is([data-page=Studio],[data-page=Assets]) #projects :is(h2,.routes){display:none}
+@media(max-width:1060px){
+#family a span{display:none}
+.showcase{grid-template-columns:48% 52%}
+.actions a{font-size:13px;padding:9px 12px}
+}
+@media(max-width:800px){
+header .wrap{flex-wrap:wrap;padding-top:14px;gap:7px}
+#family{order:3;width:100%;justify-content:space-around}
+#family a{padding:8px 0}
+#family b{font-size:14px}
+.showcase{display:flex;flex-direction:column;margin-top:16px;border-radius:16px}
+.lead{padding:24px 22px 0;width:100%}
+.lead p{margin-bottom:16px;max-width:none;font-size:14px}
+.lead h1{margin:10px 0;font-size:clamp(23px,6vw,34px);letter-spacing:-1px}
+.showcase figure{min-height:0;aspect-ratio:1.62}
+.showcase figure:after{background:linear-gradient(#062f43,transparent 22%,transparent 71%,#041c32d9)}
+figcaption{font-size:12px;right:12px;bottom:10px;gap:6px}
+.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photos strong,.photos span{margin-inline:12px}
+.photos strong{font-size:15px}
+.photos span{font-size:13px}
+}
+@media(max-width:490px){
+.photos{grid-template-columns:1fr}
+.actions a{padding:8px 9px;font-size:12px}
+.lead{padding:20px 16px 0}
+.lead small{font-size:10px}
+}
+#preview{width:min(920px,96%);padding:20px;border:0;border-radius:18px}
+#preview img{display:block;width:100%;max-height:62vh;object-fit:contain;margin-top:14px;border-radius:10px}
+#preview h3{font-size:18px}
+#preview a{color:var(--blue)}
+#preview button{min-width:34px}
+@media(min-width:801px) and (max-width:1060px){
+.showcase figure{min-height:292px}
+.lead{padding-block:24px}
+.lead p{font-size:14px}
+}
