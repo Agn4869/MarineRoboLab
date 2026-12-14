@@ -43,7 +43,7 @@ flowchart TD
 
 ### 资产、模型和时钟由谁维护
 
-[在线近海试验区](https://fmu.agncode.top/) 提供独立网页体验。[六张实景图](https://agn4869.github.io/MarineRoboLab/simulation.html#display) 截自 AgnSim，裁去控制面板后压缩为 WebP。[场景资产目录](https://github.com/Agn4869/MarineRoboAssets/tree/main/assets/studio) 提供 17 个 OBJ 网格及其材质、来源与许可，网页截图和物理仿真结果需分别解读。
+[五张实景图](https://agn4869.github.io/MarineRoboLab/simulation.html#display) 截自 AgnSim，裁去控制面板后压缩为 WebP。[机器人资产目录](https://github.com/Agn4869/MarineRoboAssets/tree/main/assets/studio) 提供 9 个 OBJ 网格及其材质、来源与许可，网页截图和物理仿真结果需分别解读。
 
 [MarineRoboAssets](https://github.com/Agn4869/MarineRoboAssets/blob/main/README.zh-CN.md) 维护可复用的物理描述，已有 CAD、URDF 和 MuJoCo 资产示例。复用前检查 [NOTICE](https://github.com/Agn4869/MarineRoboAssets/blob/main/NOTICE.md)。建议从一个有来源的船型开始，并按以下约定做联调。当前没有验证同一船型已贯穿四库。
 

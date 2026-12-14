@@ -26,7 +26,7 @@ python main.py --config config/usv.yaml</pre>
     <p>Sim 回放把 S175 状态送入同一编码器，发布调用在本地截获。原点取北纬 30°、东经 120°，消息时间为教学模拟值；实际桥使用系统时间。</p></div>`,
   display: `<div><small>MarineRoboLab × MarineRoboStudio</small>
     <h3>同一艘船，两种显示方式</h3>
-    <p><a href="https://fmu.agncode.top/">打开 AgnSim 近海试验区 ↗</a>网页端可切换机型和视角。二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineRoboStudio 用于观察船体姿态与场景，源码访问受限。</p>
+    <p>网页端可切换机型和视角。二维上位机订阅 ROS 2 的 Odometry，显示位置、航向和历史航迹，用 Path 下发航线。三维站 MarineRoboStudio 用于观察船体姿态与场景，源码访问受限。</p>
     <p>Sim 页的斜视图是浏览器绘制的示意图。MQTT 到 ROS 2 的字段转换、三维站实时同步仍需联调，不能直接把 4321 当作 Odometry。</p>
     <a href="${lab}/tree/main/src/operator_ui">二维上位机 ↗</a>
     <a href="${lab}/blob/main/docs/integration.md#signals">坐标约定 ↗</a></div>
