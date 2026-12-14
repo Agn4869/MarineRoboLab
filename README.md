@@ -4,8 +4,17 @@
 
 *An open-source framework for marine robotics simulation, control, and reinforcement learning.*
 
+- **开发传统控制器** · 从 [PID 阶跃实验](examples/pid_speed.py) 开始，按[控制器开发指南](docs/controllers.md)编写控制律、初始化观测器和评估跟踪误差。无需训练、PyTorch 或 ROS 2。
 - **无人艇航迹跟踪** · 用 [S175 示例](src/simulation/examples/s175_path_following.py) 对比 LOS 和 ALOS，在 [二维回放](viewer/compare.py) 中查看航迹和横向误差。
 - **水下机器人定深** · 从 [强化学习任务](src/rl/README.md) 了解观测、动作和奖励如何定义，比较直接控制与深度参考规划。
+
+## 用独立任务包开发
+
+[安装与任务开发指南](docs/tasks.md) · [第一个外部案例 auv-rl-control-lab](https://github.com/Agn4869/auv-rl-control-lab)
+
+核心包提供任务发现、环境创建和单回合评估。AUV 案例在自己的仓库中注册动力学、TD3 训练和回放入口。只安装框架时无需 PyTorch 或 ROS 2，原有 ROS 2 包继续使用下面的构建流程。
+
+运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` 查看案例的观测、动作、奖励和终止条件。可通过[配置示例](docs/tasks.md)在单环境实验中替换各项。
 
 ## 三个项目如何配合
 

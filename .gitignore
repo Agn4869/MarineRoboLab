@@ -33,3 +33,6 @@ marine_map_data/
 # Secrets and machine-local configuration
 .env
 *.secret.*
+
+*.egg-info/
+dist/
