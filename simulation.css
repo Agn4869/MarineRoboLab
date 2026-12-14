@@ -1,0 +1,64 @@
+.breadcrumb{font-size:13px;color:var(--muted);margin:26px 0 12px}
+.breadcrumb a,nav a:first-child,#copy,#share{color:var(--blue)}
+h1{font-size:34px;margin:0}
+#share,#copy{font-size:13px;padding:7px 11px}
+.deck{display:grid;grid-template-columns:1.68fr 1fr;gap:20px;margin-top:22px}
+.ocean{padding:20px 24px;min-width:0;border-radius:20px;color:white;background:radial-gradient(ellipse at 56% 42%,#12678b,#083a64 57%,#062441);box-shadow:0 10px 24px #12355c15}
+.ocean .row:first-child{font-size:17px;font-weight:bold}
+.ocean span,.keys,.controls{font-weight:400;color:#c1e5f6;font-size:13px}
+.sea{position:relative;min-height:352px;flex:1}
+.switch{display:flex;padding:4px;border-radius:11px;background:#ecf3fa}
+.switch button,#speed{border:0;padding:6px 14px;font-size:14px;border-radius:8px;background:none;color:var(--muted)}
+.switch button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 6px #002c541a}
+.ocean .switch{background:#ffffff19}
+.ocean button,.ocean #speed{color:white}
+.keys{display:flex;justify-content:center;gap:24px;padding:7px 0 12px}
+.keys span:nth-child(2){color:#51ffe0}
+.keys span:last-child{color:#ffcf6c}
+.controls{border-top:1px solid #ffffff28;padding-top:14px;font-variant-numeric:tabular-nums}
+#play{color:#08375c;background:#66f5dc}
+input{accent-color:#66f5dc}
+.monitor{gap:16px}
+.monitor span,.fine,#score{font-size:13px;color:var(--muted)}
+.monitor .switch button{flex:1}
+#values{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#values strong{font-size:21px;font-variant-numeric:tabular-nums}
+.note{margin-top:18px;background:#edf6ff;border-radius:12px;padding:15px;font-size:14px}
+.note p{margin:4px 0 0;line-height:1.6}
+#json{height:256px;overflow:auto;font-size:13px;margin:9px 0;white-space:pre}
+.choose{border-top:1px solid var(--line);margin-top:auto;padding-top:16px}
+#law{font-size:13px}
+#score{margin-top:-10px}
+#projects{padding-top:24px}
+.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.routes a{background:white;border:1px solid var(--line);padding:17px 20px;border-radius:14px;font-size:17px}
+.routes small{display:block;margin-bottom:5px;letter-spacing:.8px}
+.routes a[aria-current=true]{background:#075ed2;color:white;border-color:#075ed2}
+.routes a[aria-current=true] small{color:#dbf8ff}
+#lesson{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:30px}
+#lesson div{min-width:0}
+#lesson a{color:var(--blue);margin-right:16px;display:inline-block}
+#lesson pre{margin-bottom:0}
+#lesson p:last-child{margin-bottom:0}
+#lesson code{color:#0759b3}
+@media(max-width:900px){
+.deck{grid-template-columns:1fr}
+.routes{grid-template-columns:1fr 1fr}
+#lesson{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:600px){
+.head{align-items:start;flex-direction:column}
+h1{max-width:none;font-size:25px}
+.ocean{padding:14px}.sea{min-height:300px}
+.keys{gap:12px}.keys span,.controls{font-size:11px}
+#speed{padding:4px}
+.routes a{padding:11px;font-size:14px}.routes small{font-size:10px;letter-spacing:0}
+#lesson{padding:16px}
+.switch button{padding:5px 8px}
+.ocean .row:first-child{font-size:14px}
+#values strong{font-size:18px}
+#law{padding:7px 1px}
+}
+@media(max-width:850px){
+nav a:last-child{display:inline;font-size:12px}
+}
