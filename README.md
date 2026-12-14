@@ -203,7 +203,7 @@ source install/setup.bash
 | 项目 | 负责什么 |
 |---|---|
 | MarineRoboLab（本库） | 算法、任务、参考模型、评测和轻量二维回放 |
-| [MarineRoboAssets](https://github.com/Agn4869/MarineRoboAssets) | 机器人几何、物理资产、版本与授权来源 |
+| [MarineRoboAssets](https://github.com/Agn4869/MarineRoboAssets) | [在线三维模型库](https://agn4869.github.io/MarineRoboAssets/)、物理资产、版本与授权来源 |
 | [MarineRoboSim](https://github.com/Agn4869/MarineRoboSim) | PVS 和 Simulink 教学模型、外部 FMU 运行及通信接口 |
 | [MarineRoboStudio](https://fmu.agncode.top/) | 在线近海试验区、三维交互和[场景图集](https://agn4869.github.io/MarineRoboLab/simulation.html#display)，源码私有 |
 
