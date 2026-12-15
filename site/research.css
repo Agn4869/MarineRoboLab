@@ -118,3 +118,16 @@ td:first-child,th:first-child{text-align:left}
 @media(max-width:460px){header nav a{padding:6px 3px;font-size:12px}header nav a[href="index.html"]{display:none}}
 #reader .lesson{display:block;background:#eaf4ff;border-radius:12px;margin-top:12px;padding:10px 12px;font-size:14px}
 #reader details{margin:12px 0;font-size:14px}
+
+/* Learning pages share the project's navigation and type palette. */
+:root{--ink:#10223a;--grey:#55667a;--blue:#065fbc;--shadow:0 8px 32px #15386208;--border:#e0e8f1}
+body{background:linear-gradient(180deg,#f6f9fe,#fff 680px);-webkit-font-smoothing:antialiased}
+header{background:transparent;box-shadow:none;border:none;max-width:1360px;width:94%;margin:0 auto;min-height:82px;padding-inline:0}
+header>.primary{background:#12283f}
+header nav a[aria-current]{color:#0458b2;background:#e3efff}
+header input[type=search]{background:white;border-color:var(--border)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2a7ce1;outline-offset:3px}
+@media(max-width:800px){
+ header{padding:14px 0 6px}
+ header nav{gap:4px}
+}

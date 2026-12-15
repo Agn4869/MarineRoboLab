@@ -46,12 +46,17 @@ function chart(u){
   let background=label(16,29,u.output,'start','#fff')+label(478,259,u.input,'end');
   for(let i=0;i<=4;i++){
     const y=207-151*i/4,v=lo+(hi-lo)*i/4;
-    background+=`<path d="M83 ${y}H465" stroke="#3b5f7b"/>`+label(75,y+5,Number(v.toPrecision(3)),'end');
+    background+=`<path d="M83 ${y}H465" stroke="#9ecaf0" opacity=".25"/>`+label(75,y+5,Number(v.toPrecision(3)),'end');
+    background+=`<path d="M${83+382*i/4} 56V207" stroke="#97cff3" opacity=".16" stroke-dasharray="3 5"/>`;
     background+=label(83+382*i/4,231,format(u.min+(u.max-u.min)*i/4));
   }
   // Break the polyline at the ±180° branch cut of the signed angle.
   const d=sample.map((y,i)=>(i===0||abs(y-sample[i-1])>270&&u.title.includes('折返')?'M':'L')+(83+382*i/400)+' '+Y(y)).join('');
-  svg.innerHTML=background+`<path d="${d}" fill="none" stroke="#56e7d1" stroke-linejoin="round" stroke-width="3"/><g id="cross"></g>`;
+  // Leave discontinuous functions unfilled across the jump.
+  const area=d.includes('M',1)?'':`<defs><linearGradient id="wash" x2="0" y2="1">
+    <stop stop-color="#51e8da" stop-opacity=".32"/><stop offset="1" stop-color="#51e8da" stop-opacity=".025"/>
+  </linearGradient></defs><path fill="url(#wash)" d="${d}L465 207H83Z"/>`;
+  svg.innerHTML=background+area+`<path d="${d}" fill="none" stroke="#56e7d1" stroke-linejoin="round" stroke-width="3"/><g id="cross"></g>`;
   graphView={X,Y};
 }
 function update(){
@@ -92,7 +97,15 @@ function render(){
   }else if(by('example').getBoundingClientRect().top<0)window.scrollTo(0,0);
   prevChapter=c;
   by('chapter').textContent=nameOf(c);
-  by('question').textContent=c.question;
+  const question=by('question');
+  question.textContent=c.question;
+  // Keep the second clause together on narrow screens when it fits.
+  const comma=c.question.indexOf('，');
+  if(comma>=0){
+    const clause=document.createElement('span');
+    clause.textContent=c.question.slice(comma+1);
+    question.replaceChildren(c.question.slice(0,comma+1),clause);
+  }
   by('brief').textContent=u.why;
   by('intro').textContent=c.overview;
   by('explain').open=false;
