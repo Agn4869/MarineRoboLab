@@ -140,6 +140,9 @@ function stop(){
 function read(id,story=null){
   stop();
   selected=lookup.get(id);
+  if(!timeline && location.hash.startsWith('#map/') && location.hash!=='#map/'+id){
+    history.replaceState(null,'',selected?'#map/'+id:'#map');
+  }
   path=story;
   if(selected && (path || selected.year>years[+$('year').value]))$('year').value=years.length-1;
   $('reader').hidden=!selected;
@@ -150,6 +153,12 @@ function read(id,story=null){
     $('reader').innerHTML='<div class="row"><b style="color:'+n.color+'">'+n.label+' · '+n.year+'</b><button id="close">收起 ×</button></div>'+
       '<h3>'+n.q+'</h3><p>'+n.body+'</p><span>注意　'+n.caution+'</span><div class="row"><a target="_blank" rel="noopener" href="'+url+'">阅读原文 ↗</a><a href="#sea">看案例 →</a></div>'+
       (path?'<div class="row"><button id="prev">上一步</button><span>'+(i+1)+' / '+path.ids.length+'</span><button id="next">'+(i===path.ids.length-1?'完成':'下一步')+'</button></div>':'');
+    const relatedLessons=lessons.filter(l=>l.ids.includes(id));
+    for(const l of relatedLessons){
+      const a=document.createElement('a');
+      a.className='lesson';a.href='theory.html#'+l.id;a.textContent='交互讲解 · '+l.name+' →';
+      $('reader').append(a);
+    }
     $('close').onclick=()=>read(null);
     if(path){
       $('prev').disabled=i===0;
@@ -192,7 +201,7 @@ $('play').onclick=()=>{
   $('play').textContent='Ⅱ';$('play').ariaLabel='暂停';
 };
 function page(){
-  const mode=location.hash.slice(1)||'map';
+  const [mode,id]=(location.hash.slice(1)||'map').split('/');
   timeline=mode==='timeline';
   $('atlas').hidden=mode==='sea';$('sea').hidden=mode!=='sea';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+mode?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -201,7 +210,10 @@ function page(){
   document.title=(mode==='sea'?'海况与扰动':$('title').textContent)+' · MarineRoboLab';
   $('intro').textContent=timeline?'按文献年份看六条技术线。早期年份压缩显示。点一个圆，看看它解决了什么问题。':'从一次偏航出发，探索 32 个知识点。点圆看解释，滚轮缩放，拖动画布。也可以沿专题逐步点亮。';
   $('key').textContent='颜色表示技术方向，连线表示学习关联。年份来自所引论文、预印本或教材，圆大小不代表引用量。';
-  stop();resize();draw();center();window.scrollTo(0,0);
+  stop();resize();
+  if(mode==='map' && lookup.has(id))read(id);
+  else{draw();center();}
+  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',page);
 $('query').oninput=()=>{

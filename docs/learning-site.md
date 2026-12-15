@@ -54,3 +54,13 @@ python -m pytest -q viewer
 两张图共用 `site/knowledge.js`。条目包含稳定 ID、主题组号、名称、所引版本年份、DOI 或链接、问题、原理、适用边界与关联 ID。连线表示阅读联系，不推断引用或因果。增加条目时检查 `site/research.js` 的时间刻度和专题路线，复查时间线标签间距。年份按所选资料标注。
 
 [海况与扰动](sea-states.md)使用独立快照 `site/studies.js`。重新生成后，核对网页下方三段解读和文档中的数值。
+
+## 理论学习
+
+[交互课](https://agn4869.github.io/MarineRoboLab/theory.html) 参考 Fossen《Handbook of Marine Craft Hydrodynamics and Motion Control》第 2 版（2021）。按问题选讲，章节号用于延伸阅读。[作者目录和课件](https://github.com/cybergalactic/FossenHandbook) 中部分材料会更新到新版。
+
+从 [课程索引](../site/lessons.js) 查找课程 ID、章节、知识点和源码位置。[讲义](../site/theory.js) 定义问题、滑块范围、示例、解读和自测。[图示](../site/theory-lab.js) 用 JavaScript 在浏览器本地计算简化算例。Python 链接固定在所对照的版本，更新链接时要重新核对行号、单位、符号和公式假设。
+
+例如 `theory.html#los` 讲解向北直线的几何关系。点击 LOS 进入 `research.html#map/los`，节点卡片会按课程索引生成返回入口。知识图谱的年份沿用各节点所引文献的版本，可能早于交互课采用的教材版本。
+
+在根目录运行 `python -m pytest -q tests/test_theory.py`。跨语言数值对照需要 Node.js，网页运行本身不需要 Node.js。

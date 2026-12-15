@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理论学习 · MarineRoboLab</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="theory.css">
+<script defer src="knowledge.js"></script><script defer src="lessons.js"></script>
+<script defer src="theory-lab.js"></script><script defer src="theory.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><img src="mark.svg" alt="">MarineRobo<b>Lab</b></a>
+<nav aria-label="学习导航"><a href="index.html">首页</a><a href="theory.html" aria-current="page">理论学习</a><a href="research.html#map">知识图谱</a><a href="research.html#timeline">运控演进</a><a href="research.html#sea">海况与扰动</a></nav>
+<a class="primary" href="index.html#lab">算法实验 ↗</a>
+</header>
+<main>
+<aside><small>MARINE DYNAMICS</small><h2>理论学习</h2><div id="toc"></div>
+<label>课程目录<select id="pick"></select></label>
+</aside>
+<article>
+<small id="part"></small>
+<h1 id="question"></h1><p id="lead"></p>
+<section class="lab">
+<figure><svg id="diagram" viewBox="0 0 520 324" role="img"></svg><figcaption id="legend"></figcaption></figure>
+<div class="settings"><div class="row"><h2>动手试试</h2><button id="reset">重置 ↺</button></div><div id="knobs"></div>
+<div id="result" aria-live="polite"></div></div>
+</section>
+<div class="try"><button id="preset"></button><span id="hint" aria-live="polite"></span></div>
+<div class="explain">
+<section><h2>从图到方程</h2><div id="equation"></div><p id="why"></p><p id="limit"></p></section>
+<section><h2>对照代码</h2><a id="src" target="_blank" rel="noopener"></a><p id="detail"></p><h3>在知识图谱中查看</h3><div id="nodes"></div></section>
+</div>
+<details id="quiz"><summary></summary><p></p></details>
+<div id="step"></div>
+<footer>理论参考 Thor I. Fossen 的 <a href="https://github.com/cybergalactic/FossenHandbook">Handbook of Marine Craft Hydrodynamics and Motion Control</a>（第 2 版，2021）。章节号指向相关读物。图示与算例由 MarineRoboLab 编写，参数仅供教学。作者的在线课件可能已更新版本。</footer>
+</article></main>
+</body></html>
