@@ -66,3 +66,40 @@ def test_teaching_values(widgets):
     assert rudder == f'{command:.1f}°'
     assert depth == '4.40 m'
     assert rate == f'{.4 * 12 * (1-math.exp(-1)):.2f} °/s'
+
+
+def test_handbook_index_and_examples():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js needed for handbook calculations")
+    script = r"""
+    const fs = require('fs');
+    const src = ['knowledge','lessons','handbook-data'].map(
+        name=>fs.readFileSync('site/'+name+'.js','utf8')).join('\n');
+    console.log(require('vm').runInNewContext(src + `
+      const ids=new Set(notes.map(n=>n[0]));
+      for(const c of chapters){
+        if(!lessons.some(l=>l.id===c.lab)||!c.nodes.every(n=>ids.has(n)))throw Error(c.id);
+        if(c.units.length!==8)throw Error(c.id);
+        for(const u of c.units){
+          if(!(u.min<=u.start&&u.start<=u.max&&u.min<u.max))throw Error(u.title);
+          for(let k=0;k<=400;k++){
+            if(!Number.isFinite(u.calc(u.min+k*(u.max-u.min)/400)))throw Error(u.title);
+          }
+        }
+      }
+      const value=(c,j,x)=>chapters[c-1].units[j-1].calc(x);
+      JSON.stringify({chapters:chapters.map(c=>[c.id,c.source]),
+        checks:[value(6,2,1),value(7,2,8),value(10,6,1),value(12,3,5),
+                value(13,4,2),value(14,6,30),value(19,6,-2),value(20,5,25)]})
+    `))
+    """
+    data = json.loads(subprocess.check_output([node, "-e", script], cwd=ROOT))
+    expected = [str(n) for n in range(1, 17)] + list("ABCDX")
+    assert [c[0] for c in data['chapters']] == expected
+    for _, source in data['chapters']:
+        path = (ROOT / 'src/mini_asv_task' / source[5:] if source.startswith('mini:')
+                else ROOT / 'src/simulation/simulation' / source)
+        assert path.is_file()
+    assert data['checks'] == pytest.approx([
+        2000 * math.pi / 3, 3 * (1 - math.exp(-1)), 3.3, -15, .5, 4.5, 9, 2])

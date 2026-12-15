@@ -147,6 +147,10 @@ el('pick').onchange=()=>location.hash=el('pick').value;
 function render(){
   const i=Math.max(0,lessons.findIndex(l=>l.id===location.hash.slice(1)));
   const l=lessons[i],lesson=readings[l.id];
+  const back=new URLSearchParams(location.search).get('chapter');
+  const chapter=/^(?:[1-9]|1[0-6]|[ABCDX])-[1-8]$/.test(back||'') ? back : l.chapter.split(' ')[0]+'-1';
+  el('back').href='handbook.html#'+chapter;
+  el('back').textContent='返回章节';
   document.title=l.name+' · 理论学习 · MarineRoboLab';
   el('pick').value=l.id;
   document.querySelectorAll('#toc a').forEach((a,j)=>j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));

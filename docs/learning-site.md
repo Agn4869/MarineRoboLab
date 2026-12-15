@@ -64,3 +64,9 @@ python -m pytest -q viewer
 例如 `theory.html#los` 讲解向北直线的几何关系。点击 LOS 进入 `research.html#map/los`，节点卡片会按课程索引生成返回入口。知识图谱的年份沿用各节点所引文献的版本，可能早于交互课采用的教材版本。
 
 在根目录运行 `python -m pytest -q tests/test_theory.py`。跨语言数值对照需要 Node.js，网页运行本身不需要 Node.js。
+
+### 章节导读
+
+[章节入口](https://agn4869.github.io/MarineRoboLab/handbook.html) 按[作者的第二版目录](https://github.com/cybergalactic/FossenHandbook/tree/adcfd8c98ae0cab105c8cd166c003929d3315e25) 编排。链接如 `handbook.html#6-2` 表示第 6 章的第 2 个本站算例。A 至 D 为附录，X 为独立选读。编号与教材小节无关。
+
+在 `site/handbook-data.js` 维护章节、算例、图谱 ID 和源码路径。图示一次改变一个输入量，其余条件见图下说明。图谱按章节反向索引，原有 `theory.html` 图解链接仍可直接使用。

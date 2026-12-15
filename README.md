@@ -2,7 +2,7 @@
 
 <p align="center">在同一条航线上比较控制器，观察无人艇如何跟踪目标、修正误差。</p>
 
-<p align="center"><a href="https://agn4869.github.io/MarineRoboLab/#lab">在线实验</a>　 · 　<a href="https://agn4869.github.io/MarineRoboLab/theory.html">理论学习</a>　 · 　<a href="DEVELOPMENT.md">开发指南</a></p>
+<p align="center"><a href="https://agn4869.github.io/MarineRoboLab/#lab">在线实验</a>　 · 　<a href="https://agn4869.github.io/MarineRoboLab/handbook.html">理论学习</a>　 · 　<a href="DEVELOPMENT.md">开发指南</a></p>
 
 [![MiniASV 的东向跟踪误差和舵角，蓝线和绿线分别对应比例增益 38 和 25](cover.svg)](examples/course.py)
 
@@ -37,7 +37,7 @@ python examples/course.py
 
 - **控制器开发**　[调整 PID 和 ADRC](docs/tuning.md) · [接入自定义任务](docs/tasks.md) · [查看调用关系](DEVELOPMENT.md#flow)
 - **仿真案例**　[水下机器人定深](docs/armsauv-depth/) · [Nomoto 操纵模型](docs/nomoto/) · [海流与波浪](docs/sea-states.md)
-- **理论基础**　[船舶运动与控制交互课](https://agn4869.github.io/MarineRoboLab/theory.html) · [知识图谱](https://agn4869.github.io/MarineRoboLab/research.html#map)
+- **理论基础**　[船舶运动与控制交互课](https://agn4869.github.io/MarineRoboLab/handbook.html) · [知识图谱](https://agn4869.github.io/MarineRoboLab/research.html#map)
 - **算法学习**　[18 项实验报告](docs/atlas/) · [运控演进](https://agn4869.github.io/MarineRoboLab/research.html#timeline) · [强化学习](src/rl/)
 
 <a id="tests"></a>
