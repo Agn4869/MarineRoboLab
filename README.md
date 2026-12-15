@@ -36,6 +36,7 @@ python examples/course.py
 ## 继续探索
 
 - **控制器开发**　[调整 PID 和 ADRC](docs/tuning.md) · [接入自定义任务](docs/tasks.md) · [查看调用关系](DEVELOPMENT.md#flow)
+- **跨仓库案例**　[AUV 定深与 TD3 训练](docs/tasks.md#auv) · [LSTM 两种选舵方法](docs/atlas/LSTM-MPC.md#sequence)
 - **仿真案例**　[水下机器人定深](docs/armsauv-depth/) · [Nomoto 操纵模型](docs/nomoto/) · [海流与波浪](docs/sea-states.md)
 - **理论基础**　[船舶运动与控制交互课](https://agn4869.github.io/MarineRoboLab/handbook.html) · [知识图谱](https://agn4869.github.io/MarineRoboLab/research.html#map)
 - **算法学习**　[18 项实验报告](docs/atlas/) · [运控演进](https://agn4869.github.io/MarineRoboLab/research.html#timeline) · [强化学习](src/rl/)

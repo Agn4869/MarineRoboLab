@@ -6,6 +6,7 @@
 
 在 MarineRoboLab 根目录执行 `python -m pip install . ./src/simulation ./src`。用 `marinerobolab list-envs` 查看 [MiniASV-Course-v0](mini-course/README.md) 和 [ArmsAUV-Depth-v0](armsauv-depth/README.md)。这两个任务提供 inspect、benchmark 和 Python make 接口。仅安装核心不会自动安装离线插件。
 
+<a id="auv"></a>
 ## 外部案例 · AUV 定深
 
 ```bash
@@ -28,6 +29,8 @@ marinerobolab play MarineRoboLab-AUV-Depth-v0 --run runs/auv-td3 --output_dir ru
 本任务训练调用案例自带的向量化 TD3，默认使用 CPU、8 个并行环境和 4096 个环境步。play 从同一目录读取 train_summary.json 的环境配置与最终 actor，生成 trajectory.csv、summary.json 和回放图。只加载自己信任的权重。重复实验时为每次运行指定独立目录。
 
 检查 summary.json 中的 `episodes.policy_eval.end_reason`。只有 `success_hold` 表示满足持续定深条件。调试预设用于检查数据流，可能越过深度限制或超时。详见 [案例仓库](https://github.com/Agn4869/auv-rl-control-lab)。
+
+一次 CPU 复核中，[PD 示例](https://github.com/Agn4869/auv-rl-control-lab/blob/76be49265e6e81526dcfbd6a0cbaf2803ad40e32/examples/marinerobolab_depth.py) 在第 157 步满足保持条件，深度 3.078 m。TD3 调试训练能生成和加载权重，但回放在第 112 步触发 `unsafe_depth`，深度 4.523 m。两个预设用途不同，不能据此比较算法优劣。多种子评估见[案例报告](https://github.com/Agn4869/auv-rl-control-lab/blob/main/docs/pd_guided_v1.md)。
 
 ## 自己写一个策略
 

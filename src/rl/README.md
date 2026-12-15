@@ -136,16 +136,13 @@ source install/setup.bash
 
 ## PVS、S-surface 与扰动路径
 
-PVS 没有发布到 PyPI。当前工作区通过可选适配器调用历史 `AUV-RSControl-Code/PVS`
-包，不复制其 6DOF 方程。首次使用时在训练虚拟环境中安装该包：
+REMUS100 适配器使用 [AUV-RSControl-Code 的 PVS](https://github.com/360ZMEM/AUV-RSControl-Code/tree/6e34cc29e698716651cfc36b3204c094fe995810/PVS) 提供的 S-surface 控制参数。标准 PythonVehicleSimulator 的同名模块缺少 `control`、`k_yaw` 和 `k_depth` 接口。建议单独使用训练虚拟环境，避免两个同名包互相覆盖。在 MarineRoboLab 根目录运行
 
 ```bash
-cd ~/marine_ros2_ws
-./.venv/bin/python -m pip install wheel
-./.venv/bin/python -m pip install -e \
-  '/mnt/c/Users/WangHR/Desktop/强化学习/AUV-RSControl-Code/PVS' \
-  --no-deps \
-  --no-build-isolation
+git clone https://github.com/360ZMEM/AUV-RSControl-Code.git ../AUV-RSControl-Code
+git -C ../AUV-RSControl-Code checkout 6e34cc29e698716651cfc36b3204c094fe995810
+python -m pip install -e ../AUV-RSControl-Code/PVS
+python -m pytest -q -rs src/simulation/test/test_rscontrol_environment_models.py
 ```
 
 运行 REMUS100、S-surface、JONSWAP 和 USBL 组合配置：

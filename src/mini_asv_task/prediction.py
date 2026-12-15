@@ -74,14 +74,17 @@ def train():
     return {"persistence": lambda b: np.zeros((len(b), 2)), "linear": linear, "lstm": lstm}
 
 
-def forecast(model, past, current, future):
+def forecast(model, past, current, future, *, trajectory=False):
     """Roll forward with known commands only. No future state enters the window."""
     state = current
+    path = []
     for command in future.transpose(1, 0, 2):
         window = np.concatenate([past, features(state, command)[:, None, :]], axis=1)
         state = state + model(window)
+        if trajectory:
+            path.append(state)
         past = window[:, 1:]
-    return state
+    return np.stack(path, axis=1) if trajectory else state
 
 
 def evaluate(models, states, commands):
