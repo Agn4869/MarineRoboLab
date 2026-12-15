@@ -117,3 +117,4 @@ td:first-child,th:first-child{text-align:left}
 @media(max-width:880px){header nav{flex-wrap:wrap;justify-content:center}header nav a{padding:6px;font-size:13px}}
 @media(max-width:460px){header nav a{padding:6px 3px;font-size:12px}header nav a[href="index.html"]{display:none}}
 #reader .lesson{display:block;background:#eaf4ff;border-radius:12px;margin-top:12px;padding:10px 12px;font-size:14px}
+#reader details{margin:12px 0;font-size:14px}

@@ -153,6 +153,13 @@ function read(id,story=null){
     $('reader').innerHTML='<div class="row"><b style="color:'+n.color+'">'+n.label+' · '+n.year+'</b><button id="close">收起 ×</button></div>'+
       '<h3>'+n.q+'</h3><p>'+n.body+'</p><span>注意　'+n.caution+'</span><div class="row"><a target="_blank" rel="noopener" href="'+url+'">阅读原文 ↗</a><a href="#sea">看案例 →</a></div>'+
       (path?'<div class="row"><button id="prev">上一步</button><span>'+(i+1)+' / '+path.ids.length+'</span><button id="next">'+(i===path.ids.length-1?'完成':'下一步')+'</button></div>':'');
+    const chaptersForNode=chapters.filter(c=>c.nodes.includes(id));
+    if(chaptersForNode.length){
+      const block=document.createElement('details');
+      block.innerHTML='<summary>理论章节 · '+chaptersForNode.length+'</summary>'+
+        chaptersForNode.map(c=>'<a class="lesson" href="handbook.html#'+c.id+'-1">'+c.id+'　'+c.title+' →</a>').join('');
+      $('reader').append(block);
+    }
     const relatedLessons=lessons.filter(l=>l.ids.includes(id));
     for(const l of relatedLessons){
       const a=document.createElement('a');

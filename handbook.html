@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>船舶运动与控制 · MarineRoboLab</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="handbook.css">
+<script defer src="knowledge.js"></script><script defer src="lessons.js"></script>
+<script defer src="handbook-data.js"></script><script defer src="handbook.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><img src="mark.svg" alt="">MarineRobo<b>Lab</b></a>
+<nav aria-label="学习导航"><a href="index.html">首页</a><a href="handbook.html" aria-current="page">理论学习</a><a href="research.html#timeline">运控演进</a><a href="research.html#map">知识图谱</a><a href="research.html#sea">海况与扰动</a></nav>
+<a class="primary" href="index.html#lab">算法实验 ↗</a>
+</header>
+<main>
+<aside>
+<div class="rail"><h2>船舶运动与控制</h2><small>16 章　·　4 个附录　·　研究选读</small>
+<label><input type="search" id="find" placeholder="搜索章节、公式、关键词" aria-label="搜索全部算例"></label>
+<select id="select" aria-label="选择章节"></select></div>
+<div id="contents"></div><div id="matches" hidden></div>
+</aside>
+<article>
+<div class="overline"><span id="chapter"></span><a id="lab"></a></div>
+<h1 id="question"></h1>
+
+<select id="topicPick" aria-label="选择算例"></select>
+<div id="topics" role="group" aria-label="本章算例"></div>
+<section class="example" id="example">
+<div class="chart"><div class="marker"><span>参数响应</span><span id="index"></span></div>
+<svg id="plot" viewBox="0 0 500 268" role="img" aria-label="输入参数和计算结果的关系"></svg>
+</div>
+<div class="controls"><h2 id="title"></h2><div id="formula"></div>
+<label for="parameter"><span id="xlabel"></span><output id="inputValue" for="parameter"></output></label>
+<input type="range" id="parameter">
+<div class="scale"><span id="min"></span><span id="max"></span></div>
+<div class="read"><div><span id="ylabel"></span><strong id="value" aria-live="polite"></strong></div><button id="reset">重置 ↺</button></div>
+</div>
+</section>
+<div id="explanation"><p id="brief"></p><p id="compare"></p></div>
+<div class="pager"><a id="prev"></a><button id="copy">复制本节链接</button><a id="next"></a></div>
+<details id="explain"><summary>章节原理</summary><p id="intro"></p></details>
+<details id="quiz"><summary></summary><p></p></details>
+<details id="related"><summary>源码与知识图谱</summary><section id="links">
+<div><h3>章节延伸</h3><div id="mapLinks"></div></div>
+<div><h3>相关代码</h3><a id="source"></a><p id="scope"></p></div>
+</section>
+<div id="more"></div></details>
+<details id="reading"><summary>教材与参考资料</summary><footer>
+
+<p>MarineRoboLab 原创导读，按 Thor I. Fossen《Handbook of Marine Craft Hydrodynamics and Motion Control》第 2 版（Wiley，2021）组织。算例编号由本站编排，数值用于说明原理。章节覆盖依据作者目录，未逐页核对原书。研究选读为本站扩展。</p>
+<a href="https://github.com/cybergalactic/FossenHandbook/tree/adcfd8c98ae0cab105c8cd166c003929d3315e25">第二版目录 ↗</a>　<a href="https://github.com/cybergalactic/FossenHandbook">作者课件与勘误 ↗</a>　<a href="https://github.com/cybergalactic/MSS">MSS ↗</a>　<a href="https://github.com/cybergalactic/PythonVehicleSimulator">PVS ↗</a>
+</footer></details>
+</article>
+</main></body></html>
