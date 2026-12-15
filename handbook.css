@@ -95,3 +95,49 @@ details p{font-size:15px}
  #topicPick{display:block;margin:12px 0;border-radius:12px;font-weight:600}
  h1{font-size:24px}
 }
+
+/* Keep the selected case, controls and interpretation in a single figure. */
+main{margin-top:5px}
+aside{scrollbar-width:thin;scrollbar-color:#d6e1ed transparent}
+.rail{padding-top:23px}
+.rail h2{letter-spacing:-.6px}
+#contents a[aria-current]{background:#eaf4ff;color:#045cbb;font-weight:600}
+#contents a[aria-current] b{color:#0568cf}
+#contents h3{color:#58748c;letter-spacing:.5px}
+.overline a{background:#e7f2ff;color:#0458b2;border-radius:22px;padding:7px 13px}
+h1{margin:14px 0 18px;text-wrap:balance}
+#topics{background:#edf2f8;gap:4px;padding:5px;margin:0 0 20px}
+#topics a{padding:10px;line-height:1.5}
+#topics a[aria-current]{color:#0458b2;font-weight:600;box-shadow:0 2px 6px #18385617}
+#topics a[aria-current] b{color:#0458b2}
+.example{background:white;border-radius:24px;box-shadow:0 7px 32px #08375a09}
+.chart{background:radial-gradient(ellipse at top left,#154864,#071f38 88%);padding:18px 19px 10px}
+.marker{margin:2px 6px 9px;font-size:13px}
+.controls{padding:clamp(20px,2.25vw,33px)}
+.controls h2{font-size:23px;letter-spacing:-.7px}
+#formula{font-size:21px;background:#f2f7fc;color:#10395f}
+.read strong{font-size:30px;letter-spacing:-.5px}
+#explanation{grid-column:1/-1;border-top:1px solid var(--border);padding:17px 24px}
+#explanation p{margin:0}
+#explanation #compare{margin-top:8px}
+.pager{margin:21px 0 24px}
+article details{padding:17px 0}
+article summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink)}
+article summary::-webkit-details-marker{display:none}
+article summary:after{content:'+';font-size:21px;font-weight:400;color:#4577a8;line-height:1}
+article details[open] summary:after{content:'−'}
+@media(max-width:1120px){.rail{padding:4px 0 6px}}
+@media(max-width:760px){
+ .chart{padding:12px 6px 3px}
+ .controls{padding:15px 17px}
+ .controls h2{font-size:18px}
+ .overline a{padding:4px 8px}
+ .marker{font-size:11px;margin:0 8px}
+ .read{margin-top:10px;padding-top:8px}
+ .read strong{font-size:22px}
+ #explanation{padding:13px 17px}
+ #explanation #brief{font-size:14px}
+ #formula{font-size:17px}
+ h1{margin:9px 0}
+}
+#question span{display:inline-block;max-width:100%}

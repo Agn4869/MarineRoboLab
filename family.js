@@ -13,7 +13,7 @@
   ];
   const pages = [
     ['Lab','算法实验室','index.html','ALGORITHM LAB','海洋机器人算法实验室',
-      '回放 18 种算法的仿真结果，比较同一工况下的航迹、跟踪误差和舵角。',0,
+      '回放 18 种算法的仿真结果，对比航迹、误差与舵角。',0,
       [['开始实验 ↓','#lab'],['算法图鉴','#library']]],
     ['Sim','动力学与通信','simulation.html','SIMULATION','从船舶运动到一帧消息',
       '拖动时间轴，对照 S175 的航迹与 MQTT 报文。或下载独立的教学船模，对照 PVS 和 Simulink。',0,
@@ -35,7 +35,7 @@
     byId('openModel').href=viewer+'#'+file;
     byId('openModel').setAttribute('aria-label','查看三维模型 · '+name);
     byId('scene').src = 'scenes/'+file+'.webp';
-    byId('scene').alt = 'AgnSim 运行截图 · '+name+' · '+view;
+    byId('scene').alt = 'MarineRoboStudio 运行截图 · '+name+' · '+view;
     byId('caption').textContent = '0'+(current+1)+' / 0'+scenes.length+'　'+name+' · '+view;
   }
   byId('prevScene').onclick = () => show(current-1);
@@ -52,7 +52,7 @@
     document.title='MarineRobo'+suffix+' · '+label;
     document.querySelector('.github').href=repo+(index===2?'Lab':suffix);
     [...nav.children].forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    byId('kicker').textContent='MARINEROBO  /  '+tag;
+    byId('kicker').textContent='MARINEROBO　/　'+tag;
     byId('headline').textContent=title;
     byId('summary').textContent=summary;
     document.querySelector('.actions').innerHTML=actions.map(([name,url])=>`<a href="${url}">${name}</a>`).join('');
@@ -68,7 +68,7 @@
         return `<article><a class="model" href="${viewer}#${file}">${image}<strong>${item}</strong></a>
           <div class="links"><a href="${viewer}#${file}">三维预览 ↗</a><a href="${catalog}${path}/">源目录 ↗</a></div></article>`;
       }).join('')}</div>
-      <p class="credit">画面取自 AgnSim 网页端</p>`;
+      <p class="credit">画面取自 MarineRoboStudio 网页端</p>`;
     collection.querySelectorAll('button[data-index]').forEach(button=>button.onclick=()=>{
       show(Number(button.dataset.index));
       const preview=byId('preview');
