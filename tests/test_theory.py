@@ -98,7 +98,7 @@ def test_handbook_index_and_examples():
     expected = [str(n) for n in range(1, 17)] + list("ABCDX")
     assert [c[0] for c in data['chapters']] == expected
     for _, source in data['chapters']:
-        path = (ROOT / 'src/mini_asv_task' / source[5:] if source.startswith('mini:')
+        path = (ROOT / 'src/marinerobolab/tasks/asv/path_following' / source[5:] if source.startswith('mini:')
                 else ROOT / 'src/simulation/simulation' / source)
         assert path.is_file()
     assert data['checks'] == pytest.approx([

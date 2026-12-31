@@ -1,6 +1,6 @@
 # Koopman MPC · Koopman
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/data_mpc.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/Koopman.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/data_mpc.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/Koopman.json)
 
 ## 用了什么方法
 

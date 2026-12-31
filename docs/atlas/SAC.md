@@ -1,6 +1,6 @@
 # 软演员评论家 · SAC
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/SAC.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/SAC.json)
 
 ## 用了什么方法
 

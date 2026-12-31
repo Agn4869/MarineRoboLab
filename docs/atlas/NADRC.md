@@ -1,6 +1,6 @@
 # 非线性误差反馈 ADRC · NADRC
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/advanced.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/NADRC.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/advanced.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/NADRC.json)
 
 ## 用了什么方法
 

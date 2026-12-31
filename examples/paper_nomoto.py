@@ -7,8 +7,8 @@ import numpy as np
 from _checkout import activate
 
 activate()
-from mini_asv_task import Nomoto, plot, run
-from mini_asv_task.course import DT, MiniASVCommand
+from marinerobolab.tasks.asv.path_following import Nomoto, plot, run
+from marinerobolab.tasks.asv.path_following.course import DT, MiniASVCommand
 
 
 def check_step(model, out):

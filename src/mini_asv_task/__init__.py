@@ -1,23 +1,11 @@
-"""MiniASV course task. Torch is only needed when learning is requested."""
-from marinerobolab import Task
-from simulation.environment.sea_state import SeaState
-from .course import CourseEnv
-from .nomoto import Nomoto
-from .experiment import plot, run
+"""Compatibility imports for the MiniASV course package."""
+import sys
+
+from marinerobolab.tasks.asv.path_following import CourseEnv, Nomoto, SeaState, TASK, TASK_ID, plot, run
+from marinerobolab.tasks.asv import path_following
 
 __all__ = ["SeaState", "TASK_ID", "TASK", "CourseEnv", "Nomoto", "run", "plot"]
-
-TASK_ID = "MiniASV-Course-v0"
-
-
-def _benchmark(argv):
-    from .benchmark import main
-    return main(argv)
-
-
-TASK = Task(CourseEnv, benchmark=_benchmark, description=(
-    "MiniASV course | dt=0.1 s, 900 steps | normalized rudder [-1, 1]\n"
-    "Observation: normalized rate error, yaw rate, sway, previous rudder.\n"
-    "Reward: negative absolute rate error with a command change penalty. "
-    "Benchmark: east error (m), rudder (rad)."
-))
+__path__ = path_following.__path__
+for name, module in tuple(sys.modules.items()):
+    if name.startswith(path_following.__name__ + "."):
+        sys.modules[__name__ + name[len(path_following.__name__):]] = module

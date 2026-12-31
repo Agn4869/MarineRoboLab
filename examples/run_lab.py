@@ -20,7 +20,7 @@ DEMOS.update(
     viewer=ROOT / "viewer/compare.py",
     mini_prediction=ROOT / "examples/mini_prediction.py",
     mini_smoothing=ROOT / "examples/mini_smoothing.py",
-    course=ROOT / "examples/course.py",
+    course=ROOT / "examples/asv/path_following/compare_pid_gains.py",
     depth=ROOT / "examples/depth.py",
     pid_speed=ROOT / "examples/pid_speed.py",
 )
@@ -38,9 +38,9 @@ def main(argv):
         return subprocess.call([sys.executable, str(DEMOS[argv[1]]), *argv[2:]], env=env)
     else:
         import armsauv_task
-        import mini_asv_task
+        from marinerobolab.tasks.asv import path_following
         installed = lab.list_tasks()
-        for module in (armsauv_task, mini_asv_task):
+        for module in (armsauv_task, path_following):
             if module.TASK_ID not in installed:
                 lab.register_task(module.TASK_ID, module.TASK)
         return cli(argv)

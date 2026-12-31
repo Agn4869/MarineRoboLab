@@ -7,9 +7,9 @@ import sys
 import pytest
 
 import marinerobolab as lab
-from mini_asv_task import TASK, TASK_ID
-from mini_asv_task.config import configure
-from mini_asv_task.course import Course, DT
+from marinerobolab.tasks.asv.path_following import TASK, TASK_ID
+from marinerobolab.tasks.asv.path_following.config import configure
+from marinerobolab.tasks.asv.path_following.course import Course, DT
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +30,7 @@ def test_task_registration(monkeypatch):
 
 
 def test_controller_variants_are_isolated_and_replayable(tmp_path):
-    methods, resolved = configure(ROOT / "examples/tuning.json", ["PID-25.kp=23"])
+    methods, resolved = configure(ROOT / "examples/asv/path_following/controller_variants.json", ["PID-25.kp=23"])
     assert methods["PID-25"]().method.pid.kp == 23
     assert methods["PID"]().method.pid.kp == 38
     assert methods["ADRC-6"]().method.observer_bandwidth == 6

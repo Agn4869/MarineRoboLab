@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from mini_asv_task.course import Course, DT, LIMIT, SLEW
-from mini_asv_task.methods import Rudder, RateADRC, RatePID, Shooting
+from marinerobolab.tasks.asv.path_following.course import Course, DT, LIMIT, SLEW
+from marinerobolab.tasks.asv.path_following.methods import Rudder, RateADRC, RatePID, Shooting
 from marinerobolab import run_controller
 
 
@@ -38,7 +38,7 @@ def test_predictor_windows_and_previous_applied_rudder():
 
 def test_low_pass_uses_actual_rudder():
     pytest.importorskip("torch")
-    from mini_asv_task.smoothing import policy
+    from marinerobolab.tasks.asv.path_following.smoothing import policy
 
     class Agent:
         def act(self, obs):
@@ -50,8 +50,8 @@ def test_low_pass_uses_actual_rudder():
 
 
 def test_python_run_matches_paired_benchmark(tmp_path):
-    from mini_asv_task import plot, run
-    from mini_asv_task.config import configure
+    from marinerobolab.tasks.asv.path_following import plot, run
+    from marinerobolab.tasks.asv.path_following.config import configure
 
     results = {}
     methods, _ = configure(overrides=["PID.kp=25", "ADRC.observer_bandwidth=2",
@@ -72,7 +72,7 @@ def test_python_run_matches_paired_benchmark(tmp_path):
 
 
 def test_custom_controller_class_and_gains(tmp_path):
-    from mini_asv_task import run
+    from marinerobolab.tasks.asv.path_following import run
 
     class Constant:
         def __init__(self, command):

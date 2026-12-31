@@ -1,6 +1,6 @@
 # 模型预测路径积分规划 · MPPI
 
-[返回总表](README.md) · [实现](../../src/mini_asv_task/planning.py) · [全部数据](data/MPPI.json)
+[返回总表](README.md) · [实现](../../src/marinerobolab/tasks/asv/path_following/planning.py) · [全部数据](data/MPPI.json)
 
 ## 用了什么方法
 

@@ -2,10 +2,10 @@
 from _checkout import activate
 
 activate()
-from mini_asv_task import plot, run
-from mini_asv_task.methods import Shooting
-from mini_asv_task.prediction import train, torch
-from mini_asv_task.sequence import SequenceMPC
+from marinerobolab.tasks.asv.path_following import plot, run
+from marinerobolab.tasks.asv.path_following.methods import Shooting
+from marinerobolab.tasks.asv.path_following.prediction import train, torch
+from marinerobolab.tasks.asv.path_following.sequence import SequenceMPC
 
 if __name__ == "__main__":
     torch.set_num_threads(1)

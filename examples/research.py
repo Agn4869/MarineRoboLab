@@ -6,8 +6,8 @@ import sys
 
 import numpy as np
 from sea_trials import setup
-from mini_asv_task.course import DT, RPM, STEPS, MODEL, Course, MiniASVCommand
-from mini_asv_task.methods import RatePID, Rudder
+from marinerobolab.tasks.asv.path_following.course import DT, RPM, STEPS, MODEL, Course, MiniASVCommand
+from marinerobolab.tasks.asv.path_following.methods import RatePID, Rudder
 
 ROOT = Path(__file__).resolve().parents[1]
 

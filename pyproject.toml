@@ -9,8 +9,15 @@ description = "Marine robotics task discovery, simulation and evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+auv = ["numpy>=1.23", "matplotlib>=3.6", "torch>=2.0"]
+auv-ppo = ["gymnasium==0.29.1", "stable-baselines3==2.3.2"]
+
 [project.scripts]
 marinerobolab = "marinerobolab.cli:main"
+
+[tool.setuptools.package-data]
+"marinerobolab.tasks.auv.depth_control" = ["LICENSE"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

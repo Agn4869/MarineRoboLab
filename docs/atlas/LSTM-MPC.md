@@ -1,6 +1,6 @@
 # LSTM 预测控制 · LSTM-MPC
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/prediction.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/LSTM-MPC.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/prediction.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/LSTM-MPC.json)
 
 ## 用了什么方法
 
@@ -36,7 +36,7 @@ MiniASV 三自由度模型，90 秒，步长 0.1 秒。三组扰动下平均东�
 <a id="sequence"></a>
 ## 延伸实验 · 提前规划三次打舵
 
-如果未来半秒允许换舵，能否更贴近航线？这个实验借鉴 [lmcggg 的 MATLAB 优化器（项目分支快照）](https://github.com/Agn4869/LSTM-based-Model-Predictive-Control/blob/3c60d21b8973cb4015c5d35edf0ead3c3af5d46e/mpcOptimization.m) 中分开设置预测时域和控制时域的思路。[Python 实现](../../src/mini_asv_task/sequence.py) 沿用 MiniASV 的训练数据和 LSTM，未移植原项目的工业过程模型或权重。
+如果未来半秒允许换舵，能否更贴近航线？这个实验借鉴 [lmcggg 的 MATLAB 优化器（项目分支快照）](https://github.com/Agn4869/LSTM-based-Model-Predictive-Control/blob/3c60d21b8973cb4015c5d35edf0ead3c3af5d46e/mpcOptimization.m) 中分开设置预测时域和控制时域的思路。[Python 实现](../../src/marinerobolab/tasks/asv/path_following/sequence.py) 沿用 MiniASV 的训练数据和 LSTM，未移植原项目的工业过程模型或权重。
 
 ```bash
 python examples/sequence_mpc.py

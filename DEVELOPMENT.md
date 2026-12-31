@@ -14,7 +14,7 @@ MarineRoboLab/
 │   └── tuning.json            同场比较六组 PID 和 ADRC 参数
 ├── src/                       实际实现
 │   ├── marinerobolab/         公共框架，负责注册任务、执行闭环和统计指标
-│   ├── mini_asv_task/         MiniASV 任务，组合航线、控制器和训练流程
+│   ├── tasks/asv/path_following/         MiniASV 任务，组合航线、控制器和训练流程
 │   ├── armsauv_task/          水下机器人定深任务、PID 搜索和验证
 │   ├── simulation/            数值模型、传感器、制导与通用控制算法
 │   ├── learning/              模型预测与 MPC 实验
@@ -37,8 +37,8 @@ MarineRoboLab/
 
 ```bash
 python -m pip install numpy matplotlib
-python examples/mini_benchmark.py --output runs/base
-python examples/mini_benchmark.py --set PID.kp=25 --output runs/kp25
+python examples/asv/path_following/benchmark_controllers.py --output runs/base
+python examples/asv/path_following/benchmark_controllers.py --set PID.kp=25 --output runs/kp25
 ```
 
 第二次只改 PID 比例增益，默认值为 38。打开两个目录里的 `course.png` 对照轨迹、误差和舵角。再看 `metrics.json` 中每个方法的 `mean.rmse`（东向位置误差，米）和 `mean.command_variation`（舵角总变差，弧度）。`controllers.json` 保存实际使用的经典控制器参数，`trajectory.csv` 保存每一步的数据。
@@ -52,8 +52,8 @@ python examples/mini_benchmark.py --set PID.kp=25 --output runs/kp25
 
 ```bash
 python -m pip install torch
-python examples/mini_benchmark.py --learn --output runs/all
-python examples/mini_benchmark.py --config examples/tuning.json --seeds 10 11 12 --output runs/tune
+python examples/asv/path_following/benchmark_controllers.py --learn --output runs/all
+python examples/asv/path_following/benchmark_controllers.py --config examples/asv/path_following/controller_variants.json --seeds 10 11 12 --output runs/tune
 ```
 
 [参数表与复现实验](docs/tuning.md) · [五种控制器的评测结果](docs/mini-course/README.md) · [LSTM 预测误差与闭环误差](docs/mini-prediction.md)
@@ -63,18 +63,18 @@ python examples/mini_benchmark.py --config examples/tuning.json --seeds 10 11 12
 <a id="flow"></a>
 ## MiniASV 调用关系
 
-下图展示批量评测的两个入口。单次实验由 [course.py 示例](examples/course.py) 直接调用 [run()](src/mini_asv_task/experiment.py)，跳过多轮汇总。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
+下图展示批量评测的两个入口。单次实验由 [course.py 示例](examples/asv/path_following/compare_pid_gains.py) 直接调用 [run()](src/marinerobolab/tasks/asv/path_following/experiment.py)，跳过多轮汇总。公共框架负责反复执行“读取反馈、计算控制量、推进模型”，任务决定船型、航线、传感信息和控制方法。
 
 ```mermaid
 flowchart TD
-  A["examples/mini_benchmark.py"] --> B["mini_asv_task/benchmark.py<br/>组装实验、保存图表"]
+  A["examples/asv/path_following/benchmark_controllers.py"] --> B["tasks/asv/path_following/benchmark.py<br/>组装实验、保存图表"]
   R["examples/run_lab.py<br/>通过任务名启动"] --> B
-  B --> C["mini_asv_task/config.py<br/>读取参数，创建控制器工厂"]
+  B --> C["tasks/asv/path_following/config.py<br/>读取参数，创建控制器工厂"]
   B --> D["marinerobolab/benchmark.py<br/>按方法和随机种子重复实验"]
   C --> D
   D --> E["marinerobolab/control.py<br/>每个采样周期执行一次闭环"]
-  E --> F["mini_asv_task/methods.py<br/>计算并限制舵角"]
-  F --> G["mini_asv_task/course.py<br/>施加扰动，调用数值模型"]
+  E --> F["tasks/asv/path_following/methods.py<br/>计算并限制舵角"]
+  F --> G["tasks/asv/path_following/course.py<br/>施加扰动，调用数值模型"]
   G --> H["simulation/dynamics/mini_asv_3dof.py<br/>计算加速度"]
   H --> G
   G -->|下一步反馈| E
@@ -86,13 +86,13 @@ flowchart TD
 
 | 想改什么 | 先打开这里 |
 |---|---|
-| 只调参数，保留控制算法 | [tuning.json](examples/tuning.json) · [配置解析](src/mini_asv_task/config.py) |
-| 改 MiniASV 的 PID、ADRC、MPC | [methods.py](src/mini_asv_task/methods.py) · [通用 PID 实现](src/simulation/simulation/control/pid.py) |
-| 改航线、扰动、动作、观测或奖励 | [course.py](src/mini_asv_task/course.py) 中的 `Course` 和 `CourseEnv` |
-| 改预测器或训练过程 | [prediction.py](src/mini_asv_task/prediction.py) · [td3.py](src/mini_asv_task/td3.py) · [底层 TD3](src/rl/marine_rl/algorithms/td3.py) |
+| 只调参数，保留控制算法 | [tuning.json](examples/asv/path_following/controller_variants.json) · [配置解析](src/marinerobolab/tasks/asv/path_following/config.py) |
+| 改 MiniASV 的 PID、ADRC、MPC | [methods.py](src/marinerobolab/tasks/asv/path_following/methods.py) · [通用 PID 实现](src/simulation/simulation/control/pid.py) |
+| 改航线、扰动、动作、观测或奖励 | [course.py](src/marinerobolab/tasks/asv/path_following/course.py) 中的 `Course` 和 `CourseEnv` |
+| 改预测器或训练过程 | [prediction.py](src/marinerobolab/tasks/asv/path_following/prediction.py) · [td3.py](src/marinerobolab/tasks/asv/path_following/td3.py) · [底层 TD3](src/rl/marine_rl/algorithms/td3.py) |
 | 改公共指标或排名 | [单次闭环与指标](src/marinerobolab/control.py) · [多轮汇总](src/marinerobolab/benchmark.py) |
-| 改图表、CSV 或报告 | [单次实验与绘图](src/mini_asv_task/experiment.py) · [任务评测入口](src/mini_asv_task/benchmark.py) |
-| 给自己的船写一个任务 | [注册表](src/marinerobolab/registry.py) · [MiniASV 注册示例](src/mini_asv_task/__init__.py) · [独立任务包指南](docs/tasks.md) |
+| 改图表、CSV 或报告 | [单次实验与绘图](src/marinerobolab/tasks/asv/path_following/experiment.py) · [任务评测入口](src/marinerobolab/tasks/asv/path_following/benchmark.py) |
+| 给自己的船写一个任务 | [注册表](src/marinerobolab/registry.py) · [MiniASV 注册示例](src/marinerobolab/tasks/asv/path_following/__init__.py) · [独立任务包指南](docs/tasks.md) |
 
 <a id="demos"></a>
 ## 命令行与示例
@@ -129,7 +129,7 @@ marinerobolab benchmark MiniASV-Course-v0 --set PID.kp=25 --output runs/course
 | [S175 航迹跟踪](src/simulation/examples/s175_path_following.py) | `python examples/run_lab.py demo s175_path_following --help` 查看可调参数 |
 | [ArmsAUV 定深对照](src/simulation/examples/depth_control_comparison_armsauv.py) | `python examples/run_lab.py demo depth_control_comparison_armsauv --pid-kp 0.13 --adrc-lookahead 4` |
 | [S175 的 LOS 与 ALOS 对照](viewer/compare.py) | `python viewer/compare.py --no-browser` 生成 `viewer/output/comparison.html` |
-| [外部 AUV 定深任务](https://github.com/Agn4869/auv-rl-control-lab) | 按[安装说明](docs/tasks.md)接入，再运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` |
+| [AUV 定深任务](examples/auv/depth_control/) | 按[安装说明](docs/tasks.md#auv)安装，再运行 `marinerobolab inspect AUV-Depth-Control-v0` |
 
 <a id="tests"></a>
 ## 测试与复现

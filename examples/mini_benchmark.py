@@ -1,9 +1,6 @@
-"""Run the MiniASV benchmark example from a source checkout."""
-from _checkout import activate
-
-activate()
-from mini_asv_task.benchmark import main
-
+"""Compatibility entry point for asv/path_following/benchmark_controllers.py."""
+from pathlib import Path
+from runpy import run_path
 
 if __name__ == "__main__":
-    main()
+    run_path(str(Path(__file__).resolve().parent / "asv/path_following/benchmark_controllers.py"), run_name="__main__")

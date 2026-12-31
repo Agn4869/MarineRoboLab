@@ -1,6 +1,6 @@
 # 双延迟确定性策略梯度 · TD3
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/TD3.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/TD3.json)
 
 ## 用了什么方法
 

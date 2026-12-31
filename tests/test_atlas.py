@@ -2,8 +2,8 @@
 import numpy as np
 import pytest
 
-from mini_asv_task import advanced, data_mpc, planning, run
-from mini_asv_task.course import DT, LIMIT, SLEW, Course
+from marinerobolab.tasks.asv.path_following import advanced, data_mpc, planning, run
+from marinerobolab.tasks.asv.path_following.course import DT, LIMIT, SLEW, Course
 
 
 @pytest.mark.parametrize("controller", [
@@ -59,8 +59,8 @@ def test_planners():
 @pytest.mark.parametrize("kind", ["DDPG", "TD3", "SAC", "PPO", "RL-PID", "RL-ADRC", "Residual"])
 def test_policy_training_matches_evaluation(kind):
     pytest.importorskip("stable_baselines3")
-    from mini_asv_task.policies import Policy, TrainingCourse, observation
-    from mini_asv_task.course import limited
+    from marinerobolab.tasks.asv.path_following.policies import Policy, TrainingCourse, observation
+    from marinerobolab.tasks.asv.path_following.course import limited
 
     env = TrainingCourse(kind)
     env.reset(seed=7)

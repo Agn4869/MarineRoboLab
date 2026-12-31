@@ -1,6 +1,6 @@
 # 近端策略优化 · PPO
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/PPO.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/policies.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/PPO.json)
 
 ## 用了什么方法
 

@@ -5,7 +5,7 @@
 | 需求 | 位置 |
 |---|---|
 | 看用法、复制一组参数、运行演示 | [examples](../examples) |
-| 修改控制律、训练逻辑、环境或参数校验 | [src/mini_asv_task](../src/mini_asv_task) |
+| 修改控制律、训练逻辑、环境或参数校验 | [src/marinerobolab/tasks/asv/path_following](../src/marinerobolab/tasks/asv/path_following) |
 | 修改可供其他任务使用的框架接口 | [src/marinerobolab](../src/marinerobolab) |
 | 检查参数生效、重复运行一致、任务注册和 CLI | [tests](../tests/test_mini_config.py) |
 | 维护原有 ROS 包的局部算法和测试 | 例如 [simulation](../src/simulation) 内部的 simulation/ 和 test/ |
@@ -21,7 +21,7 @@ python examples/run_lab.py benchmark MiniASV-Course-v0 \
   --output runs/manual
 ```
 
-也可直接运行 `python examples/mini_benchmark.py`，支持相同评测参数。每次试验创建新的控制器，避免继承积分和观测器状态。修改参数后重新运行，各方法仍共用舵角和舵速约束。单次运行中参数保持固定。
+也可直接运行 `python examples/asv/path_following/benchmark_controllers.py`，支持相同评测参数。每次试验创建新的控制器，避免继承积分和观测器状态。修改参数后重新运行，各方法仍共用舵角和舵速约束。单次运行中参数保持固定。
 
 | 名称 | 参数及默认值 | 含义 |
 |---|---|---|
@@ -29,15 +29,15 @@ python examples/run_lab.py benchmark MiniASV-Course-v0 \
 | ADRC | observer_bandwidth=4, control_bandwidth=1.1, b0=0.026258 | 两个带宽（每秒）及名义输入增益。步长 0.1 s 时要求观测器带宽在 (0, 20) 内 |
 | MPC | horizon=5, candidates=11, move_weight=0.0002 | 预测步数、含零变化的奇数候选数、舵角增量惩罚 |
 
-加 `--learn` 时，LSTM-MPC 使用名为 MPC 且类型为 MPC 的配置，若没有该项就使用默认值。TD3 训练参数由 [td3.py](../src/mini_asv_task/td3.py) 管理。两种学习方法的最终设置写在 metrics.json 内。不要用训练种子 1000–1015 评估 TD3。
+加 `--learn` 时，LSTM-MPC 使用名为 MPC 且类型为 MPC 的配置，若没有该项就使用默认值。TD3 训练参数由 [td3.py](../src/marinerobolab/tasks/asv/path_following/td3.py) 管理。两种学习方法的最终设置写在 metrics.json 内。不要用训练种子 1000–1015 评估 TD3。
 
 ## 同场比较多个参数组合
 
-[配置示例](../examples/tuning.json) 中每一项的名字是图例和报告的键，type 选择控制律。省略字段取默认值，--set 按名字覆盖单个字段。未知字段、非法数值和重复的 JSON 键会报错。
+[配置示例](../examples/asv/path_following/controller_variants.json) 中每一项的名字是图例和报告的键，type 选择控制律。省略字段取默认值，--set 按名字覆盖单个字段。未知字段、非法数值和重复的 JSON 键会报错。
 
 ```bash
 python examples/run_lab.py benchmark MiniASV-Course-v0 \
-  --config examples/tuning.json --seeds 10 11 12 --output runs/tune
+  --config examples/asv/path_following/controller_variants.json --seeds 10 11 12 --output runs/tune
 python examples/run_lab.py benchmark MiniASV-Course-v0 \
   --config runs/tune/controllers.json --seeds 48 49 50 --output runs/check
 ```
@@ -63,9 +63,9 @@ controllers.json 保存解析后的经典控制器参数。复现同一实验时
 
 ```python
 import marinerobolab as lab
-from mini_asv_task import TASK_ID, TASK
-from mini_asv_task.course import Course, DT, STEPS
-from mini_asv_task.methods import RatePID, Rudder
+from marinerobolab.tasks.asv.path_following import TASK_ID, TASK
+from marinerobolab.tasks.asv.path_following.course import Course, DT, STEPS
+from marinerobolab.tasks.asv.path_following.methods import RatePID, Rudder
 
 if TASK_ID not in lab.list_tasks():
     lab.register_task(TASK_ID, TASK)

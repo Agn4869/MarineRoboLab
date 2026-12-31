@@ -2,7 +2,7 @@
 from _checkout import activate
 
 activate()
-from mini_asv_task.prediction import (main, train, evaluate, torch, simulate, forecast,
+from marinerobolab.tasks.asv.path_following.prediction import (main, train, evaluate, torch, simulate, forecast,
                                       advance, features, closed_loop, DT, WINDOW, HORIZON, MODEL)
 
 

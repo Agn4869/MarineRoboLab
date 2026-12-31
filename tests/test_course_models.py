@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from mini_asv_task import CourseEnv, Nomoto, run
-from mini_asv_task.course import MiniASVCommand
+from marinerobolab.tasks.asv.path_following import CourseEnv, Nomoto, run
+from marinerobolab.tasks.asv.path_following.course import MiniASVCommand
 
 
 def test_nomoto_step_converges_to_exact_rate_and_heading():

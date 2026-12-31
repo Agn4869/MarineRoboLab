@@ -12,7 +12,7 @@ python examples/paper_nomoto.py
 [示例源码](../../examples/paper_nomoto.py) 先验证一阶 Nomoto 方程，再保持 PID、航线和扰动种子不变，替换船舶模型。改模型只需传一个 Python 对象。
 
 ```python
-from mini_asv_task import Nomoto, plot, run
+from marinerobolab.tasks.asv.path_following import Nomoto, plot, run
 
 boat = Nomoto(K=0.105, T=4.0)
 a = run("PID", model=boat, kp=38)
@@ -63,5 +63,5 @@ python examples/paper_pages.py xu.pdf --pages 11 16
 本例对应文件 SHA256 为 `c0859324ea313d792c0c5df4e6320568712b2ab442fa06a09a118d6d5e782fe2`。工具将摘要、逐页文本和选定页的 PNG 存在本地 `runs/papers/<哈希前16位>/`。仅搜索文本层，扫描件需另做 OCR 或看原图。工具不执行 PDF 中的代码，也不自动把公式转成模型。
 
 1. 对着原页图核对正负号、坐标系、单位、采样周期和初始条件。分开记录论文值和假设值。先找解析解、实验数据或可读的原图作为验证依据。
-2. 参照 [Nomoto](../../src/mini_asv_task/nomoto.py) 实现 `acceleration(self, velocity, command)`。船体坐标取前、右、下，输入为 `[u, v, r]` 与 `command.rudder_angle_rad` 等指令，返回三个有限数 `[du/dt, dv/dt, dr/dt]`。任务负责积分和加扰动。含内部记忆、额外状态或不同执行器的模型需要单独适配。
+2. 参照 [Nomoto](../../src/marinerobolab/tasks/asv/path_following/nomoto.py) 实现 `acceleration(self, velocity, command)`。船体坐标取前、右、下，输入为 `[u, v, r]` 与 `command.rudder_angle_rad` 等指令，返回三个有限数 `[du/dt, dv/dt, dr/dt]`。任务负责积分和加扰动。含内部记忆、额外状态或不同执行器的模型需要单独适配。
 3. 用 `run("PID", model=boat)` 或 `CourseEnv(model=boat)` 接入航线。物理 MPC 会反复调用同一模型预测候选舵角，模型内部不能推进状态。ADRC 的输入增益默认沿用 MiniASV 标称值，本例可显式传 `run("ADRC", model=boat, b0=boat.K/boat.T)`。这里的增益和论文式（20）的偏置是两个量。

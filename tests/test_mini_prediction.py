@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("torch")
-from mini_asv_task import prediction
+from marinerobolab.tasks.asv.path_following import prediction
 
 
 def test_minimal_window():
@@ -24,7 +24,7 @@ def test_minimal_window():
 
 
 def test_sequence_mpc_constraints_and_reset():
-    from mini_asv_task.sequence import SequenceMPC, project, LIMIT, SLEW
+    from marinerobolab.tasks.asv.path_following.sequence import SequenceMPC, project, LIMIT, SLEW
 
     plans = project(np.array([[1, -1, -1], [-1, 1, 1]]), .34)
     assert np.max(np.abs(plans)) <= LIMIT
@@ -45,7 +45,7 @@ def test_sequence_mpc_constraints_and_reset():
 
 
 def test_sequence_holds_last_move_without_changing_history():
-    from mini_asv_task.sequence import SequenceMPC
+    from marinerobolab.tasks.asv.path_following.sequence import SequenceMPC
 
     seen = []
 

@@ -2,14 +2,14 @@
 
 在相同航线和扰动下比较 PID、ADRC、MPC、LSTM 和 TD3。先检查跟踪误差，再比较舵角变化。
 
-[框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../src/mini_asv_task/course.py) · [经典控制与预测控制](../../src/mini_asv_task/methods.py) · [TD3 训练](../../src/mini_asv_task/td3.py)
+[框架入口](../../src/marinerobolab/benchmark.py) · [航线与测量](../../src/marinerobolab/tasks/asv/path_following/course.py) · [经典控制与预测控制](../../src/marinerobolab/tasks/asv/path_following/methods.py) · [TD3 训练](../../src/marinerobolab/tasks/asv/path_following/td3.py)
 
 ## 直接用 Python 调参数
 
-从源码运行 [examples/course.py](../../examples/course.py)，或在仓库根目录执行一次 `python -m pip install . ./src/simulation ./src`，再从任意目录运行以下代码。
+从源码运行 [examples/asv/path_following/compare_pid_gains.py](../../examples/asv/path_following/compare_pid_gains.py)，或在仓库根目录执行一次 `python -m pip install . ./src/simulation ./src`，再从任意目录运行以下代码。
 
 ```python
-from mini_asv_task import run, plot
+from marinerobolab.tasks.asv.path_following import run, plot
 
 a = run(kp=38)
 b = run(kp=25)
@@ -27,11 +27,11 @@ plot({"PID kp=38": a, "PID kp=25": b}, "course.png")
 
 ```bash
 python -m pip install numpy matplotlib
-python examples/mini_benchmark.py --output runs/classic
+python examples/asv/path_following/benchmark_controllers.py --output runs/classic
 
 # 加入两个学习方法，再独立验证 TD3 平滑效果
 python -m pip install torch
-python examples/mini_benchmark.py --learn --output runs/all
+python examples/asv/path_following/benchmark_controllers.py --learn --output runs/all
 python examples/mini_smoothing.py runs/all
 ```
 
@@ -74,7 +74,7 @@ TD3 复用 marine_rl，CPU 训练 16 回合共 14,400 步。观测为归一化�
 把自己的控制器类传给 run。每次实验创建新实例，先调用 reset()，再每 0.1 秒调用 update()。返回值为弧度制舵角，任务统一限制舵角和变化速度。
 
 ```python
-from mini_asv_task import run
+from marinerobolab.tasks.asv.path_following import run
 
 class MyRate:
     def __init__(self, kp):
@@ -90,7 +90,7 @@ result = run(MyRate, kp=25)
 print(result.rmse)
 ```
 
-可用信号见 [Course.feedback](../../src/mini_asv_task/course.py)。要让一组控制器按种子重复运行，参阅[批量参数对照](../tuning.md)。
+可用信号见 [Course.feedback](../../src/marinerobolab/tasks/asv/path_following/course.py)。要让一组控制器按种子重复运行，参阅[批量参数对照](../tuning.md)。
 
 其他固定时长任务可用以下公共接口。每个方法和种子都创建新的模型与控制器，任务负责按种子固定外部输入。提前退出会中止排名，避免短轨迹获得虚假的低误差。可变终止时长的任务继续使用 run_controller 和公共时段指标。
 

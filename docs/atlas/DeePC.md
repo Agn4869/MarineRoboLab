@@ -1,6 +1,6 @@
 # 正则化数据驱动预测控制 · DeePC
 
-[返回实验总表](README.md) · [算法实现](../../src/mini_asv_task/data_mpc.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/DeePC.json)
+[返回实验总表](README.md) · [算法实现](../../src/marinerobolab/tasks/asv/path_following/data_mpc.py) · [运行入口](../../examples/atlas.py) · [逐种子数据](data/DeePC.json)
 
 ## 用了什么方法
 

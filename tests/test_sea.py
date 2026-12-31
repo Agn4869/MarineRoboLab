@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from mini_asv_task import CourseEnv, SeaState, run
-from mini_asv_task.course import Course, DT, MODEL, STEPS
+from marinerobolab.tasks.asv.path_following import CourseEnv, SeaState, run
+from marinerobolab.tasks.asv.path_following.course import Course, DT, MODEL, STEPS
 
 
 @pytest.mark.parametrize("params", [dict(hs_m=-1), dict(current_m_s=-.1), dict(tp_s=0),

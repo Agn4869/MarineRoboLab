@@ -25,11 +25,11 @@ python examples/atlas.py all
 
 结果写入 `runs/atlas/`，包括逐步 CSV、指标 JSON、PNG 和本地训练的策略 ZIP。重复运行会覆盖同名结果。可指定 `--output runs/second`，或执行 `python examples/atlas.py TD3 --reuse` 复用自己训练的可信权重。仓库保留报告、图和指标，训练权重与逐步轨迹由命令重新生成。不同平台和依赖版本可能带来训练差异。
 
-想直接调参数，在 [course.py](../../examples/course.py) 的 `activate()` 后使用以下代码。
+想直接调参数，在 [course.py](../../examples/asv/path_following/compare_pid_gains.py) 的 `activate()` 后使用以下代码。
 
 ```python
-from mini_asv_task import run, plot
-from mini_asv_task.advanced import Backstepping
+from marinerobolab.tasks.asv.path_following import run, plot
+from marinerobolab.tasks.asv.path_following.advanced import Backstepping
 
 trials = {f"gain={k}": run(Backstepping, gain=k) for k in (0.8, 1.2)}
 plot(trials, "runs/gains.png")
@@ -68,7 +68,7 @@ MiniASV 三自由度模型，初速 2 m/s，固定转速指令 10。参考曲线
 <a id="rl"></a>
 ### 强化学习如何比较
 
-[策略适配与训练代码](../../src/mini_asv_task/policies.py) 使用 Stable-Baselines3。四个直接控舵策略和三个混合策略各训练 18,000 步，使用同一个网络随机种子 7 和训练扰动编号 1000–1019。三组评测共用一次训练的策略，只反映扰动变化，无法估计不同训练初始化的波动。
+[策略适配与训练代码](../../src/marinerobolab/tasks/asv/path_following/policies.py) 使用 Stable-Baselines3。四个直接控舵策略和三个混合策略各训练 18,000 步，使用同一个网络随机种子 7 和训练扰动编号 1000–1019。三组评测共用一次训练的策略，只反映扰动变化，无法估计不同训练初始化的波动。
 
 - 观测为归一化的角速度误差、艏摇角速度、横荡速度和上一步实际舵角。策略不直接观察位置或完整航线。
 - 每步奖励为 `−|东向误差| − |角速度误差|/0.035 − 0.02 × |实际舵角增量|/0.035`，按步进后的状态计算。混合策略分别改变 PID 增益、ADRC 带宽或附加舵角。

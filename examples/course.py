@@ -1,12 +1,6 @@
-"""Edit the two PID gains and run python examples/course.py."""
-from _checkout import activate
-
-activate()
-from mini_asv_task import plot, run
+"""Compatibility entry point for asv/path_following/compare_pid_gains.py."""
+from pathlib import Path
+from runpy import run_path
 
 if __name__ == "__main__":
-    results = {f"PID kp={kp}": run(kp=kp) for kp in (38, 25)}
-    for name, result in results.items():
-        print(name, "RMSE (m)", round(result.rmse, 4),
-              "rudder variation (rad)", round(result.metrics["command_variation"], 3))
-    plot(results, "runs/course.png")
+    run_path(str(Path(__file__).resolve().parent / "asv/path_following/compare_pid_gains.py"), run_name="__main__")

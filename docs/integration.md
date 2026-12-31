@@ -4,6 +4,8 @@
 
 [在线查看 S175 状态与 MQTT 样例](https://agn4869.github.io/MarineRoboLab/simulation.html) · [复现离线编码](learning-site.md#s175)
 
+ASV 路径跟踪有三个入口。[MarineRoboLab](../examples/asv/path_following/) 运行控制器对比，[MarineRoboSim](https://github.com/Agn4869/MarineRoboSim/blob/main/docs/asv/path_following.md) 独立运行离线航线并导出记录，[MarineRoboStudio](https://github.com/Agn4869/MarineRoboStudio/tree/main/examples/asv/harbor_navigation) 管理港池场景和评分。Studio 从 [MarineRoboAssets](https://github.com/Agn4869/MarineRoboAssets/tree/main/assets/vehicles/asv/asv_175) 取得显示和碰撞网格。只有主动运行 Sim 的 MiniASV 数值对照时，才需要本地 Lab 检出目录。
+
 以“换一条船后，ALOS 还能否跟完同一条航线”为例。先在本库用 S175 跑出基准，再在模型库核对新船的输入输出。接入新模型后，复用相同航点、环境和评价方法。需要观察船体和场景时，再把同一份状态送给 MarineRoboStudio。
 
 **目前能独立完成 S175 基准实验。** 外部 FMU 替换和 MarineRoboStudio 状态转发仍需适配与联调。下文把现有代码和接入建议分开列出。

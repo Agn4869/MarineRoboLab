@@ -10,8 +10,8 @@ from matplotlib import pyplot as plt
 from _checkout import activate
 
 activate()
-from mini_asv_task import advanced, data_mpc, planning, plot, run
-from mini_asv_task.methods import Shooting
+from marinerobolab.tasks.asv.path_following import advanced, data_mpc, planning, plot, run
+from marinerobolab.tasks.asv.path_following.methods import Shooting
 
 CONTROL = {"Sliding": advanced.Sliding, "Backstepping": advanced.Backstepping,
            "Adaptive": advanced.Adaptive, "ESO": advanced.ESO, "DOB": advanced.DOB,
@@ -33,7 +33,7 @@ def save(out, name, metrics, rows):
 def control(name, out, baseline, reuse):
     params = {}
     if name in RL:
-        from mini_asv_task.policies import ALGORITHMS, Policy, train
+        from marinerobolab.tasks.asv.path_following.policies import ALGORITHMS, Policy, train
         import torch
         torch.set_num_threads(1)
         agent = (ALGORITHMS[name].load(out / name, device="cpu") if reuse
@@ -44,7 +44,7 @@ def control(name, out, baseline, reuse):
         cls = CONTROL[name]
         if name == "LSTM-MPC":
             import torch
-            from mini_asv_task import prediction
+            from marinerobolab.tasks.asv.path_following import prediction
             torch.set_num_threads(1)
             params["predictor"] = prediction.train()["lstm"]
     trials = [run(cls, seed=seed, **params) for seed in SEEDS]

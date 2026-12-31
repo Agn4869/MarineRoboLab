@@ -37,7 +37,7 @@ python examples/research.py --publish-data
 只看传统控制时执行 `python examples/sea_trials.py` 即可。训练结果可能随硬件和软件版本变化。已有示例中省略 sea 会保留原艏摇噪声，显式传入 SeaState() 则为静水。可在已配置源码路径的 Python 环境中直接设置参数。
 
 ```python
-from mini_asv_task import SeaState, run
+from marinerobolab.tasks.asv.path_following import SeaState, run
 
 sea = SeaState(current_m_s=0.18, current_deg=90, hs_m=0.35, tp_s=5)
 trial = run("PID", seed=42, sea=sea)

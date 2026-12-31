@@ -7,28 +7,26 @@
 在 MarineRoboLab 根目录执行 `python -m pip install . ./src/simulation ./src`。用 `marinerobolab list-envs` 查看 [MiniASV-Course-v0](mini-course/README.md) 和 [ArmsAUV-Depth-v0](armsauv-depth/README.md)。这两个任务提供 inspect、benchmark 和 Python make 接口。仅安装核心不会自动安装离线插件。
 
 <a id="auv"></a>
-## 外部案例 · AUV 定深
+## AUV 定深
 
 ```bash
-git clone https://github.com/Agn4869/MarineRoboLab.git
-git clone https://github.com/Agn4869/auv-rl-control-lab.git
-python -m pip install -e ./MarineRoboLab -e ./auv-rl-control-lab
+python -m pip install ".[auv]" ./src/simulation ./src
 marinerobolab list-envs
-python auv-rl-control-lab/examples/marinerobolab_depth.py
+python examples/auv/depth_control/run_pd_baseline.py
 ```
 
-只安装主框架时，任务列表为空。安装案例后应出现 `MarineRoboLab-AUV-Depth-v0`。示例使用 PD 策略，目标深度 3 m，执行成功时输出 `success=True`。不需要 ROS 2 或 Gazebo。可提前安装适合机器的 Torch 版本。
+从 MarineRoboLab 根目录运行。安装离线任务包后，定深任务的 ID 是 `AUV-Depth-Control-v0`。示例使用 PD 策略，目标深度 3 m，执行成功时输出 `success=True`。可提前安装适合机器的 Torch 版本。
 
 ### 训练并读取权重
 
 ```bash
-marinerobolab train MarineRoboLab-AUV-Depth-v0 --output_dir runs/auv-td3
-marinerobolab play MarineRoboLab-AUV-Depth-v0 --run runs/auv-td3 --output_dir runs/auv-play
+marinerobolab train AUV-Depth-Control-v0 --output_dir runs/auv-td3
+marinerobolab play AUV-Depth-Control-v0 --run runs/auv-td3 --output_dir runs/auv-play
 ```
 
 本任务训练调用案例自带的向量化 TD3，默认使用 CPU、8 个并行环境和 4096 个环境步。play 从同一目录读取 train_summary.json 的环境配置与最终 actor，生成 trajectory.csv、summary.json 和回放图。只加载自己信任的权重。重复实验时为每次运行指定独立目录。
 
-检查 summary.json 中的 `episodes.policy_eval.end_reason`。只有 `success_hold` 表示满足持续定深条件。调试预设用于检查数据流，可能越过深度限制或超时。详见 [案例仓库](https://github.com/Agn4869/auv-rl-control-lab)。
+检查 summary.json 中的 `episodes.policy_eval.end_reason`。只有 `success_hold` 表示满足持续定深条件。调试预设用于检查数据流，可能越过深度限制或超时。代码来自 [AUV RL Control Lab 快照](https://github.com/Agn4869/auv-rl-control-lab/tree/76be49265e6e81526dcfbd6a0cbaf2803ad40e32)，沿用 [MIT 许可](../src/marinerobolab/tasks/auv/depth_control/LICENSE)。
 
 一次 CPU 复核中，[PD 示例](https://github.com/Agn4869/auv-rl-control-lab/blob/76be49265e6e81526dcfbd6a0cbaf2803ad40e32/examples/marinerobolab_depth.py) 在第 157 步满足保持条件，深度 3.078 m。TD3 调试训练能生成和加载权重，但回放在第 112 步触发 `unsafe_depth`，深度 4.523 m。两个预设用途不同，不能据此比较算法优劣。多种子评估见[案例报告](https://github.com/Agn4869/auv-rl-control-lab/blob/main/docs/pd_guided_v1.md)。
 
@@ -37,7 +35,7 @@ marinerobolab play MarineRoboLab-AUV-Depth-v0 --run runs/auv-td3 --output_dir ru
 ```python
 import marinerobolab as lab
 
-env = lab.make("MarineRoboLab-AUV-Depth-v0", device="cpu")
+env = lab.make("AUV-Depth-Control-v0", device="cpu")
 episode = lab.rollout(env, lambda observation: 0.0, max_steps=10)
 print(episode.steps, episode.total_reward, episode.info["depth"])
 ```
@@ -68,20 +66,20 @@ DEPTH = Task(make_env=MyDepthEnv, train=train, play=play)
 - 安装后执行 `marinerobolab list-envs`。列表仅读取元数据，选择任务才导入模块。同名插件会在加载时报告冲突。修改入口声明后需要重新安装。
 - 在单个 Python 进程中试验时可改用 `lab.register_task("Local-v0", DEPTH)`。这个注册不会传递到新进程。
 
-开发验证可在两个仓库的父目录执行 `python -m pytest -q MarineRoboLab/tests auv-rl-control-lab/tests`。需要另装 pytest。
+开发验证在本仓库根目录执行 `python -m pytest -q tests/test_auv_depth_core.py tests/test_auv_depth_task.py`。需要另装 pytest。
 
 ## v0.2 · 配置单环境任务
 
 设计参考 [mjlab 的环境配置](https://github.com/mujocolab/mjlab/blob/main/src/mjlab/envs/manager_based_rl_env.py) 和 [任务注册](https://github.com/mujocolab/mjlab/blob/main/src/mjlab/tasks/registry.py)。这里用标准库实现单环境适配，任务包提供自己的仿真后端。无需安装 MuJoCo 或 mjlab。
 
-先运行 `marinerobolab inspect MarineRoboLab-AUV-Depth-v0` 查看分组。插件可以通过 `Task(make_env=..., env_cfg=...)` 提供返回 EnvCfg 的工厂。未提供配置的旧插件保留原来的接口。
+先运行 `marinerobolab inspect AUV-Depth-Control-v0` 查看分组。插件可以通过 `Task(make_env=..., env_cfg=...)` 提供返回 EnvCfg 的工厂。未提供配置的旧插件保留原来的接口。
 
 下面的实验在默认奖励之外增加一个动作代价，并将回合限制为 20 步。
 
 ```python
 import marinerobolab as lab
 
-name = "MarineRoboLab-AUV-Depth-v0"
+name = "AUV-Depth-Control-v0"
 cfg = lab.load_env_cfg(name)
 cfg.rewards["effort"] = lab.RewardTerm(lambda t: t.action ** 2, weight=-0.05)
 cfg.terminations["budget"] = lab.TerminationTerm(

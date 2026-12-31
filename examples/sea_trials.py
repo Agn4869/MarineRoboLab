@@ -9,8 +9,8 @@ import numpy as np
 from _checkout import activate
 
 activate()
-from mini_asv_task import SeaState, run
-from mini_asv_task.course import MODEL, MiniASV3DOF
+from marinerobolab.tasks.asv.path_following import SeaState, run
+from marinerobolab.tasks.asv.path_following.course import MODEL, MiniASV3DOF
 
 
 def cases():
@@ -56,7 +56,7 @@ def cluster(cases):
 def sweep(output, learn):
     methods = {'PID': {}, 'ADRC': {}}
     if learn:
-        from mini_asv_task.policies import Policy, train
+        from marinerobolab.tasks.asv.path_following.policies import Policy, train
         agent = train('Residual', output)
         methods[Policy] = dict(kind='Residual', agent=agent)
     trials = list(cases())
