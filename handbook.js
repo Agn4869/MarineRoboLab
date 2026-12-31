@@ -136,7 +136,7 @@ function render(){
   const diagram=c.id==='6' && j>=1 && j<=4?'inertia':c.id==='15' && j>=6?'station':c.lab;
   by('lab').href='theory.html?chapter='+current.link.slice(1)+'#'+diagram;
   by('lab').textContent='图解 · '+lessons.find(l=>l.id===diagram).name+' →';
-  const file=c.source.startsWith('mini:')?c.source.replace('mini:','src/mini_asv_task/'):'src/simulation/simulation/'+c.source;
+  const file=c.source.startsWith('mini:')?c.source.replace('mini:','src/marinerobolab/tasks/asv/path_following/'):'src/simulation/simulation/'+c.source;
   by('source').href=sourceBase+file;
   by('source').textContent=c.source.split(/[:/]/).pop()+' ↗';
   by('scope').textContent='这里链接本章相关的 Python 实现。上图用独立的简化公式计算，未调用船模。';
